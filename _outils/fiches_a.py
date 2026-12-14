@@ -295,9 +295,9 @@ voir=["tva-taux-declaration-facture-electronique", "nouveau-cgi-ce-qui-change-po
 dict(
 slug="jeux-de-hasard-lutte-droits-d-auteur", theme="reforme-2026",
 court="Jeux, lutte et droits d'auteur",
-h1="Jeux de hasard, lutte, droits d'auteur : ce qui est taxé et ce que le nouveau CGI ajoute",
+h1="Jeux de hasard, lutte, droits d'auteur : ce qui est taxé aujourd'hui et ce que le projet de nouveau CGI prévoit",
 title="Impôt sur les gains de jeux Sénégal 20 %, lutte, droits d'auteur : CGI et réforme 2026",
-desc="Depuis octobre 2025, les gains versés aux joueurs supportent un prélèvement de 20 %. Le nouveau CGI vise aussi la lutte professionnelle, les droits d'auteur et les jeux en ligne. Le point.",
+desc="Depuis octobre 2025, les gains versés aux joueurs supportent un prélèvement de 20 %. Le projet de nouveau CGI viserait aussi la lutte professionnelle, les droits d'auteur et les jeux en ligne. Le point.",
 arts="CGI, art. 200, 212 quater et 212 quinquies (loi n° 2025-17) ; projet de nouveau CGI", statut="projet",
 essentiel="La loi n° 2025-17 a institué une taxe de 20 % sur les revenus des opérateurs de jeux de hasard et un prélèvement de 20 % sur les gains versés aux joueurs, retenus par la structure détentrice du monopole des jeux de hasard au Sénégal (le texte ne la nomme pas). Le nouveau CGI élargirait l'assiette aux jeux en ligne, à la lutte professionnelle (avec, selon la presse, une retenue à la source sur les cachets des lutteurs) et aux droits d'auteur et droits voisins.",
 corps="""

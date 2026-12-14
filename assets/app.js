@@ -128,7 +128,8 @@
     ir: function (form) {
       var brut = val(form, "brut"), parts = txt(form, "parts") || "1", conjoint = coche(form, "conjoint");
       if (!brut) return sortie(form, "<p class='note'>Indiquez le salaire brut imposable mensuel.</p>");
-      var an = brut * 12, ab = Math.min(an * 0.30, 900000), rev = Math.floor((an - ab) / 1000) * 1000;
+      var an = brut * 12, exoIpm = Math.min(val(form, "ipm_sal") * 12, 0.10 * an), anImp = an - exoIpm;
+      var ab = Math.min(anImp * 0.30, 900000), rev = Math.floor((anImp - ab) / 1000) * 1000;
       var b = impotBareme(rev), rd = REDUC[parts] || REDUC["1"];
       var red = rd[0] ? Math.min(Math.max(b.imp * rd[0], rd[1]), rd[2]) : 0;
       red = Math.min(red, b.imp);
@@ -136,7 +137,7 @@
       net = Math.min(net, rev * 0.43);
       var rows = b.lignes.map(function (l) { return "<tr><td>" + f(l[0]) + " à " + (l[1] === Infinity ? "plus" : f(l[1])) + "</td><td>" + d(l[2] * 100) + " %</td><td>" + f(l[3]) + "</td></tr>"; }).join("");
       var html = "<p class='note'>Impôt sur le revenu retenu chaque mois (estimation)</p><p class='montant'>" + f(net / 12) + "</p>";
-      html += "<ul class='detail'><li>Salaire brut annuel : " + f(an) + "</li><li>Abattement de 30 % plafonné : " + f(ab) + (an * 0.30 > 900000 ? " (plafond de 900 000 atteint)" : "") + " (art. 168 et 182)</li><li>Revenu imposable arrondi : " + f(rev) + "</li></ul>";
+      html += "<ul class='detail'><li>Salaire brut annuel : " + f(an) + "</li>" + (exoIpm ? "<li>Part salariale de l'IPM exonérée : " + f(exoIpm) + " (dans la limite de 10 % du revenu brut salarial, art. 167, 15°)</li>" : "<li>Part salariale de l'IPM : non déduite. Elle est exonérée dans la limite de 10 % du revenu brut salarial (art. 167, 15°) : indiquez-la pour affiner le calcul</li>") + "<li>Abattement de 30 % plafonné : " + f(ab) + (anImp * 0.30 > 900000 ? " (plafond de 900 000 atteint)" : "") + " (art. 168 et 182)</li><li>Revenu imposable arrondi : " + f(rev) + "</li></ul>";
       if (rows) html += "<div class='table-defile'><table><thead><tr><th>Tranche</th><th>Taux</th><th>Impôt</th></tr></thead><tbody>" + rows + "<tr><td><strong>Impôt brut</strong></td><td></td><td><strong>" + f(b.imp) + "</strong></td></tr></tbody></table></div>";
       var tr1 = trimf(an), tr = tr1 * (conjoint ? 2 : 1);
       html += "<ul class='detail'><li>Réduction pour " + parts.replace(".", ",") + " part" + (parts !== "1" ? "s" : "") + " : " + f(red) + (rd[0] ? " (" + d(rd[0] * 100) + " %, entre " + f(rd[1]) + " et " + f(rd[2]) + ", art. 174)" : "") + "</li><li><strong>Impôt annuel : " + f(net) + "</strong></li><li>Taxe représentative de l'impôt du minimum fiscal (TRIMF)" + (conjoint ? " du salarié et de son conjoint sans revenus (2 × " + f(tr1) + ")" : "") + " : " + f(tr) + " par an, soit " + f(tr / 12) + " par mois (montant forfaitaire selon le revenu brut annuel, art. 282" + (conjoint ? " ; conjoint sans revenus, art. 276" : "") + ")</li><li>Salaire après impôt sur le revenu et TRIMF : environ " + f(brut - net / 12 - tr / 12) + " par mois, avant cotisations sociales</li></ul>";
