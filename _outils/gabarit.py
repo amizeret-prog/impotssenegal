@@ -180,7 +180,7 @@ def yoon_aside(chemin):
     return (
         '<aside class="yoon" id="yoon-rh" aria-label="Yoon RH"><div class="yoon-texte"><p class="yoon-sur">%sYoon RH · SIRH à IA intégrée, pensé pour le Sénégal</p>'
         "<p class=\"yoon-titre\">Vos salariés, leurs contrats et leurs dates, au même endroit.</p>"
-        "<p class=\"yoon-sous\">Retenue sur salaire, contribution forfaitaire, et demain l'allègement annoncé pour les moins de 30 ans : tout part d'un registre du personnel exact. Yoon RH le tient à jour.</p>"
+        "<p class=\"yoon-sous\">Retenue sur salaire, contribution forfaitaire et, si le projet de nouveau CGI est adopté, l'allègement annoncé pour les moins de 30 ans : tout part d'un registre du personnel exact. Yoon RH le tient à jour.</p>"
         "<ul class=\"yoon-points\"><li>Xam xam, l'IA de Yoon RH, rédige annonce, grille d'entretien et onboarding à partir d'une phrase</li><li>Contrat et date d'embauche dans chaque dossier</li><li>Absences et congés validés, soldes à jour</li><li>Registre du personnel tenu à l'écran</li></ul>"
         '<div class="yoon-actions"><a class="yoon-btn" href="%s" rel="noopener">Essayer 30 jours gratuitement %s</a><a class="yoon-lien" href="%s" rel="noopener">Faire le diagnostic de conformité gratuit %s</a></div>'
         "<p class=\"yoon-mention\">Essai complet de 30 jours, sans carte ni engagement. Ensuite, gratuit jusqu'à 5 salariés, ou offre complète à 1 000 FCFA par salarié et par mois (10 000 FCFA minimum), Xam xam compris.</p></div></aside>"

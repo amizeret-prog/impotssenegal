@@ -24,7 +24,7 @@ arts="CGI, art. 270 à 282", statut="ok",
 essentiel="La TRIMF est retenue à la source sur les salaires, indemnités, pensions et rentes viagères de toute personne résidant au Sénégal, au profit des collectivités territoriales (art. 275). Son montant est forfaitaire : de 900 FCFA par an pour un revenu brut annuel inférieur à 600 000 FCFA, jusqu'à 36 000 FCFA à partir de 12 millions (art. 282).",
 corps="""
 <h2 id="qui">Qui la paie</h2>
-<p>Toute personne résidant au Sénégal qui perçoit des traitements publics ou privés, indemnités, émoluments, pensions ou rentes viagères (art. 275). L'employeur ou la caisse de retraite la retient au nom du bénéficiaire, pour lui-même et pour son conjoint sans revenus. Chaque salarié est imposable personnellement, quel que soit son âge (art. 276).</p>
+<p>Toute personne résidant au Sénégal qui perçoit des traitements publics ou privés, indemnités, émoluments, pensions ou rentes viagères (art. 275). L'employeur ou la caisse de retraite la retient au nom du bénéficiaire. Le salarié est imposable au tarif de sa tranche pour lui-même et pour son conjoint qui ne dispose pas de revenus (art. 276). Le texte peut se lire comme imposant un second montant pour ce conjoint ; la pratique de l'administration est à confirmer auprès du centre des services fiscaux. Notre exemple et notre calculateur retiennent un seul montant, pour un salarié sans conjoint à charge. Chaque salarié est imposable personnellement, quel que soit son âge (art. 276).</p>
 
 <h2 id="bareme">Le barème</h2>
 <p>Le montant se lit directement dans le tableau, selon le revenu brut annuel, avantages en argent et en nature compris (art. 282) :</p>
@@ -43,11 +43,11 @@ corps="""
 <h2 id="hors-champ">Qui n'est pas concerné</h2>
 <ul>
 <li>Hors champ : les personnes qui travaillent au Sénégal au titre de l'assistance technique d'un État étranger ou d'un organisme international, et les pensionnés dont le débiteur est domicilié hors du Sénégal (art. 277).</li>
-<li>Exonérés : notamment les indigents, les élèves et étudiants à charge, les mutilés de guerre et les victimes d'accidents du travail invalides à 50 % au moins, avec leur conjoint et leurs enfants à charge (art. 271 et 278).</li>
+<li>Exonérés (art. 278, qui renvoie aux points 1 à 7 de l'article 271) : les indigents ; les hommes de troupe et sous-officiers pendant la durée légale du service ; les enfants scolarisés susceptibles d'être à charge ; les mutilés ou réformés de guerre et les victimes d'accidents du travail invalides à 50 % au moins, avec leur conjoint et leurs enfants à charge ; les personnes à la charge d'un contribuable décédé d'un accident du travail et qui touchent une pension à ce titre ; les personnes atteintes d'infections chroniques graves munies de l'attestation médicale prévue ; les non-voyants.</li>
 </ul>
 
 <h2 id="regularisation">Régularisation en fin d'année</h2>
-<p>L'employeur régularise lors du dernier versement de l'année, en tenant compte du salaire de l'année entière, avantages en nature compris (art. 281). Les sanctions applicables aux employeurs pour l'impôt sur les salaires valent aussi pour la TRIMF (art. 199).</p>
+<p>L'employeur régularise lors du dernier versement de l'année, en tenant compte du salaire de l'année entière, avantages en nature compris (art. 281). Si les retenues de l'année dépassent la taxe due, le remboursement peut être demandé avant le 1er avril de l'année suivante (art. 281). Les sanctions applicables aux employeurs pour l'impôt sur les salaires valent aussi pour la TRIMF (art. 199).</p>
 
 <h2 id="exemple">Exemple</h2>
 <p>Awa gagne 350 000 FCFA brut par mois, soit 4 200 000 FCFA par an. Elle se situe dans la tranche de 2 000 000 à 6 999 999 FCFA : sa TRIMF est de 12 000 FCFA par an, soit 1 000 FCFA par mois.</p>
@@ -98,13 +98,13 @@ corps="""
 <p>Une indemnité de logement ou de véhicule versée en argent n'est pas évaluée au barème : elle est imposable pour son montant total (arrêté, art. 3).</p>
 
 <h2 id="exemple">Exemple</h2>
-<p>Ibrahima est logé par son employeur à Dakar dans un appartement de 4 pièces principales et dispose d'un véhicule de 9 CV. Son avantage mensuel est de 4 × 33 500 = 134 000 FCFA pour le logement et 26 000 FCFA pour le véhicule, soit 160 000 FCFA ajoutés chaque mois à son salaire imposable. L'abattement de 30 %, plafonné à 900 000 FCFA par an, s'applique ensuite sur l'ensemble (art. 168).</p>
+<p>Ibrahima est logé par son employeur à Dakar dans un appartement de 4 pièces principales et dispose d'un véhicule de 9 CV. Son avantage mensuel est de 4 × 33 500 = 134 000 FCFA pour le logement et 26 000 FCFA pour le véhicule, soit 160 000 FCFA ajoutés chaque mois à son salaire imposable. L'abattement de 30 %, plafonné à 900 000 FCFA par an, s'applique ensuite sur l'ensemble (art. 168). Ces avantages, évalués au même barème, entrent aussi dans l'assiette de la contribution forfaitaire à la charge de l'employeur (CGI, art. 266) et dans le revenu brut qui détermine la TRIMF (art. 282).</p>
 """ + attente("l'évaluation des avantages en nature"),
 faq=[
 ("Le barème date de 2013. Est-il toujours applicable ?", "Il figure dans l'édition annotée du CGI publiée par la DGID en janvier 2025. Nous n'avons pas trouvé de texte plus récent qui le remplace. En cas de doute, demandez confirmation au centre des services fiscaux."),
-("Une voiture de fonction utilisée seulement pour le travail est-elle un avantage ?", "Le barème vise le véhicule de fonction mis à disposition du salarié. Un véhicule de service réservé aux déplacements professionnels, sans usage privé, n'est pas un élément de rémunération. La frontière dépend des faits : gardez une trace de l'usage."),
+("Une voiture de fonction utilisée seulement pour le travail est-elle un avantage ?", "L'arrêté vise le « véhicule de fonction » sans le définir (CGI, art. 166 ; arrêté n° 012914, art. 1er). Un véhicule réservé aux seuls déplacements professionnels ne constitue pas, selon nous, un avantage en nature, mais aucun texte du CGI ne le précise : gardez une trace de l'usage et faites confirmer votre cas par le centre des services fiscaux."),
 ],
-sources=[CGI("art. 164 à 166 et 168"), ARR_AN],
+sources=[CGI("art. 164 à 166, 168, 266 et 282"), ARR_AN],
 voir=["salaire-retenue-a-la-source-abattement-30", "impot-sur-le-revenu-bareme-parts", "trimf-taxe-representative-minimum-fiscal"],
 ),
 
@@ -126,6 +126,8 @@ corps="""
 <li>Le retraité qui ne perçoit que des pensions et rentes de source étrangère bénéficie d'une <strong>décote de 80 %</strong> de l'impôt dû (art. 180, 1).</li>
 <li>Condition : verser ces pensions sur un compte en francs CFA ouvert au Sénégal en qualité de résident, et joindre à la déclaration annuelle une attestation du débiteur de la pension et une attestation du montant reçu (art. 60, 5).</li>
 <li>S'il a d'autres revenus au Sénégal, l'impôt sur les pensions étrangères est calculé avec la décote, et l'impôt sur les autres revenus selon les règles ordinaires ; les deux s'additionnent (art. 180, 2).</li>
+<li>Si votre pension est versée par un organisme établi hors du Sénégal, la déclaration annuelle de revenus est obligatoire et doit être déposée avant le 1er mai (art. 196 et 60, 3) : c'est sur cette déclaration que la décote de 80 % est calculée (art. 180, 1).</li>
+<li>Selon la note circulaire n° 679 du 20 décembre 2013, annotée sous l'article 60, une partie de la pension, au plus 25 %, peut rester dans le pays d'origine si elle est utilisée au seul bénéfice du pensionné, de son conjoint, de ses ascendants ou descendants.</li>
 </ul>
 
 <h2 id="trimf">TRIMF</h2>
@@ -136,9 +138,9 @@ corps="""
 """ + attente("l'imposition des pensions"),
 faq=[
 ("Ma pension française est-elle imposée au Sénégal ?", "Si vous avez votre domicile fiscal au Sénégal, vos revenus de source étrangère y sont en principe imposables (art. 48), sous réserve de la convention fiscale entre la France et le Sénégal. La décote de 80 % (art. 180) s'applique si vous remplissez les conditions de l'article 60. Faites vérifier votre cas au regard de la convention."),
-("Les indemnités de départ à la retraite sont-elles imposables ?", "Non, lorsqu'il s'agit des indemnités légales de départ à la retraite déterminées conformément au Code du travail (art. 167, 5)."),
+("Les indemnités de départ à la retraite sont-elles imposables ?", "Les indemnités légales de départ à la retraite, déterminées conformément à la législation du travail, sont exonérées (CGI, art. 167, 5). La part qui dépasse le montant légal, prévue par une convention ou le contrat, est en principe imposable : faites-la vérifier par le centre des services fiscaux."),
 ],
-sources=[CGI("art. 48, 60, 164, 167, 168, 180, 275 et 277")],
+sources=[CGI("art. 48, 60, 164, 167, 168, 180, 196, 275 et 277")],
 voir=["impot-sur-le-revenu-bareme-parts", "trimf-taxe-representative-minimum-fiscal", "diaspora-senegalais-de-l-exterieur-impots"],
 ),
 
@@ -169,7 +171,7 @@ corps="""
 <ul>
 <li>Pour les dividendes, la retenue opérée par la société est libératoire de l'impôt sur le revenu (art. 203, 2).</li>
 <li>Pour les intérêts, la retenue est due dès le paiement ou l'inscription en compte, à la charge exclusive du créancier (art. 208). Pour les particuliers, elle est libératoire (art. 209).</li>
-<li>Vous n'avez donc rien à ajouter à votre déclaration de revenus au titre de ces produits.</li>
+<li>Pour un particulier, les dividendes et intérêts ayant subi la retenue n'ont pas à être ajoutés à la déclaration de revenus (art. 203, 2, et 209). Pour les autres bénéficiaires, la retenue sur intérêts s'impute sur l'impôt dû (art. 209). Les plus-values de cession de titres réalisées sans passer par une société de gestion domiciliée au Sénégal restent à déclarer (art. 173, 2).</li>
 </ul>
 
 <h2 id="exoneres">Ce qui est exonéré</h2>
@@ -196,20 +198,21 @@ h1="Déclaration de revenus : qui doit la déposer, et avant quand",
 title="Déclaration annuelle de revenus au Sénégal : avant le 1er mai, qui est concerné (CGI art. 59, 60, 196)",
 desc="Salarié avec un seul employeur, plusieurs employeurs, revenus fonciers, départ du Sénégal, décès : qui doit déposer la déclaration annuelle de revenus au Sénégal, dans quel délai, et quand c'est facultatif.",
 arts="CGI, art. 59 à 63, 196 et 197", statut="ok",
-essentiel="La déclaration annuelle des revenus de l'année précédente doit être déposée avant le 1er mai (art. 60). Le salarié qui n'a que son salaire n'a pas à la faire : les retenues de son employeur sont libératoires (art. 59). Elle devient obligatoire en cas de plusieurs employeurs, de revenus non salariaux non soumis à prélèvement libératoire ou d'omission des retenues par l'employeur (art. 196).",
+essentiel="La déclaration annuelle des revenus de l'année précédente doit être déposée avant le 1er mai (art. 60). Le salarié qui n'a que son salaire n'a pas à la faire : les retenues de son employeur sont libératoires (art. 59). Elle devient obligatoire en cas de plusieurs employeurs, de revenus non salariaux non soumis à prélèvement libératoire, de pension versée par un débiteur établi hors du Sénégal ou d'omission des retenues par l'employeur (art. 196).",
 corps="""
 <h2 id="qui">Qui doit déclarer</h2>
 <ul>
 <li>Tout contribuable passible de l'impôt sur le revenu dépose chaque année une déclaration de ses revenus de l'année précédente, par nature de revenus, avec les éléments du train de vie et les charges de famille (art. 60, 1).</li>
 <li>Exception : si vos seuls revenus sont des traitements et salaires, les retenues effectuées sont libératoires (art. 59, 1).</li>
-<li>La déclaration redevient obligatoire lorsque vous avez plusieurs employeurs, des revenus non salariaux non soumis à un prélèvement libératoire, ou lorsque l'employeur n'a pas fait toutes les retenues (art. 196).</li>
+<li>La déclaration est obligatoire lorsque vous avez plusieurs employeurs, installés ou non au Sénégal, des revenus non salariaux non soumis à un prélèvement libératoire, une pension ou une rente versée par un débiteur établi hors du Sénégal, ou lorsque l'employeur n'a pas fait toutes les retenues (art. 196).</li>
+<li>Si vous êtes domicilié au Sénégal et payé depuis l'étranger par un employeur établi hors du Sénégal, vous devez en outre calculer et verser vous-même l'impôt chaque mois, dans les délais applicables aux employeurs (art. 183, 2).</li>
 </ul>
 
 <h2 id="quand">Quand</h2>
 <p>La déclaration, signée, est adressée au chef du service des impôts compétent <strong>avant le 1er mai</strong> de chaque année (art. 60, 3). Une déclaration séparée est produite pour les revenus des enfants mineurs dont vous avez la garde (art. 59).</p>
 
 <h2 id="facultatif">Déclarer volontairement</h2>
-<p>Un salarié peut demander à être imposé sur déclaration lorsque les retenues aboutissent à un impôt supérieur à celui du régime général, ou pour bénéficier de certaines réductions (art. 197).</p>
+<p>Un salarié peut demander à être imposé sur déclaration lorsque les retenues aboutissent à un impôt supérieur à celui du régime général, ou pour bénéficier des réductions d'impôt pour investissement au Sénégal ou dans des installations solaires ou éoliennes (art. 197 et 245 à 248). L'impôt retenu en trop peut être réclamé avant le 1er avril de l'année suivante (art. 187). Le salarié qui reçoit en une année des rappels couvrant plusieurs années peut demander leur répartition sur les quatre années antérieures (art. 171, 4).</p>
 
 <h2 id="cas">Cas particuliers</h2>
 <ul>
@@ -223,7 +226,7 @@ faq=[
 ("Je suis salarié et je loue un appartement. Dois-je déclarer ?", "Oui, si vos loyers ne sont pas soumis à un prélèvement libératoire : vous avez des revenus non salariaux (art. 196). Le propriétaire qui relève de la contribution globale foncière déclare ses loyers avant le 1er février (art. 79)."),
 ("Que risque-t-on à déclarer en retard ?", "Les pénalités et intérêts de retard du Livre des procédures s'appliquent (art. 665 et suivants)."),
 ],
-sources=[CGI("art. 59 à 63, 79, 171, 196 et 197")],
+sources=[CGI("art. 59 à 63, 79, 171, 183, 187, 196, 197 et 245 à 248")],
 voir=["impot-sur-le-revenu-bareme-parts", "revenus-fonciers-loyers-cgf", "penalites-interets-de-retard"],
 ),
 
@@ -239,15 +242,16 @@ corps="""
 <h2 id="domicile">Où êtes-vous imposé</h2>
 <ul>
 <li>Avec un domicile fiscal au Sénégal, vous êtes imposable sur l'ensemble de vos revenus, d'où qu'ils viennent. Sans domicile fiscal au Sénégal, vous ne l'êtes que sur vos revenus de source sénégalaise (art. 48, II).</li>
-<li>Le domicile fiscal est au Sénégal si vous y avez votre foyer ou votre séjour principal, votre activité professionnelle principale ou le centre de vos intérêts économiques (art. 48, III).</li>
+<li>Le domicile fiscal est au Sénégal si vous y avez votre foyer d'habitation permanente ou votre séjour principal, si vous y exercez une activité professionnelle, sauf à prouver qu'elle y est accessoire, ou si vous y avez le centre de vos intérêts économiques (art. 48, III, 1).</li>
+<li>Sont aussi considérés comme domiciliés au Sénégal les agents de l'État en poste à l'étranger qui n'y sont pas soumis à un impôt personnel sur l'ensemble de leurs revenus, ainsi que les personnes en congé hors du Sénégal au 1er janvier pour lesquelles le Sénégal demeure la résidence liée à leurs fonctions (art. 48, III, 2).</li>
 <li>Ces règles s'appliquent sous réserve des conventions fiscales signées par le Sénégal (art. 48, I).</li>
 </ul>
 
 <h2 id="loyers">Vous louez un bien au Sénégal</h2>
 <ul>
 <li>Les loyers sont des revenus de source sénégalaise. Si les loyers bruts annuels ne dépassent pas 30 millions de FCFA, vous pouvez relever de la contribution globale foncière (art. 75).</li>
-<li>Si votre locataire est une entreprise, il retient 5 % du loyer, sauf loyer mensuel inférieur à 150 000 FCFA (art. 201).</li>
-<li>Vous devez désigner un représentant domicilié au Sénégal dans votre déclaration (art. 60, 4).</li>
+<li>Une retenue de 5 % du loyer brut hors taxes s'applique aux loyers payés par une personne qui agit dans le cadre de son activité professionnelle, par l'État, les collectivités, les établissements publics, les représentations diplomatiques et les organismes internationaux, ainsi qu'aux loyers payés par un locataire individuel. Si vous passez par une agence immobilière ou un gérant, c'est lui qui l'opère. Elle n'est pas obligatoire lorsque le loyer mensuel d'un même local est inférieur à 150 000 FCFA (art. 201). Elle n'est pas libératoire : elle vient en déduction de l'impôt dû sur votre déclaration (art. 200, 9, applicable par renvoi de l'art. 201, 3).</li>
+<li>Si vous n'avez pas de résidence habituelle au Sénégal, vous joignez à votre déclaration une note annexe désignant un représentant domicilié au Sénégal, habilité à recevoir les communications de l'administration (art. 60, 4). Ce texte vise les personnes rattachées au Sénégal par l'article 48, III, 1 et 2 : pour un non-résident dont le domicile fiscal est à l'étranger, faites confirmer cette exigence par le centre des services fiscaux. Si vous avez opté pour la contribution globale foncière, vous déclarez le loyer brut annuel estimé avant le 1er février (art. 79).</li>
 <li>Pour l'impôt sur le revenu, le nombre de parts est limité à 1,5 pour les non-résidents (art. 176).</li>
 </ul>
 
@@ -262,9 +266,9 @@ corps="""
 """ + attente("la situation des Sénégalais de l'extérieur"),
 faq=[
 ("Mon frère au Sénégal reçoit 100 000 FCFA par Wave ou Orange Money. Y a-t-il une taxe ?", "Plus depuis la loi de finances rectificative pour 2026, qui a abrogé la taxe de 0,5 % sur les transferts. Seules les commissions de l'opérateur s'appliquent."),
-("Je suis non-résident : dois-je déclarer mes loyers ?", "Oui. Vos loyers sont des revenus de source sénégalaise (art. 48). Vous déclarez par l'intermédiaire d'un représentant domicilié au Sénégal (art. 60, 4)."),
+("Je suis non-résident : dois-je déclarer mes loyers ?", "Oui. Vos loyers sont des revenus de source sénégalaise (art. 48). Si vous n'avez pas de résidence habituelle au Sénégal, vous joignez à votre déclaration une note annexe désignant un représentant domicilié au Sénégal, habilité à recevoir les communications de l'administration (art. 60, 4), sous réserve de confirmation de cette exigence pour un domicile fiscal étranger. Si vous avez opté pour la contribution globale foncière, vous déclarez le loyer brut annuel estimé avant le 1er février (art. 79)."),
 ],
-sources=[CGI("art. 48, 60, 61, 75, 176, 180 et 201"), LFR26, L2025],
+sources=[CGI("art. 48, 60, 61, 75, 79, 176, 180, 200 et 201"), LFR26, L2025],
 voir=["mobile-money-code-marchand-transferts-impots", "revenus-fonciers-loyers-cgf", "pension-retraite-impot-sur-le-revenu"],
 ),
 
@@ -288,14 +292,14 @@ corps="""
 <tr><td>Voiture de 15 à 20 CV</td><td>2 500 000 FCFA</td></tr>
 <tr><td>Voiture de moins de 15 CV</td><td>2 000 000 FCFA</td></tr>
 </tbody></table></div>
-<p>La base d'une voiture affectée principalement à un usage professionnel est réduite de moitié, pour un seul véhicule (art. 169). Le barème comprend aussi les bateaux de plaisance, les chevaux de course et les vergers.</p>
+<p>La base d'une voiture affectée principalement à un usage professionnel est réduite de moitié, pour un seul véhicule (art. 169). Le barème comprend aussi les bateaux de plaisance, les chevaux de course, les vergers, les avions de tourisme (20 000 000 FCFA) et les voyages à l'étranger, retenus pour leur coût réel augmenté de 75 000 FCFA par jour de séjour (art. 169).</p>
 
 <h2 id="qui">Quels éléments comptent</h2>
 <p>On retient les éléments dont ont disposé le contribuable, son ou ses conjoints sans revenus et les membres de la famille à charge vivant avec lui (art. 170).</p>
 
 <h2 id="parade">Comment s'en défendre</h2>
 <ul>
-<li>Le barème s'applique « sauf justifications contraires » (art. 169) : des revenus réels plus faibles, une épargne antérieure, un héritage ou des dons documentés.</li>
+<li>Le barème s'applique « sauf justifications contraires » (art. 169). Le texte ne dresse pas la liste des preuves admises : en pratique, il s'agit de démontrer l'origine des ressources qui financent le train de vie, par exemple une épargne antérieure, un héritage ou des dons documentés, ce qui reste soumis à l'appréciation de l'administration.</li>
 <li>Les revenus exonérés dont vous justifiez avoir disposé dans l'année sont déduits du revenu forfaitaire (art. 170).</li>
 </ul>
 
@@ -361,12 +365,14 @@ h1="Employeur : vos obligations fiscales sur les salaires, du mois au bilan de j
 title="Obligations fiscales de l'employeur au Sénégal : retenues, déclaration annuelle de janvier, sanctions (CGI)",
 desc="Retenue de l'impôt sur le revenu et de la TRIMF, versement mensuel, état annuel des salaires à déposer en janvier, sanctions en cas de retard ou de défaut de versement : les obligations de l'employeur selon le CGI.",
 arts="CGI, art. 181 à 199, 263 à 269, 275 à 282", statut="ok",
-essentiel="L'employeur retient chaque mois l'impôt sur le revenu et la TRIMF sur les salaires, et verse en plus la contribution forfaitaire à sa charge (CFCE). Chaque année, en janvier, il remet aux services fiscaux un état nominatif des salaires et retenues de l'année précédente (art. 191). Une retenue non reversée l'expose à une pénalité de 50 % (art. 190 et 671).",
+essentiel="L'employeur retient chaque mois l'impôt sur le revenu et la TRIMF sur les salaires, et verse en plus la contribution forfaitaire à sa charge (CFCE), sauf s'il relève de la contribution globale unique, qui en tient lieu (art. 134), ou d'une exonération des articles 263 et 264. Chaque année, en janvier, il remet aux services fiscaux un état nominatif des salaires et retenues de l'année précédente (art. 191). Une retenue non reversée l'expose à une pénalité de 50 % (art. 190 et 671).",
 corps="""
 <h2 id="mois">Chaque mois</h2>
 <ul>
 <li>Retenir l'impôt sur le revenu sur chaque salaire (art. 181 et suivants) et la TRIMF selon le barème de l'article 282.</li>
-<li>Verser la contribution forfaitaire à la charge des employeurs de 3 % de la masse salariale brute (art. 267), dans les quinze premiers jours du mois suivant (art. 268).</li>
+<li>Reverser l'impôt retenu, la TRIMF et la contribution forfaitaire à la charge des employeurs de 3 % de la masse salariale brute (art. 267) dans les quinze premiers jours du mois suivant, avec une déclaration datée et signée indiquant la période, les effectifs sénégalais et étrangers, les salaires versés et le total des retenues (art. 185, 186 et 268).</li>
+<li>L'employeur qui relève de la contribution globale unique ne verse pas la CFCE séparément, la contribution globale en tient lieu (art. 134). Il en va de même en cas d'exonération des articles 263 et 264.</li>
+<li>Les employeurs au réel simplifié ou à la contribution globale unique versent dans les quinze premiers jours de janvier, avril, juillet et octobre pour le trimestre écoulé. La même faculté existe lorsque les retenues mensuelles ne dépassent pas 20 000 FCFA (art. 185).</li>
 </ul>
 
 <h2 id="janvier">En janvier : l'état annuel des salaires</h2>
@@ -375,18 +381,21 @@ corps="""
 <li>prénoms, nom, emploi, adresse et pièce d'identité ;</li>
 <li>salaires bruts et évaluation des avantages en nature ;</li>
 <li>période de paiement si elle est inférieure à l'année ;</li>
-<li>situation de famille ;</li>
+<li>situation de famille la plus favorable au salarié, au 1er janvier ou au 31 décembre (art. 191, 5) ;</li>
 <li>impôts et taxes retenus à la source ;</li>
 <li>allocations pour frais professionnels ;</li>
 <li>pour les salariés mariés, l'état civil et l'employeur du conjoint.</li>
 </ul>
 <p>Le salarié marié qui ne communique pas ces renseignements perd la demi-part supplémentaire liée à sa situation (art. 191). Les payeurs de pensions ont la même obligation (art. 192).</p>
+<p>Les entreprises d'au moins 300 salariés, celles qui ont plusieurs établissements sur le territoire et celles qui invoquent la force majeure peuvent obtenir, sur demande présentée en janvier, un mois supplémentaire (art. 191). Les retenues sur les salaires de décembre et les régularisations de l'année sont versées dans les délais de cet état (art. 186). L'employeur qui demande une exonération de CFCE joint à cet état le dossier prévu à l'article 263, 3.</p>
 
 <h2 id="cession">Cession, cessation, décès</h2>
 <p>En cas de cession ou de cessation, l'état est produit dans les dix jours (art. 194). En cas de décès de l'employeur, les héritiers le produisent dans les trois mois (art. 195).</p>
+<p>Départ définitif d'un salarié du Sénégal : l'employeur régularise l'impôt au cours de l'année et remet au salarié une attestation de régularisation visée par l'administration fiscale, faute de quoi il est redevable du complément de droits (art. 187).</p>
 
 <h2 id="sanctions">Sanctions</h2>
 <ul>
+<li>Retenue non effectuée ou insuffisante : l'employeur devient personnellement redevable des sommes non retenues, qu'il peut récupérer sur ses salariés, et il encourt la pénalité de l'article 671, qu'il ne peut en aucun cas récupérer sur eux (art. 188, 1).</li>
 <li>Versement spontané mais tardif : intérêt de retard (art. 189 et 665).</li>
 <li>Retenue opérée mais non versée : poursuite personnelle pour la somme retenue et pénalité de l'article 671 (art. 190).</li>
 <li>Salaires non déclarés : sanctions des articles 665, 666 et 671, sans empêcher l'imposition des salariés (art. 193).</li>
@@ -397,7 +406,7 @@ faq=[
 ("Je n'ai qu'une employée de maison. Suis-je concerné ?", "L'article 191 vise tout particulier, toute société ou association qui a occupé des personnes au cours de l'année. Pour un employeur particulier, rapprochez-vous du centre des services fiscaux pour connaître les modalités pratiques."),
 ("La pénalité pour une retenue non reversée est-elle lourde ?", "Oui : la pénalité de l'article 671 s'ajoute aux sommes retenues que l'employeur doit reverser personnellement (art. 190). Voir la fiche sur les pénalités."),
 ],
-sources=[CGI("art. 181 à 199, 263 à 269 et 275 à 282"), MEFP],
+sources=[CGI("art. 134, 181 à 199, 263 à 269 et 275 à 282"), MEFP],
 voir=["salaires-moins-de-30-ans-contribution-forfaitaire", "trimf-taxe-representative-minimum-fiscal", "penalites-interets-de-retard"],
 ),
 
@@ -424,6 +433,7 @@ corps="""
 
 <h2 id="changer">Changer de régime</h2>
 <ul>
+<li>Le contribuable relevant de la CGU peut opter pour le réel simplifié ou le réel normal en le notifiant au service des impôts au plus tard le 31 janvier ; l'option est totale et irrévocable et prend effet au 1er janvier de l'année (art. 138).</li>
 <li>Le contribuable au réel simplifié peut opter pour le réel normal avant le 30 avril ; l'option vaut à partir du 1er janvier de l'année et ne peut être révoquée qu'après trois exercices (art. 127).</li>
 <li>Si le chiffre d'affaires baisse, on ne redescend de régime qu'après trois exercices consécutifs sous le seuil (art. 126 et 130).</li>
 <li>Les seuils sont ajustés au prorata du temps d'exploitation l'année du début ou de la fin d'activité (art. 130).</li>
@@ -440,7 +450,7 @@ faq=[
 ("Je suis consultant indépendant. Puis-je être à la CGU ?", "Non, si votre activité relève des bénéfices non commerciaux : la CGU ne s'applique pas aux professions non commerciales (art. 136). Vous relevez de la déclaration contrôlée (art. 160)."),
 ("Je loue deux appartements meublés. Quel régime ?", "Les personnes physiques réalisant des opérations de location d'immeubles relèvent du réel normal (art. 126, b) et sont exclues de la CGU (art. 136). Les loyers d'immeubles nus relèvent des revenus fonciers : voir la fiche sur les loyers."),
 ],
-sources=[CGI("art. 117 à 136 et 156 à 163"), MEFP],
+sources=[CGI("art. 117 à 138 et 156 à 163"), MEFP],
 voir=["contribution-globale-unique-cgu", "regimes-imposition-entreprises-reel", "professions-liberales-bnc-declaration-controlee"],
 ),
 
@@ -460,7 +470,10 @@ corps="""
 <ul>
 <li>Recettes totales moins dépenses nécessitées par l'exercice de la profession (art. 157, 1).</li>
 <li>Sont notamment déductibles : le loyer des locaux professionnels, les amortissements, certains dons à des organismes reconnus d'utilité publique dans la limite de 5 ‰ des recettes (art. 157, 2).</li>
+<li>Les charges de personnel et les impôts professionnels autres que l'impôt sur le revenu sont aussi déductibles (art. 157, 2, d et e).</li>
 <li>Les gains ou pertes sur les éléments d'actif professionnels et les indemnités de cessation d'activité sont pris en compte.</li>
+<li>Si les dépenses dépassent les recettes, l'excédent est reporté sur les bénéfices des trois années suivantes (art. 157, 3).</li>
+<li>Sur option exercée avant le 1er février, le bénéfice peut être calculé sur les créances acquises plutôt que sur les recettes encaissées (art. 159).</li>
 </ul>
 
 <h2 id="declaration">La déclaration contrôlée</h2>
@@ -470,7 +483,7 @@ corps="""
 <p>Un livre journal détaillant les recettes, un registre des immobilisations et toutes les pièces justificatives, conservés jusqu'à la fin de la dixième année suivant l'encaissement ou le paiement (art. 162).</p>
 
 <h2 id="retenue">La retenue de 5 % sur vos honoraires</h2>
-<p>Les entreprises qui vous paient retiennent 5 % sur les sommes versées (art. 200). Cette retenue s'impute sur votre impôt. Voir la fiche dédiée à la retenue sur les professions libérales.</p>
+<p>La retenue de 5 % de l'article 200 s'applique, pour les factures d'au moins 25 000 FCFA, aux exploitants individuels qui ne sont pas effectivement imposés d'après leur bénéfice réel ; ceux qui le sont peuvent y opter de façon irrévocable (art. 200, 3 et 6). La question de savoir si la déclaration contrôlée des professions libérales est un régime de bénéfice réel au sens de ce texte n'est pas tranchée par le Code : renseignez-vous auprès de votre centre des impôts. Lorsque la retenue est opérée, elle s'impute sur l'impôt sur le revenu dû en fin d'année, et l'excédent est restituable sur réclamation avant le 1er avril de l'année suivante (art. 200, 9). Voir la fiche dédiée à la retenue sur les professions libérales.</p>
 """ + projet("<p>Selon le ministère des Finances, le projet de nouveau CGI élargirait les retenues à la source sur les honoraires des professions libérales, la déclaration annuelle étant maintenue. Les taux et les professions visées ne sont pas publiés.</p>"),
 faq=[
 ("Mes frais de véhicule sont-ils déductibles ?", "Les dépenses nécessitées par l'exercice de la profession sont déductibles (art. 157). La part privée d'un véhicule ne l'est pas. Gardez les justificatifs et une trace de l'usage professionnel."),
@@ -493,11 +506,12 @@ corps="""
 <li>Dans les <strong>20 jours</strong> qui suivent l'ouverture de l'établissement ou le commencement de l'exploitation (art. 633, I).</li>
 <li>Adressée au chef du service des impôts par lettre recommandée en double exemplaire.</li>
 <li>Elle indique l'identité ou la raison sociale, l'adresse, la profession, les comptes bancaires et l'emplacement des établissements, avec copie des statuts, du registre de commerce et du bail le cas échéant.</li>
-<li>Les personnes morales tiennent en outre un registre de leurs bénéficiaires effectifs (art. 633).</li>
+<li>Les personnes morales identifient leurs bénéficiaires effectifs (détention de plus de 25 % ou contrôle effectif), tiennent un registre à leur siège et déclarent ces informations à l'administration sur formulaire : lors de la déclaration d'existence, lors de chaque déclaration annuelle de résultat et dans les quinze jours de tout changement (art. 633, I). Tout manquement est puni d'une amende de 10 000 000 FCFA, due autant de fois qu'il manque de renseignements (art. 667, III, e).</li>
+<li>Tout changement dans les caractéristiques de l'exploitation et toute modification de la propriété effective d'une personne morale se déclarent dans les mêmes conditions (art. 633, III).</li>
 </ul>
 
 <h2 id="ninea">Le NINEA</h2>
-<p>Tout assujetti à un impôt indirect, comme la TVA, est tenu de s'identifier par un Numéro d'identification national des entreprises et associations (art. 446). Ses factures mentionnent son NINEA, un numéro unique chronologique et la TVA avec son taux (art. 447). L'attestation de NINEA supporte un droit de timbre de 2 000 FCFA (art. 524). Les démarches d'immatriculation elles-mêmes relèvent d'autres textes que le CGI.</p>
+<p>Tout contribuable doit disposer d'un NINEA valide avant d'exercer toute activité, même exonérée, soumise à une obligation de déclaration fiscale (art. 633, IV). Les assujettis à un impôt indirect, comme la TVA, sont en outre tenus de s'identifier par ce Numéro d'identification national des entreprises et associations (art. 446). La facture mentionne le nom, l'adresse et le NINEA du fournisseur, un numéro unique chronologique et continu, les taxes exigibles avec leur taux, la taxe spécifique le cas échéant, le prix toutes taxes comprises et, en cas d'exonération, la disposition qui la fonde (art. 447, I). Les assujettis doivent délivrer une facture électronique selon les modalités fixées par arrêté (art. 447, II, issu de la loi de finances pour 2025). L'attestation de NINEA supporte un droit de timbre de 2 000 FCFA (art. 524). Les démarches d'immatriculation elles-mêmes relèvent d'autres textes que le CGI.</p>
 
 <h2 id="cel">Contribution économique locale</h2>
 <p>Si votre activité relève de la contribution économique locale, vous la déclarez par écrit dans les 30 jours de l'ouverture (art. 328).</p>
@@ -510,10 +524,10 @@ corps="""
 </ul>
 """ + attente("les obligations de déclaration d'existence"),
 faq=[
-("Un faux NINEA sur une facture est-il grave ?", "Oui. La mention délibérée et répétée d'un faux NINEA sur une facture ou une déclaration figure parmi les infractions sanctionnées par le Code (art. 668)."),
+("Un faux NINEA sur une facture est-il grave ?", "Oui. La mention délibérée et répétée d'un faux NINEA sur une facture, une déclaration ou un document en tenant lieu est punie d'une amende de 5 000 000 FCFA, de même que le défaut de comptabilité conforme ; ces amendes sont doublées en cas de récidive (art. 668)."),
 ("Je suis à la CGU : dois-je faire une déclaration d'existence ?", "Oui. L'obligation de l'article 633 vise tout contribuable, quel que soit son régime."),
 ],
-sources=[CGI("art. 328, 446, 447, 524, 633 à 637 et 668")],
+sources=[CGI("art. 328, 446, 447, 524, 633 à 637, 667 et 668")],
 voir=["independant-quel-regime-imposition", "creer-une-societe-droits-d-enregistrement-statuts", "quitus-fiscal-marches-publics-precompte-tva"],
 ),
 
@@ -524,26 +538,29 @@ h1="Contribution économique locale : ce que votre entreprise paie à la commune
 title="CEL Sénégal : valeur locative 15 % ou 20 %, valeur ajoutée 1 %, minimum 0,15 % du CA (CGI art. 320 à 342)",
 desc="La contribution économique locale remplace la patente : 15 % ou 20 % de la valeur locative des locaux, 1 % de la valeur ajoutée avec un minimum de 0,15 % du chiffre d'affaires. Qui la paie, déclarations du 31 janvier et du 30 avril.",
 arts="CGI, art. 320 à 342", statut="ok",
-essentiel="La contribution économique locale est due aux communes par les personnes qui exercent une activité et relèvent d'un régime du bénéfice réel (art. 320). Elle comprend une contribution sur la valeur locative des locaux professionnels, de 15 % pour les locaux loués et 20 % pour ceux inscrits au bilan (art. 330), et une contribution de 1 % sur la valeur ajoutée, au minimum 0,15 % du chiffre d'affaires (art. 337).",
+essentiel="La contribution économique locale est due aux communes par les personnes qui exercent une activité et relèvent d'un régime du bénéfice réel (art. 320). Elle comprend une contribution sur la valeur locative des locaux professionnels, de 15 % pour les locaux loués et 20 % pour ceux inscrits au bilan (art. 330), et une contribution de 1 % sur la valeur ajoutée, au minimum 0,15 % du chiffre d'affaires (art. 337) ; pour les redevables au réel simplifié, elle se limite à ce minimum (art. 337, 7).",
 corps="""
 <h2 id="qui">Qui la paie</h2>
 <ul>
 <li>Toute personne exerçant au Sénégal un commerce, une industrie ou une profession et soumise à un régime du bénéfice réel (art. 320).</li>
 <li>Les contribuables à la contribution globale unique n'y sont pas soumis : la CGU en tient lieu (art. 134).</li>
-<li>Les salariés sont hors champ. Plusieurs exonérations existent : État et collectivités, cultivateurs pour leurs récoltes, coopératives qui ne traitent qu'avec leurs adhérents, écoles privées légalement constituées (art. 322).</li>
+<li>Les salariés sont hors champ. Plusieurs exonérations existent : État et collectivités, cultivateurs pour leurs récoltes, coopératives qui ne traitent qu'avec leurs adhérents, écoles privées légalement constituées (art. 322). Les établissements publics exerçant une activité industrielle ou commerciale restent imposables (art. 322, 1).</li>
+<li>Sont aussi exonérées les entreprises exportatrices bénéficiant de l'article 253, sur justification des exportations jointe à la déclaration d'ouverture (art. 324), les titulaires de titres de recherche minière ou pétrolière (art. 323) et, pour la seule contribution sur la valeur ajoutée, les systèmes financiers décentralisés (art. 335, 2).</li>
 </ul>
 
 <h2 id="valeur-locative">1. La contribution sur la valeur locative</h2>
 <ul>
-<li>Base : la valeur locative des locaux, installations et terrains professionnels, hors partie servant de logement (art. 329). Pour un local loué, c'est le loyer facturé.</li>
+<li>Base : la valeur locative des locaux, installations et terrains professionnels, hors partie servant de logement (art. 329). Pour un local loué, c'est le loyer facturé, sans pouvoir être inférieur à la valeur obtenue par comparaison avec des locaux au loyer connu (art. 329, 2).</li>
 <li>Taux : <strong>15 %</strong> pour les locaux loués ou occupés gratuitement, <strong>20 %</strong> pour ceux inscrits au bilan (art. 330).</li>
 <li>Déclaration au plus tard le <strong>31 janvier</strong> (art. 333). Elle revient à la commune où sont situés les locaux (art. 331).</li>
+<li>En cas de cessation, la contribution n'est pas due pour les mois suivants si une demande de réduction est faite dans le mois. En cas de cession ou de location-gérance en cours d'année, elle reste due pour l'année entière par le cédant ou l'exploitant initial (art. 334).</li>
 </ul>
 
 <h2 id="valeur-ajoutee">2. La contribution sur la valeur ajoutée</h2>
 <ul>
-<li>Base : la valeur ajoutée de l'année précédente, produits moins charges admises (art. 336).</li>
+<li>Base : la valeur ajoutée de l'année précédente, produits moins charges admises (art. 336), plafonnée à 70 % du chiffre d'affaires (art. 336, 4).</li>
 <li>Taux : <strong>1 %</strong>, avec un minimum de <strong>0,15 %</strong> du chiffre d'affaires, ramené à 0,075 % pour les secteurs à faible marge ou à prix réglementés (art. 337).</li>
+<li>Pour les redevables au réel simplifié, la contribution sur la valeur ajoutée est limitée à la contribution minimale, soit 0,15 % du chiffre d'affaires de l'année précédente, ou 0,075 % dans les secteurs à faible marge ou à prix réglementés (art. 337, 2, 3 et 7).</li>
 <li>Pas exigible l'année de création ; due en totalité l'année de cessation (art. 338).</li>
 <li>Déclaration au plus tard le <strong>30 avril</strong>, paiement au plus tard le <strong>31 juillet</strong> (art. 341 et 342).</li>
 </ul>
@@ -576,11 +593,12 @@ corps="""
 <thead><tr><th>Acte</th><th>Droit</th><th>Article</th></tr></thead>
 <tbody>
 <tr><td>Constitution ou prorogation, capital jusqu'à 100 millions, sans obligation ni libération ni transmission entre associés</td><td>10 000 FCFA (droit fixe)</td><td>471, II</td></tr>
-<tr><td>Même acte, capital supérieur à 100 millions, et augmentations de capital</td><td>1 %</td><td>472, V</td></tr>
+<tr><td>Même acte, capital supérieur à 100 millions ; augmentation qui porte le capital au-delà de 100 millions</td><td>1 %</td><td>472, V, 2</td></tr>
 <tr><td>Fusion, scission, apport partiel d'actif, sous conditions</td><td>50 000 FCFA (droit fixe)</td><td>471, III</td></tr>
 <tr><td>Apport immobilier qui ne donne pas lieu au droit de mutation</td><td>2 % en plus du droit sur l'apport, ou 1 % avec engagement de conservation dix ans</td><td>472, IV et V</td></tr>
 </tbody></table></div>
-<p>Pour les actes de formation, le droit proportionnel se calcule sur le montant total des apports (art. 468).</p>
+<p>Pour les actes de formation et de prorogation, le droit proportionnel se calcule sur le montant total des apports mobiliers et immobiliers, déduction faite du passif (art. 468, 12). Les actes de constitution, de prorogation, de dissolution et de modification du capital sont exonérés de droit de timbre (art. 514 bis, 12).</p>
+<p>Selon la circulaire n° 0000504 du 15 janvier 2016, une augmentation de capital qui laisse le capital à 100 millions ou moins ne supporte qu'un droit fixe. Le droit proportionnel est liquidé sur la fraction du nouveau capital qui excède 100 millions (exemple de la circulaire : capital porté de 10 à 250 millions, base de 150 millions), primes d'émission ou d'apport comprises. Le montant du droit fixe applicable aujourd'hui est à faire confirmer par le bureau de l'enregistrement.</p>
 
 <h2 id="ensuite">Juste après</h2>
 <p>La société souscrit sa déclaration d'existence dans les 20 jours du début de son activité (art. 633) et tient le registre de ses bénéficiaires effectifs.</p>
@@ -589,9 +607,9 @@ corps="""
 <p>Trois associés créent une SARL au capital de 5 000 000 FCFA, apports en numéraire. L'enregistrement des statuts coûte 10 000 FCFA. Avec un capital de 200 000 000 FCFA, le droit serait de 1 %, soit 2 000 000 FCFA.</p>
 """ + attente("les droits d'enregistrement des actes de société"),
 faq=[
-("Les cessions de parts sociales sont-elles taxées ?", "Oui. Les cessions d'actions et de parts sociales doivent être enregistrées dans le mois (art. 464) et supportent un droit proportionnel. Les cessions de parts de sociétés à prépondérance immobilière sont taxées comme des ventes d'immeubles (art. 472). Voir la fiche sur les droits d'enregistrement."),
+("Les cessions de parts sociales sont-elles taxées ?", "Oui. Les cessions d'actions, de parts sociales et d'obligations sont enregistrées dans le mois (art. 464, I, B, 1) au taux de 1 % (art. 472, V, 8), sur la valeur vénale ou sur le prix stipulé s'il est supérieur (art. 468, 17). Les cessions d'actions ou de parts qui confèrent à leurs possesseurs la propriété ou la jouissance d'immeubles sont taxées comme des ventes de ces immeubles, et les cessions d'actions d'apport pendant la période de non-négociabilité comme des cessions des biens apportés (art. 472, V, 8). Voir la fiche sur les droits d'enregistrement."),
 ],
-sources=[CGI("art. 464, 468, 471, 472 et 633")],
+sources=[CGI("art. 464, 468, 471, 472, 514 bis et 633")],
 voir=["declaration-existence-ninea-obligations", "droits-enregistrement-vente-immeuble", "independant-quel-regime-imposition"],
 ),
 
@@ -602,7 +620,7 @@ h1="Bail d'habitation ou commercial : l'enregistrement et son droit de 2 %",
 title="Enregistrement d'un bail au Sénégal : droit de 2 %, base, délai d'un mois, cession de droit au bail (CGI)",
 desc="Un bail d'immeuble ou de fonds de commerce à durée limitée supporte un droit d'enregistrement de 2 % sur le prix et les charges. Délai, base, bail à vie, résiliation, cession de pas-de-porte : les règles du CGI.",
 arts="CGI, art. 464, 468, 471 et 472", statut="ok",
-essentiel="Les baux, sous-baux et prorogations de baux d'immeubles et de fonds de commerce à durée limitée sont enregistrés au taux de 2 % (art. 472, IV, 6), calculé sur le prix augmenté des charges imposées au preneur (art. 468, 5). Les baux à durée illimitée et les baux à vie ont des règles propres. La résiliation d'un bail supporte un droit fixe (art. 471).",
+essentiel="Les baux, sous-baux et prorogations de baux d'immeubles et de fonds de commerce à durée limitée sont enregistrés au taux de 2 % (art. 472, IV, 6), calculé sur le prix augmenté des charges imposées au preneur (art. 468, 5), le paiement étant fractionné par périodes triennales (art. 510). Les baux à durée illimitée et les baux à vie ont des règles propres. La résiliation d'un bail supporte un droit fixe (art. 471).",
 corps="""
 <h2 id="taux">Le taux et la base</h2>
 <ul>
@@ -613,7 +631,7 @@ corps="""
 </ul>
 
 <h2 id="delai">Le délai</h2>
-<p>Les conventions écrites ou verbales portant mutation de jouissance d'immeubles situés au Sénégal sont soumises à l'enregistrement dans le mois de leur date ou de l'entrée en possession (art. 464, I, B, 1).</p>
+<p>Un bail écrit s'enregistre dans le mois de sa date ou de l'entrée en possession (art. 464, I, B, 1). À défaut de bail écrit, la location fait l'objet d'une déclaration trimestrielle, dans les vingt premiers jours de janvier, avril, juillet et octobre, déposée par le propriétaire au service de l'enregistrement du lieu de l'immeuble (art. 464, I, C, 3, et 487 à 490). Le texte du B, 1 vise aussi les conventions verbales, ce qui recoupe le C, 3 : nous retenons la lecture ci-dessus, à faire confirmer par le bureau de l'enregistrement. Le déclarant paie les droits, sauf recours contre le locataire (art. 490).</p>
 
 <h2 id="pas-de-porte">Cession de droit au bail ou pas-de-porte</h2>
 <p>La cession d'un droit au bail, qu'on l'appelle pas-de-porte ou indemnité de départ, est taxée à 5 % (art. 472, II, 3), sur la somme stipulée ou la valeur vénale du droit cédé (art. 468, 8).</p>
@@ -621,14 +639,16 @@ corps="""
 <h2 id="resiliation">Résiliation</h2>
 <p>Les résiliations de baux de biens de toute nature sont enregistrées au droit fixe de 5 000 FCFA (art. 471, I, 10).</p>
 
+<h2 id="fractionnement">Un paiement fractionné</h2>
+<p>Le droit est fractionné d'office (art. 510, II) : pour un bail à durée fixe, en autant de paiements qu'il y a de périodes triennales ; pour un bail à périodes, en autant de paiements que de périodes. Seul le droit de la première période est acquitté à l'enregistrement. Le suivant est payé dans le mois du commencement de la nouvelle période, par le propriétaire ou le locataire. Une location d'immeuble de moins d'un an non renouvelable est taxée sur sa durée.</p>
+
 <h2 id="exemple">Exemple</h2>
-<p>Un bail commercial de trois ans à 300 000 FCFA par mois, sans charges supplémentaires : le prix total est de 10 800 000 FCFA. À 2 %, le droit est de 216 000 FCFA.</p>
-<p class="encart">Notre lecture : nous calculons la base sur le prix de toute la durée du bail, comme le laisse entendre l'article 468, 5. Des règles de fractionnement par période peuvent s'appliquer en pratique. Faites confirmer le montant par le bureau de l'enregistrement.</p>
+<p>Un bail commercial de trois ans à 300 000 FCFA par mois, sans charges supplémentaires : le prix de la période est de 10 800 000 FCFA. À 2 %, le droit est de 216 000 FCFA, acquitté à l'enregistrement. Pour un bail de neuf ans aux mêmes conditions, ce même montant est payé à l'enregistrement, puis de nouveau au début de la quatrième et de la septième année (art. 510, II).</p>
 """ + attente("l'enregistrement des baux"),
 faq=[
-("Qui paie le droit d'enregistrement du bail ?", "Le CGI fixe le droit et le délai. La répartition entre bailleur et locataire relève du contrat. À défaut de clause, renseignez-vous auprès du bureau de l'enregistrement."),
+("Qui paie le droit d'enregistrement du bail ?", "Entre les parties, les droits d'un acte qui ne transmet pas la propriété sont supportés par celles auxquelles l'acte profite (art. 463). Envers l'administration, le bailleur et le locataire sont solidaires du paiement (art. 655, 5) : le Trésor peut réclamer la totalité à l'un ou à l'autre, quelle que soit la clause du bail. Pour une location verbale, le propriétaire déclarant paie, sauf recours contre le locataire (art. 490)."),
 ],
-sources=[CGI("art. 464, 468, 471 et 472")],
+sources=[CGI("art. 463, 464, 468, 471, 472, 487 à 490, 510 et 655")],
 voir=["droits-enregistrement-vente-immeuble", "revenus-fonciers-loyers-cgf", "retenues-a-la-source-prestataires-loyers"],
 ),
 
@@ -638,9 +658,9 @@ slug="tva-a-l-importation-douane", theme="entreprises-et-tva",
 court="TVA à l'importation",
 h1="Vous importez : comment la TVA et les autres taxes sont calculées à la douane",
 title="TVA à l'importation au Sénégal : base, 18 %, acompte de 3 %, téléphones (CGI art. 368, 220, 449)",
-desc="TVA à l'importation au Sénégal : base égale à la valeur en douane plus les droits, taux de 18 %, perception par la douane, acompte d'impôt de 3 % sur les produits de consommation, fin de la suspension pour les téléphones.",
+desc="TVA à l'importation au Sénégal : base égale à la valeur en douane plus les droits, taux de 18 %, perception par la douane, acompte d'impôt de 3 % sur les produits de consommation, téléphones visés par la loi n° 2025-18.",
 arts="CGI, art. 220, 361, 368, 369 et 449 ; loi n° 2025-18", statut="ok",
-essentiel="À l'importation, la TVA de 18 % est calculée sur la valeur en douane augmentée des droits et taxes liquidés par la douane, hors droits d'enregistrement et TVA (art. 368 et 369). Elle est liquidée par la douane avec les droits de douane (art. 449). Les importations de produits de consommation supportent en plus un acompte d'impôt sur le revenu ou sur les sociétés de 3 % (art. 220). Depuis la loi n° 2025-18, les téléphones importés ne sont plus dispensés de droits et de TVA.",
+essentiel="À l'importation, la TVA de 18 % est calculée sur la valeur en douane augmentée des droits et taxes liquidés par la douane, hors droits d'enregistrement et TVA (art. 368 et 369). Elle est liquidée par la douane avec les droits de douane (art. 449). Les importations de produits de consommation supportent en plus un acompte d'impôt sur le revenu ou sur les sociétés de 3 % (art. 220). La loi n° 2025-18 a modifié l'article 7 de la loi RUTEL : les téléphones qu'elle vise sont recherchés en paiement des droits et taxes à l'importation et de la TVA.",
 corps="""
 <h2 id="base">La base</h2>
 <p>La valeur en douane, augmentée des droits et taxes de toute nature liquidés par la douane au profit de l'État, à l'exclusion des droits d'enregistrement et de la TVA elle-même (art. 368). Les services compris dans la valeur en douane sont taxés avec les biens.</p>
@@ -656,17 +676,18 @@ corps="""
 
 <h2 id="acompte">L'acompte de 3 %</h2>
 <p>Les importations de produits de consommation, dont la liste est fixée par arrêté, supportent un acompte de 3 % de la valeur en douane majorée des droits d'entrée. Cet acompte s'impute sur l'impôt dû. Les entreprises relevant du Centre des grandes entreprises peuvent en être dispensées sur attestation (art. 220).</p>
+<p>Les importateurs qui ne souscrivent pas régulièrement leurs déclarations et paiements supportent en outre un prélèvement de conformité fiscale de 12 % de la valeur en douane majorée des droits d'entrée ; contrairement à l'acompte de 3 %, il n'est pas imputable sur l'impôt dû (art. 220 bis).</p>
 
 <h2 id="telephones">Téléphones : fin de la suspension</h2>
-<p>La loi n° 2025-18 du 27 septembre 2025 a modifié l'article 7 de la loi sur la RUTEL : les téléphones fixes et mobiles importés sont désormais soumis aux droits et taxes à l'importation et à la TVA.</p>
+<p>La loi n° 2025-18 du 27 septembre 2025 prévoit que les appareils de téléphone fixe et mobile destinés aux personnes visées à l'article 2 de la loi RUTEL (n° 2008-46) sont recherchés en paiement des droits et taxes à l'importation et de la TVA (article 7 modifié). Le texte de cet article 2 n'étant pas dans notre corpus, la portée exacte est à vérifier. Les taux des droits de douane relèvent du tarif des douanes.</p>
 
 <h2 id="exemple">Exemple</h2>
-<p>Un lot de marchandises a une valeur en douane de 10 000 000 FCFA et supporte 2 000 000 FCFA de droits de douane. La base de TVA est de 12 000 000 FCFA, et la TVA de 18 % est de 2 160 000 FCFA.</p>
+<p>Exemple simplifié : la valeur en douane est de 10 000 000 FCFA et les droits et taxes liquidés par la douane au profit de l'État s'élèvent à 2 000 000 FCFA (hors TVA et droits d'enregistrement). La base de TVA est de 12 000 000 FCFA, et la TVA de 18 % est de 2 160 000 FCFA (art. 368 et 369). Les droits et prélèvements douaniers réels dépendent du Code des douanes et du tarif extérieur commun, que cette fiche ne reprend pas.</p>
 """ + attente("la TVA à l'importation"),
 faq=[
 ("La TVA payée à la douane est-elle récupérable ?", "Oui, pour un assujetti qui affecte les biens à des opérations taxables : elle se déduit au titre du mois de l'acquittement (art. 379), dans un délai de deux ans."),
 ],
-sources=[CGI("art. 220, 361, 368, 369, 379 et 449"), RUTEL],
+sources=[CGI("art. 220, 220 bis, 361, 368, 369, 379 et 449"), RUTEL],
 voir=["tva-taux-declaration-facture-electronique", "credit-de-tva-remboursement", "exonerations-de-tva-liste"],
 ),
 
@@ -702,6 +723,13 @@ corps="""
 <li>Le remboursement n'intervient qu'après régularisation des dettes fiscales existantes (art. 393, 3).</li>
 <li>La demande peut être déposée en ligne (art. 393, 4).</li>
 </ul>
+
+<h2 id="dossier">Dossier et contestation</h2>
+<ul>
+<li>La demande comprend un descriptif de l'activité, un relevé des factures d'achat (NINEA des fournisseurs, dates, montants, TVA) et les états prévus ; une demande sans les documents requis ou ne respectant pas l'ordre chronologique est rejetée en totalité (art. 392).</li>
+<li>Un rejet se conteste dans le délai d'un mois, à peine de forclusion, par une nouvelle demande justifiée ou devant le tribunal ; deux demandes complémentaires au plus sont admises (art. 394).</li>
+<li>L'administration peut exiger une caution (art. 390, 5). L'assujetti qui perd cette qualité peut demander la restitution de tout son crédit (art. 390, 4).</li>
+</ul>
 """ + attente("la restitution des crédits de TVA"),
 faq=[
 ("Je suis commerçant revendeur. Puis-je être remboursé ?", "En principe non (art. 390, 1), sauf si votre crédit provient du précompte ou d'exonérations ouvrant droit à déduction (art. 390, 6)."),
@@ -731,15 +759,15 @@ corps="""
 <ul>
 <li>Clients concernés : l'État, les collectivités, les établissements publics, les sociétés nationales et à participation publique majoritaire, les concessionnaires de services publics (eau, électricité, téléphone), les entreprises de BTP du service des grandes entreprises, et certains acteurs du ciment et des produits pétroliers pour le transport (art. 372, 1).</li>
 <li>Le client retient l'intégralité de la TVA facturée et la verse lui-même, avec un état indiquant votre NINEA et vos factures (art. 372, 2).</li>
-<li>Pour vous, cette TVA retenue reste déductible ; le crédit qui en résulte peut être remboursé (art. 372, 2, e, et 390, 6).</li>
-<li>Le précompte ne s'applique pas aux fournisseurs relevant du service des grandes entreprises, aux ventes aux agences de l'État ni entre sociétés liées à 20 % au moins (art. 372, 3).</li>
+<li>Pour vous, fournisseur, la TVA précomptée n'est pas à reverser : le client en est le redevable (art. 372, 2). Vous continuez à déduire la TVA payée sur vos achats ; le crédit qui en résulte peut faire l'objet d'une demande de restitution, puisqu'il provient du régime du précompte (art. 390, 6 et 7). Gardez l'état de retenue remis par le client : il justifie votre demande.</li>
+<li>Le précompte ne s'applique pas : aux fournisseurs immatriculés au service des grandes entreprises ou au service des moyennes entreprises (art. 372, 3, a et e, ce dernier issu de la loi de finances pour 2025) ; aux livraisons et prestations faites aux agences de l'État (b) ; entre un fournisseur et un client dont l'un détient au moins 20 % du capital de l'autre, sauf si l'État, une collectivité ou un établissement public est bénéficiaire (c) ; aux fournitures d'énergie électrique aux concessionnaires du service public d'électricité (d). Dans ces cas, le fournisseur facture, encaisse et reverse lui-même la TVA.</li>
 </ul>
 
 <h2 id="exemple">Exemple</h2>
 <p>Vous facturez une prestation de 1 000 000 FCFA HT à une société nationale, soit 1 180 000 FCFA TTC. La société vous verse 1 000 000 FCFA, moins les autres retenues éventuelles, et reverse elle-même les 180 000 FCFA de TVA au Trésor.</p>
 """ + projet("<p>La note du ministère des Finances cite le précompte de TVA parmi les mécanismes de collecte du nouveau Code, avec davantage de retenues à la source. Son futur champ d'application n'est pas publié.</p>"),
 faq=[
-("Mon client public me paie sans la TVA. Est-ce normal ?", "Oui, s'il relève du précompte (art. 372) : il retient la TVA et la verse lui-même. Vérifiez qu'il vous remet la preuve de la retenue pour justifier votre déduction ou votre crédit."),
+("Mon client public me paie sans la TVA. Est-ce normal ?", "Oui, s'il relève du précompte (art. 372) : il est le redevable, il retient la TVA et la verse lui-même. Vérifiez qu'il vous remet la preuve de la retenue pour justifier une éventuelle demande de restitution de crédit."),
 ],
 sources=[CGI("art. 372, 390, 524, 599, 642 bis et 654"), MEFP],
 voir=["credit-de-tva-remboursement", "retenues-a-la-source-prestataires-loyers", "declaration-existence-ninea-obligations"],
@@ -752,7 +780,7 @@ h1="Ce qui échappe à la TVA : la liste des exonérations du CGI",
 title="Exonérations de TVA au Sénégal : soins, médicaments, produits de base, loyers d'habitation, livres (CGI art. 361)",
 desc="Soins médicaux, médicaments, produits alimentaires non transformés de première nécessité, enseignement, eau et électricité en tranche sociale, loyers d'habitation, livres et journaux, exportations : les principales exonérations de TVA au Sénégal.",
 arts="CGI, art. 361 et 369", statut="ok",
-essentiel="Le taux normal de la TVA est de 18 %, réduit à 10 % pour l'hébergement touristique agréé (art. 369). L'article 361 exonère notamment les soins médicaux, les médicaments, les produits alimentaires non transformés de première nécessité, l'enseignement, l'eau et l'électricité en tranche sociale, les locations d'immeubles nus à usage d'habitation, les livres et journaux, les exportations et le transport international.",
+essentiel="Le taux normal de la TVA est de 18 %, réduit à 10 % pour l'hébergement touristique agréé (art. 369). L'article 361 exonère notamment les soins médicaux, les médicaments, les produits alimentaires non transformés de première nécessité, l'enseignement, l'eau et l'électricité des foyers dont la consommation ne dépasse pas la tranche sociale, les locations d'immeubles nus à usage d'habitation, les livres et journaux, les exportations et le transport international.",
 corps="""
 <h2 id="taux">Les taux</h2>
 <p>18 % en règle générale ; 10 % pour les prestations des établissements d'hébergement touristique agréés (art. 369).</p>
@@ -763,7 +791,7 @@ corps="""
 <li>Médicaments, produits pharmaceutiques et matériels médicaux de la liste annexée (art. 361, 2).</li>
 <li>Produits alimentaires non transformés de première nécessité, selon une liste fixée par arrêté (art. 361, 3).</li>
 <li>Enseignement scolaire ou universitaire (art. 361, 4).</li>
-<li>Eau et électricité d'un foyer dans la limite de la tranche sociale (art. 361, 5).</li>
+<li>Eau et électricité fournies à un foyer dont la consommation ne dépasse pas la tranche sociale fixée par arrêté. Si la consommation dépasse cette tranche, l'exonération est perdue et la TVA s'applique à la totalité de la consommation (art. 361, 5 ; circulaire n° 0000504 du 15 janvier 2016).</li>
 <li>Opérations financières et d'assurance, soumises à des taxes spécifiques (art. 361, 6).</li>
 <li>Ventes d'immeubles et de fonds de commerce soumises aux droits d'enregistrement (art. 361, 7).</li>
 <li>Livres, journaux et périodiques d'information, hors publicité (art. 361, 9).</li>
@@ -771,17 +799,20 @@ corps="""
 <li>Locations d'immeubles nus à usage d'habitation (art. 361, 11).</li>
 <li>Exportations, transport international de biens et de voyageurs (art. 361, 14 à 16).</li>
 <li>Transport public de voyageurs à tarifs homologués, sauf option (art. 361, 20).</li>
-<li>Semences, engrais, produits phytosanitaires, aliments du bétail et de la volaille, poussins d'un jour (art. 361, 22).</li>
+<li>Semences, engrais, produits phytosanitaires, aliments de volaille et de bétail, reproducteurs de race pure, œufs à couver et poussins d'un jour, lorsqu'ils entrent directement dans un cycle de production végétale ou animale (art. 361, 22).</li>
+<li>Gaz butane à usage domestique (art. 361, 24).</li>
+<li>Matériels agricoles, aménagements et prestations de services agricoles fixés par arrêté, exonérés par le texte jusqu'au 31 décembre 2026 seulement, avec droit à déduction (art. 361, 26, et 380, e).</li>
+<li>Matériels de production d'énergies renouvelables fixés par arrêté (art. 361, 27).</li>
 </ul>
 <p>La liste complète figure à l'article 361 du Code.</p>
 
 <h2 id="consequence">Ce qu'implique une exonération</h2>
-<p>Une opération exonérée ne supporte pas de TVA, mais la TVA payée sur les achats correspondants n'est en principe pas déductible, sauf pour les exonérations qui ouvrent droit à déduction, comme les exportations (art. 390, 6).</p>
+<p>Une opération exonérée ne supporte pas de TVA, mais la TVA supportée sur les achats liés à une opération exonérée n'est pas déductible (art. 374, 1), sauf pour les opérations énumérées à l'article 380 : exportations et services directement liés, services rendus à l'étranger, livraisons aux entreprises en régime franc, transport international de biens, matériels et services agricoles du 26 de l'article 361, lait pasteurisé.</p>
 """ + projet("<p>Selon le ministère des Finances, le projet de nouveau CGI assurerait la neutralité de la TVA sur les aliments du bétail. Aucune autre modification de la liste des exonérations n'a été publiée, et le texte n'est pas public.</p>"),
 faq=[
 ("Un loyer de bureau est-il soumis à la TVA ?", "L'exonération de l'article 361, 11 ne vise que les locations d'immeubles nus à usage d'habitation. Un loyer professionnel ou une location meublée ne bénéficie pas de cette exonération."),
 ],
-sources=[CGI("art. 361, 369 et 390"), MEFP],
+sources=[CGI("art. 361, 369, 374 et 380"), MEFP],
 voir=["tva-taux-declaration-facture-electronique", "tva-a-l-importation-douane", "credit-de-tva-remboursement"],
 ),
 
@@ -795,7 +826,8 @@ arts="CGI, art. 550 à 555", statut="ok",
 essentiel="Les sociétés ayant leur siège au Sénégal, les établissements publics industriels et commerciaux et les sociétés étrangères passibles de l'IS paient une taxe annuelle sur les voitures particulières qu'elles détiennent, utilisent ou entretiennent (art. 550). Le tarif est de 50 000 FCFA jusqu'à 4 CV, 100 000 FCFA de 5 à 11 CV et 200 000 FCFA au-delà de 11 CV (art. 551), payé avant le 1er février pour l'année précédente (art. 554).",
 corps="""
 <h2 id="qui">Qui la paie</h2>
-<p>Les sociétés ayant leur siège au Sénégal, les établissements publics à caractère industriel et commercial, et les sociétés étrangères passibles de l'impôt sur les sociétés au Sénégal, pour les voitures particulières qu'elles détiennent, utilisent ou entretiennent (art. 550). Tout véhicule immatriculé au Sénégal est réputé y être détenu. Les véhicules des négociants destinés à la vente sont notamment exonérés.</p>
+<p>Les sociétés ayant leur siège au Sénégal, les établissements publics à caractère industriel et commercial, et les sociétés étrangères passibles de l'impôt sur les sociétés au Sénégal, pour les voitures particulières qu'elles détiennent, utilisent ou entretiennent (art. 550). Tout véhicule immatriculé au Sénégal est réputé y être détenu. Sont aussi imposables les véhicules détenus, utilisés ou entretenus hors du Sénégal dont les frais incombent à l'exploitation sénégalaise de la société (art. 550, b).</p>
+<p>Sont exonérés (art. 550) : les véhicules des négociants destinés à la vente, y compris ceux utilisés pour la démonstration pendant trois mois au plus ; les taxis et véhicules des sociétés de transport public ; les véhicules des auto-écoles agréées ; les véhicules réservés aux compétitions sportives ; les véhicules destinés à la location sans chauffeur.</p>
 
 <h2 id="tarif">Le tarif annuel</h2>
 <div class="table-defile"><table>
@@ -812,7 +844,8 @@ corps="""
 <li>Période : du 1er janvier au 31 décembre ; la taxe est liquidée par trimestre civil selon les véhicules détenus au cours de chaque trimestre (art. 552).</li>
 <li>Paiement avant le <strong>1er février</strong> de l'année suivante, lors du dépôt de la déclaration (art. 554).</li>
 <li>Les loueurs de véhicules déclarent avant le 1er février la liste des contrats passés avec des personnes morales (art. 553).</li>
-<li>Retard : pénalité de l'article 665 ; possibilité de saisie et de mise en fourrière du véhicule jusqu'au paiement (art. 554). Prescription de cinq ans (art. 555).</li>
+<li>Pour les véhicules pris en location, la taxe est égale au quart du tarif annuel par période de 90 jours de location dans le trimestre, une fraction de plus de 15 jours comptant pour une période (art. 552, 2).</li>
+<li>Retard : pénalité de l'article 665 ; possibilité de saisie et de mise en fourrière du véhicule jusqu'au paiement (art. 554). Toute inexactitude ou omission de la déclaration est sanctionnée par l'amende de l'article 667. À défaut de paiement dans les 15 jours de la mise en demeure, le véhicule saisi est vendu par le service des Domaines (art. 554). Prescription de cinq ans (art. 555).</li>
 </ul>
 
 <h2 id="exemple">Exemple</h2>
@@ -829,10 +862,10 @@ dict(
 slug="taxe-sur-les-conventions-d-assurances", theme="entreprises-et-tva",
 court="La taxe sur les contrats d'assurance",
 h1="Assurances : la taxe spéciale incluse dans votre prime",
-title="Taxe sur les assurances au Sénégal : 14 %, 8 % habitation, 5 % groupe, 6 % transport (CGI art. 540 à 548)",
-desc="La taxe spéciale sur les conventions d'assurance est payée sur chaque prime au Sénégal : 14 % en général, 8 % multirisque habitation, 5 % assurances de groupe, 6 % transport, 7 % rentes viagères. Qui la collecte, exonérations.",
+title="Taxe sur les assurances au Sénégal : 14 %, 8 % habitation, 5 % groupe, 6 % navigation (CGI art. 540 à 548)",
+desc="La taxe spéciale sur les conventions d'assurance est payée sur chaque prime au Sénégal : 14 % en général, 8 % multirisque habitation, 5 % assurances de groupe, 6 % navigation, 7 % rentes viagères. Qui la collecte, exonérations.",
 arts="CGI, art. 540 à 548", statut="ok",
-essentiel="Toute convention d'assurance conclue avec un assureur sénégalais ou étranger supporte une taxe spéciale annuelle sur les sommes payées à l'assureur (art. 540 et 541). Le taux général est de 14 %, avec des taux réduits : 8 % pour la multirisque habitation, 5 % pour les assurances de groupe, 6 % pour les risques de transport, 7 % pour les rentes viagères (art. 542). L'assureur la collecte et la verse chaque trimestre (art. 544).",
+essentiel="Toute convention d'assurance conclue avec un assureur sénégalais ou étranger supporte une taxe spéciale annuelle sur les sommes payées à l'assureur (art. 540 et 541). Le taux général est de 14 %, avec des taux réduits : 8 % pour la multirisque habitation, 5 % pour les assurances de groupe, 6 % pour les risques de navigation maritime, fluviale ou aérienne, 7 % pour les rentes viagères (art. 542). L'assureur la collecte et la verse chaque trimestre (art. 544).",
 corps="""
 <h2 id="taux">Les taux</h2>
 <div class="table-defile"><table>
@@ -858,7 +891,7 @@ corps="""
 </ul>
 
 <h2 id="exoneres">Exonérations</h2>
-<p>Notamment les réassurances, les assurances mutuelles agricoles couvrant des risques agricoles et les contrats que des dispositions spéciales exonèrent du timbre et de l'enregistrement (art. 540).</p>
+<p>Sont exonérés notamment (art. 540) : les assurances sur la vie et assimilées ; les réassurances ; les assurances mutuelles agricoles couvrant des risques agricoles ; les contrats vie ou de rente viagère souscrits par des personnes sans domicile ni résidence habituelle au Sénégal ; les contrats dont le risque est situé hors du Sénégal ; les assurances exonérées de timbre et d'enregistrement par des dispositions spéciales.</p>
 
 <h2 id="exemple">Exemple</h2>
 <p>Une prime d'assurance automobile hors taxe de 200 000 FCFA supporte 14 %, soit 28 000 FCFA de taxe.</p>
@@ -877,13 +910,13 @@ h1="Alcool, tabac, véhicules importés, téléphones : ce que les lois de septe
 title="Taxe sur l'alcool 65 %, tabac 100 % au Sénégal : les hausses de la loi 2025-17 (CGI art. 413, 434, 439)",
 desc="La loi n° 2025-17 a porté la taxe sur les alcools de 50 % à 65 % (de 25 % à 40 % pour la production locale), la taxe sur les tabacs de 70 % à 100 %, et étendu la taxe de 10 % à tous les véhicules importés. Les textes et ce qu'ils changent.",
 arts="CGI, art. 408 à 440 ; lois n° 2025-17 et 2025-18", statut="ok",
-essentiel="La loi n° 2025-17 du 27 septembre 2025 a relevé la taxe spécifique sur les alcools de 50 % à 65 %, et de 25 % à 40 % pour les boissons alcoolisées produites localement (art. 413), la taxe sur les tabacs de 70 % à 100 % (art. 434), et étendu la taxe de 10 % des véhicules de tourisme à tous les véhicules importés (art. 439 et 440). La loi n° 2025-18 a mis fin à la suspension des droits et de la TVA sur les téléphones importés.",
+essentiel="La loi n° 2025-17 du 27 septembre 2025 a relevé la taxe spécifique sur les alcools de 50 % à 65 %, et de 25 % à 40 % pour les boissons alcoolisées produites localement (art. 413), la taxe sur les tabacs de 70 % à 100 % (art. 434), et étendu la taxe de 10 % des véhicules de tourisme à tous les véhicules importés (art. 439 et 440). La loi n° 2025-18 a modifié l'article 7 de la loi RUTEL : les téléphones qu'elle vise sont recherchés en paiement des droits et taxes à l'importation et de la TVA.",
 corps="""
 <h2 id="tableau">Avant et après</h2>
 <div class="table-defile"><table>
 <thead><tr><th>Taxe</th><th>Avant (CGI, janvier 2025)</th><th>Depuis la loi n° 2025-17</th></tr></thead>
 <tbody>
-<tr><td>Alcools et liquides alcoolisés importés</td><td>50 %</td><td>65 %</td></tr>
+<tr><td>Alcools et liquides alcoolisés (taux général)</td><td>50 %</td><td>65 %</td></tr>
 <tr><td>Boissons alcoolisées produites localement</td><td>25 %</td><td>40 %</td></tr>
 <tr><td>Tabacs</td><td>70 %</td><td>100 %</td></tr>
 <tr><td>Taxe de 10 % sur les véhicules</td><td>véhicules de tourisme</td><td>tous les véhicules importés</td></tr>
@@ -892,16 +925,16 @@ corps="""
 
 <h2 id="additionnelle">Ce qui ne change pas</h2>
 <ul>
-<li>La taxe additionnelle sur les boissons alcoolisées : 800 FCFA par litre d'alcool entre 6° et 15°, 3 000 FCFA au-delà de 15° (art. 413).</li>
+<li>La taxe additionnelle sur les boissons alcoolisées : 800 FCFA par litre au-dessus de 6° et jusqu'à 15°, 3 000 FCFA par litre au-dessus de 15°, liquidée sur la quantité de liquide alcoolisé contenue dans chaque boisson ; elle ne s'applique pas aux vins en vrac destinés à la mise en bouteille, en emballages de 200 litres ou plus (art. 413, a).</li>
 <li>Le taux de 5 % sur les boissons non alcoolisées, sodas, eaux gazeuses et jus (art. 411 et 413, b).</li>
 <li>La base : prix de vente hors TVA, ou valeur en douane majorée des droits à l'importation (art. 408).</li>
 </ul>
 
 <h2 id="tabac">Le tabac au sens large</h2>
-<p>La taxe sur les tabacs vise aussi les chichas, pipes à eau, inhalateurs avec ou sans nicotine et cigarettes électroniques (art. 432).</p>
+<p>La taxe sur les tabacs vise aussi les chichas, pipes à eau, inhalateurs avec ou sans nicotine et cigarettes électroniques (art. 432). Pour les cigarettes, la base ne peut être inférieure à 280 FCFA par paquet de 20 (art. 408 ; arrêté n° 019479 du 17 août 2018).</p>
 
 <h2 id="telephones">Les téléphones</h2>
-<p>La loi n° 2025-18 du même jour a modifié la loi sur la RUTEL : les téléphones fixes et mobiles importés sont désormais soumis aux droits et taxes à l'importation et à la TVA.</p>
+<p>La loi n° 2025-18 du même jour prévoit que les appareils de téléphone fixe et mobile destinés aux personnes visées à l'article 2 de la loi RUTEL (n° 2008-46) sont recherchés en paiement des droits et taxes à l'importation et de la TVA (article 7 modifié). Le texte de cet article 2 n'étant pas dans notre corpus, la portée exacte est à vérifier.</p>
 
 <h2 id="exemple">Exemple</h2>
 <p>Pour une boisson alcoolisée importée dont la base taxable est de 10 000 FCFA, la taxe spécifique passe de 5 000 à 6 500 FCFA, avant taxe additionnelle et TVA.</p>

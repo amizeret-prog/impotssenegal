@@ -169,6 +169,14 @@ def plain(s):
     return re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
+def resume_court(html, n):
+    """Résumé coupé à la fin d'un mot, avec points de suspension."""
+    t = plain(html)
+    if len(t) <= n:
+        return t
+    return t[:n].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 def mots(s):
     return len(plain(s).split())
 
@@ -180,17 +188,17 @@ def sm(chemin, prio="0.7"):
 # ----------------------------------------------------------------- chiffres clés du CGI en vigueur
 # (article, groupe, objet, règle, fiche)
 REPERES = [
- (52, "Impôt sur le revenu", "Seuil d'exonération", "Revenu net imposable jusqu'à 630 000 FCFA : exonéré", "impot-sur-le-revenu-bareme-parts"),
+ (52, "Impôt sur le revenu", "Seuil d'exonération", "Revenu net imposable jusqu'à 630 000 FCFA : exonéré de l'impôt calculé au barème ; les retenues libératoires sur dividendes et intérêts restent dues", "impot-sur-le-revenu-bareme-parts"),
  (173, "Impôt sur le revenu", "Barème", "0 %, 20 %, 30 %, 35 %, 37 %, 40 % puis 43 % au-delà de 50 millions", "impot-sur-le-revenu-bareme-parts"),
  (174, "Impôt sur le revenu", "Parts et réduction pour charges de famille", "De 10 % (1,5 part) à 45 % (5 parts), avec minimum et maximum ; 5 parts au plus", "impot-sur-le-revenu-bareme-parts"),
  (168, "Impôt sur le revenu", "Abattement sur salaires", "30 %, plafonné à 900 000 FCFA par an", "salaire-retenue-a-la-source-abattement-30"),
  (164, "Impôt sur le revenu", "Abattement sur pensions", "40 %, au moins 1 800 000 FCFA", "salaire-retenue-a-la-source-abattement-30"),
- (185, "Impôt sur le revenu", "Reversement des retenues sur salaires", "Dans les 15 premiers jours du mois suivant", "salaire-retenue-a-la-source-abattement-30"),
+ (185, "Impôt sur le revenu", "Reversement des retenues sur salaires", "Dans les 15 premiers jours du mois suivant ; trimestriellement (15 premiers jours de janvier, avril, juillet et octobre) pour les employeurs au réel simplifié ou à la CGU et lorsque les retenues mensuelles ne dépassent pas 20 000 FCFA", "salaire-retenue-a-la-source-abattement-30"),
  (68, "Revenus fonciers", "Déduction forfaitaire", "30 % des loyers bruts", "revenus-fonciers-loyers-cgf"),
- (75, "Revenus fonciers", "Contribution globale foncière", "Loyers bruts annuels jusqu'à 30 millions ; minimum 30 000 FCFA (art. 78)", "revenus-fonciers-loyers-cgf"),
+ (75, "Revenus fonciers", "Contribution globale foncière", "Sur option, pour les personnes physiques dont les loyers bruts annuels prévisionnels ne dépassent pas 30 millions ; minimum 30 000 FCFA (art. 78)", "revenus-fonciers-loyers-cgf"),
  (201, "Retenues à la source", "Retenue sur loyers", "5 % HT ; pas de retenue sous 150 000 FCFA de loyer mensuel", "retenues-a-la-source-prestataires-loyers"),
- (200, "Retenues à la source", "Retenue sur prestations de services", "5 % HT dès 25 000 FCFA par facture, versée à une personne physique", "retenues-a-la-source-prestataires-loyers"),
- (212, "Retenues à la source", "Professions médicales en clinique privée (art. 212 ter)", "10 % HT, libératoire", "professions-liberales-retenue-a-la-source"),
+ (200, "Retenues à la source", "Retenue sur prestations de services", "5 % HT dès 25 000 FCFA par facture, sur les prestations payées à des personnes physiques résidentes non imposées au réel (hôteliers et restaurateurs exclus)", "retenues-a-la-source-prestataires-loyers"),
+ (212, "Retenues à la source", "Retenue sur les sommes versées par les établissements de soins privés aux professions médicales et paramédicales non salariées", "10 % HT, libératoire de l'impôt sur le revenu", "professions-liberales-retenue-a-la-source"),
  (267, "Employeurs", "Contribution forfaitaire à la charge des employeurs", "3 % de la masse salariale", "salaires-moins-de-30-ans-contribution-forfaitaire"),
  (263, "Employeurs", "Exonérations de CFCE", "Entreprises nouvelles hors grandes entreprises : 3 ans ; 50 emplois CDI créés : 3 ans", "salaires-moins-de-30-ans-contribution-forfaitaire"),
  (135, "Petites entreprises", "Seuil de la CGU", "Chiffre d'affaires TTC jusqu'à 50 millions", "contribution-globale-unique-cgu"),
@@ -206,18 +214,18 @@ REPERES = [
  (369, "TVA", "Taux", "18 % ; 10 % pour l'hébergement touristique agréé", "tva-taux-declaration-facture-electronique"),
  (363, "TVA", "Exigibilité", "Au plus tard le 15 du mois suivant", "tva-taux-declaration-facture-electronique"),
  (390, "TVA", "Remboursement de crédit", "Crédit d'au moins 500 000 FCFA", "tva-taux-declaration-facture-electronique"),
- (472, "Enregistrement", "Ventes et mutations", "5 % immeubles ; 3 % meubles ; 2 % ligne directe ; 1 % logement social ; 10 % donations", "droits-enregistrement-vente-immeuble"),
+ (472, "Enregistrement", "Ventes et mutations", "Ventes d'immeubles et de fonds de commerce, mutations par décès : 5 % ; ventes de meubles et échanges d'immeubles : 3 % ; mutations à titre gratuit entre époux et en ligne directe : 2 % (donations après abattement de 50 %, art. 468-19) ; autres donations : 10 % ; ventes de logements sociaux par un promoteur agréé : 1 %", "droits-enregistrement-vente-immeuble"),
  (464, "Enregistrement", "Délais", "Acte notarié d'immeuble : 10 jours ; succession : 1 an", "droits-enregistrement-vente-immeuble"),
  (468, "Enregistrement", "Abattement sur succession", "200 millions de FCFA", "succession-donation-droits"),
  (516, "Enregistrement", "Timbre des quittances", "Dispense jusqu'à 100 000 FCFA, 1 % du total au-delà (LFR 2026)", "timbre-quittances-paiement-especes"),
  (220, "Retenues à la source", "Contribution des opérateurs de monnaie électronique (art. 220 ter)", "8 %, 9 % puis 10 % du chiffre d'affaires (LFR 2026) ; taxe de 0,5 % sur les transferts abrogée", "mobile-money-code-marchand-transferts-impots"),
- (294, "Foncier", "Contribution foncière des propriétés bâties", "5 % de la valeur locative", "contribution-fonciere-impot-sur-les-proprietes"),
- (285, "Foncier", "Exonération de la résidence principale", "Valeur locative jusqu'à 1 500 000 FCFA", "contribution-fonciere-impot-sur-les-proprietes"),
- (556, "Foncier", "Plus-value immobilière", "15 % (terrain non bâti) ou 10 %", "plus-value-immobiliere"),
- (551, "Véhicules", "Taxe spéciale sur les voitures des sociétés", "50 000, 100 000 ou 200 000 FCFA selon la puissance", "taxe-vehicules-de-societes-tvs"),
+ (285, "Foncier", "Résidence principale", "Exonérée pour la part de la valeur locative qui ne dépasse pas 1 500 000 FCFA, pour un seul immeuble occupé par le propriétaire ; pensionné : exonération si ses revenus nets de l'année précédente n'excèdent pas 1 800 000 FCFA", "contribution-fonciere-impot-sur-les-proprietes"),
+ (556, "Foncier", "Plus-value immobilière", "15 % (terrain non bâti ou insuffisamment bâti) ou 10 %, sur les terrains, bâtis ou non, et les droits réels immobiliers ; la cession directe d'un fonds de commerce n'est pas visée", "plus-value-immobiliere"),
+ (551, "Véhicules", "Taxe spéciale sur les voitures particulières des sociétés", "50 000 FCFA (4 CV au plus), 100 000 FCFA (5 à 11 CV), 200 000 FCFA (plus de 11 CV) par an, due par les sociétés ayant leur siège au Sénégal, les établissements publics industriels et commerciaux et les sociétés étrangères passibles de l'IS ; les particuliers n'en sont pas redevables (art. 550)", "taxe-vehicules-de-societes-tvs"),
  (537, "Enregistrement", "Publicité foncière", "Droits fixes 30 000 / 20 000 / 5 000 FCFA, 0,80 % proportionnel, remboursement des frais d'immatriculation à 1 % (LFR 2026)", "droits-enregistrement-vente-immeuble"),
- (549, "Véhicules", "Taxe annuelle sur les véhicules", "Perçue sur le carburant : 1 000 FCFA par hectolitre (art. 444)", "vehicules-vignette-taxe-importation"),
- (589, "Contrôle et recours", "Durée de la vérification", "12 mois ; 4 mois sous 1 milliard de chiffre d'affaires", "controle-fiscal-verification-delais"),
+ (549, "Véhicules", "Taxe annuelle sur les véhicules et engins à moteur", "Incluse dans le prix du carburant : 1 000 FCFA par hectolitre dans la taxe sur les produits pétroliers (art. 444 et 549)", "vehicules-vignette-taxe-importation"),
+ (589, "Contrôle et recours", "Durée de la vérification", "12 mois ; 4 mois si le chiffre d'affaires ou les dépenses sont inférieurs à 1 milliard HT pour chacune des années vérifiées ; prorogations prévues par l'article", "controle-fiscal-verification-delais"),
+ (294, "Foncier", "Contribution foncière des propriétés bâties", "5 % de la valeur locative", "contribution-fonciere-impot-sur-les-proprietes"),
  (611, "Contrôle et recours", "Réponse au redressement", "30 jours ; le silence vaut acceptation", "controle-fiscal-verification-delais"),
  (627, "Contrôle et recours", "Délai de reprise", "4 ans ; 10 ans en cas d'activité occulte (art. 629)", "controle-fiscal-verification-delais"),
  (637, "Contrôle et recours", "Conservation des documents", "10 ans", "controle-fiscal-verification-delais"),
@@ -227,6 +235,7 @@ REPERES = [
  (709, "Contrôle et recours", "Recours au tribunal", "2 mois après le rejet", "recours-reclamation-remise-gracieuse"),
 ]
 REP_ARTS = {r[0] for r in REPERES}
+LIB_REP = {212: "212 ter", 551: "550 et 551"}
 
 
 def autoliens(html):
@@ -362,7 +371,7 @@ def theme_pages():
     for slug, nom, ic, intro in THEMES:
         chemin = "/themes/%s/" % slug
         fs = [f for f in FICHES if f["theme"] == slug]
-        cartes = "".join('<a class="carte" href="/fiches/%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">Lire la fiche</span></a>' % (f["slug"], ICONES[ic], e(f["h1"]), e(plain(f["essentiel"])[:150] + "…")) for f in fs)
+        cartes = "".join('<a class="carte" href="/fiches/%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">Lire la fiche</span></a>' % (f["slug"], ICONES[ic], e(f["h1"]), e(resume_court(f["essentiel"], 150))) for f in fs)
         vus = []
         for f in fs:
             o = OUTIL_SLUG.get(f.get("outil"))
@@ -406,21 +415,21 @@ def chiffres_page():
                 continue
             ident = ' id="art-%d"' % a if a not in vus else ""
             vus.add(a)
-            rows += '<tr%s><td><b>Art. %d</b></td><td>%s</td><td>%s</td><td><a href="/fiches/%s/">Fiche</a></td></tr>' % (ident, a, e(objet), e(regle), fiche)
+            rows += '<tr%s><td><b>Art. %s</b></td><td>%s</td><td>%s</td><td><a href="/fiches/%s/">Fiche</a></td></tr>' % (ident, LIB_REP.get(a, str(a)), e(objet), e(regle), fiche)
         html += '<h2 id="%s">%s</h2><div class="table-defile"><table><thead><tr><th>Article</th><th>Objet</th><th>Règle en vigueur</th><th></th></tr></thead><tbody>%s</tbody></table></div>' % (
             re.sub(r"[^a-z]+", "-", plain(g).lower().encode("ascii", "ignore").decode()).strip("-"), g, rows)
     main = bandeau([(chemin, "Chiffres clés")], "Les chiffres clés du Code général des impôts en vigueur",
                    etiquette("%d repères" % len(REPERES), "livre") + etiquette("CGI, édition DGID de janvier 2025", "ok") + etiquette("Mis à jour le " + MAJ, "cal"),
-                   "Taux, seuils et délais du Code général des impôts actuellement applicable, avec l'article qui les fixe et la fiche qui les explique. Ils restent valables tant que le nouveau CGI n'est pas publié et entré en vigueur.")
+                   "Taux, seuils et délais du Code général des impôts actuellement applicable, avec l'article qui les fixe et la fiche qui les explique. Ils s'appliquent jusqu'à leur modification par une loi publiée au Journal officiel, qu'il s'agisse du nouveau CGI ou d'une loi de finances. Dernière relecture de ces chiffres : 14 décembre 2026, sur le CGI de janvier 2025 et la loi n° 2025-17.")
     main += '<div class="conteneur page-simple"><div class="prose article">'
-    main += '<p class="encart">Ces chiffres viennent de l\'édition annotée du CGI publiée par la DGID (mise à jour de janvier 2025), complétée des changements de la loi n° 2025-17 quand nous les avons identifiés. Seul le texte publié au Journal officiel fait foi. Une erreur ? <a href="/poser-une-question/?depuis=chiffres-cles">Signalez-la</a>.</p>'
+    main += '<p class="encart">Ces chiffres viennent de l\'édition annotée du CGI publiée par la DGID (mise à jour de janvier 2025), complétée des changements de la loi n° 2025-17 quand nous les avons identifiés. Une loi de finances postérieure peut avoir modifié l\'un de ces chiffres sans que nous l\'ayons relevé. Seul le texte publié au Journal officiel fait foi. Une erreur ? <a href="/poser-une-question/?depuis=chiffres-cles">Signalez-la</a>.</p>'
     main += html + alertes("chiffres-cles") + "</div></div>"
     page(chemin, "Chiffres clés du Code général des impôts du Sénégal : taux, seuils, délais (CGI 2026)", "Tous les taux, seuils et délais du CGI sénégalais en vigueur : impôt sur le revenu, CGU, IS, TVA, CFCE, enregistrement, foncier, contrôle, avec l'article de référence.", main,
          jsonld=[{"@context": "https://schema.org", "@type": "Legislation", "name": "Code général des impôts du Sénégal", "legislationIdentifier": "Loi n° 2012-31", "legislationDate": "2012-12-31", "legislationJurisdiction": "SN", "inLanguage": "fr"}])
     sm(chemin, "0.9")
     INDEX.append({"t": "Chiffres clés du CGI en vigueur", "u": chemin, "y": "page", "l": "Repères", "k": "taux seuils delais articles cgi chiffres bareme", "r": "Taux, seuils et délais du CGI, article par article."})
     for a, g, objet, regle, fiche in REPERES:
-        INDEX.append({"t": "Art. %d : %s" % (a, objet), "u": "%s#art-%d" % (chemin, a), "y": "article", "n": a, "l": "CGI, " + g, "k": objet, "r": regle})
+        INDEX.append({"t": "Art. %s : %s" % (LIB_REP.get(a, str(a)), objet), "u": "%s#art-%d" % (chemin, a), "y": "article", "n": a, "l": "CGI, " + g, "k": objet, "r": regle})
 
 
 
@@ -528,9 +537,9 @@ def code_pages():
 
 # ----------------------------------------------------------------- modèles de lettres
 LETTRES = [
- ("recours", "Recours hiérarchique après un contrôle fiscal", "Vous contestez, sur un point de droit, une imposition établie après un contrôle. À déposer dans les deux mois de la notification du titre de perception.", "art. 707 et 708", "recours-reclamation-remise-gracieuse"),
- ("remise", "Demande de remise ou de modération (remise gracieuse)", "Vous reconnaissez devoir l'impôt mais votre situation ne vous permet pas de le payer. Un versement partiel préalable est obligatoire.", "art. 706", "recours-reclamation-remise-gracieuse"),
- ("restitution", "Réclamation en restitution d'un impôt payé à tort", "Vous avez payé trop ou par erreur. À déposer dans les deux ans du paiement.", "art. 692 et 693", "recours-reclamation-remise-gracieuse"),
+ ("recours", "Recours hiérarchique après un contrôle fiscal", "Vous contestez, sur un point de droit, une imposition établie après un contrôle. À déposer dans les deux mois de la notification du titre de perception, avec les copies de la procédure contestée.", "art. 707 et 708", "recours-reclamation-remise-gracieuse"),
+ ("remise", "Demande de remise ou de modération (remise gracieuse)", "Vous reconnaissez devoir l'impôt mais votre situation ne vous permet pas de le payer. Un versement préalable au comptable (effort fiscal) et la copie du titre exécutoire sont obligatoires.", "art. 706", "recours-reclamation-remise-gracieuse"),
+ ("restitution", "Réclamation en restitution d'un impôt payé à tort", "Vous avez payé trop ou par erreur. En règle générale, dans les deux ans du paiement ; certains impôts ont un délai propre.", "art. 692 et 693", "recours-reclamation-remise-gracieuse"),
  ("quitus", "Demande de quitus fiscal", "Vous avez besoin d'un quitus pour être payé par l'État ou pour un dossier. Droit de timbre de 2 000 FCFA.", "art. 524 et 599", "quitus-fiscal-marches-publics-precompte-tva"),
 ]
 
@@ -571,7 +580,7 @@ def lettres_page():
 # (affirmation, est_vrai, explication, fiche)
 JEU = [
  ("Un salarié qui n'a que son salaire doit déposer une déclaration annuelle de revenus.", False, "Les retenues de l'employeur sont libératoires pour celui qui n'a que des salaires (art. 59).", "declaration-annuelle-revenus-1er-mai"),
- ("Les intérêts d'un compte d'épargne bancaire supportent une retenue de 8 %.", True, "Le taux de 16 % des revenus de créances est ramené à 8 % pour les comptes de dépôt bancaires (art. 173).", "dividendes-interets-epargne-impot"),
+ ("Les intérêts d'un compte de dépôt bancaire supportent une retenue de 8 %.", True, "Le taux de 16 % des revenus de créances est ramené à 8 % pour les comptes de dépôts et comptes courants bancaires (art. 173, 2). Les intérêts d'un livret d'épargne de particulier sont exonérés dans la limite fixée par arrêté (art. 105, 3).", "dividendes-interets-epargne-impot"),
  ("La TRIMF est un pourcentage du salaire.", False, "C'est un montant forfaitaire par tranche, de 900 à 36 000 FCFA par an (art. 282).", "trimf-taxe-representative-minimum-fiscal"),
  ("Une pension de retraite bénéficie de l'abattement de 30 % des salaires.", False, "Les pensions ont leur propre abattement de 40 %, au minimum 1 800 000 FCFA ; celui de 30 % ne s'applique pas (art. 164 et 168).", "pension-retraite-impot-sur-le-revenu"),
  ("Le loyer d'un appartement nu à usage d'habitation est soumis à la TVA.", False, "Les locations d'immeubles nus à usage d'habitation sont exonérées (art. 361).", "exonerations-de-tva-liste"),
@@ -593,7 +602,7 @@ JEU = [
  ("Une voiture de fonction de plus de 11 CV ajoute 77 500 FCFA par mois au salaire imposable.", True, "C'est la valeur fixée par l'arrêté n° 012914 du 31 juillet 2013 pris pour l'article 166.", "avantages-en-nature-logement-voiture-salaire"),
  ("Les pièces comptables doivent être conservées cinq ans.", False, "Le délai de conservation est de dix ans (art. 637).", "declaration-existence-ninea-obligations"),
  ("Un commerçant à la CGU paie aussi la contribution économique locale.", False, "La CGU en tient lieu, et la CEL vise les régimes du bénéfice réel (art. 134 et 320).", "contribution-economique-locale-cel"),
- ("Une société paie 200 000 FCFA par an pour une voiture particulière de 14 CV.", True, "Tarif de la taxe spéciale au-delà de 11 CV (art. 551).", "taxe-vehicules-de-societes-tvs"),
+ ("Une société paie 200 000 FCFA par an pour une voiture particulière de 14 CV.", True, "Droit, en principe : la taxe spéciale sur les voitures particulières des personnes morales est de 200 000 FCFA par an au-delà de 11 CV (art. 550 et 551), sauf exonérations (taxis, location sans chauffeur, auto-écoles, véhicules de démonstration des négociants, compétition).", "taxe-vehicules-de-societes-tvs"),
  ("Une assurance automobile supporte une taxe de 14 % sur la prime.", True, "C'est le taux applicable à toutes les assurances qui n'ont pas de taux particulier (art. 542).", "taxe-sur-les-conventions-d-assurances"),
  ("Les dividendes d'une société sénégalaise sont imposés au barème progressif jusqu'à 43 %.", False, "Ils supportent une retenue de 10 %, libératoire pour le particulier (art. 173 et 203).", "dividendes-interets-epargne-impot"),
 ]
@@ -631,9 +640,9 @@ VEILLE = [
  ("2026-12-12", "12 décembre 2026", "La DGID détaille quelques mesures à la radio", "Talla Niang (DGID) évoque sur RFM la retenue de 10 % pour certains revenus des médecins et la formalisation de l'informel, avec tenue d'une comptabilité et obligations déclaratives. Ce sont des déclarations, pas un texte.", "Senego, 12 décembre 2026", "declaration", "professions-liberales-retenue-a-la-source"),
  ("2026-12-11", "11 décembre 2026", "Le ministère publie « ce qu'il faut retenir » du nouveau CGI", "Un Code unique de cinq livres, des allègements pour les salaires des moins de 30 ans et les petits paiements en espèces, un élargissement de l'assiette au numérique, au mobile money, aux jeux et aux professions libérales. Aucun taux détaillé.", "Note du ministère des Finances, rapportée par Le Soleil", "projet", "nouveau-cgi-ce-qui-change-pour-vous"),
  ("2026-12-10", "10 décembre 2026", "Adoption du projet de loi portant Code général des impôts", "Le Conseil des ministres adopte le projet. Le texte n'est pas public : il doit être déposé à l'Assemblée nationale, voté, promulgué et publié avant de s'appliquer.", "Communiqué du Conseil des ministres", "officiel", "nouveau-cgi-quand-entre-en-vigueur"),
- ("2025-10-02", "2 octobre 2025", "Publication des lois n° 2025-17 et 2025-18 au Journal officiel", "Taxe sur les transferts d'argent rétablie à 0,5 % plafonnée à 2 000 FCFA, prélèvement de 0,5 % sur les paiements marchands, taxes sur les jeux, alcool à 65 %, tabac à 100 %, taxe de 10 % sur tous les véhicules importés, timbre de 1 % sur les paiements en espèces, fin de la suspension des droits sur les téléphones importés.", "Journal officiel n° 7853", "jo", "alcool-tabac-taxes-specifiques-2025"),
+ ("2025-10-02", "2 octobre 2025", "Publication des lois n° 2025-17 et 2025-18 au Journal officiel", "Taxe sur les transferts d'argent instituée au taux de 0,5 %, plafonnée à 2 000 FCFA par transaction (art. 395 et 399), prélèvement de 0,5 % sur les paiements marchands, taxes sur les jeux, alcool à 65 %, tabac à 100 %, taxe de 10 % sur tous les véhicules importés, timbre de 1 % sur les paiements en espèces, fin de la suspension des droits sur les téléphones importés.", "Journal officiel n° 7853", "jo", "alcool-tabac-taxes-specifiques-2025"),
  ("2025-09-27", "27 septembre 2025", "Nouveau Code des investissements", "La loi n° 2025-16 réforme le Code des investissements et ses avantages fiscaux.", "Deloitte Société d'Avocats", "l2025", "investissement-avantages-fiscaux"),
- ("2025-01-06", "6 janvier 2025", "Loi de finances pour 2025", "La loi n° 2025-02 modifie notamment le remboursement des crédits de TVA (quinze jours après approbation), impose un quitus de moins de trente jours pour payer certaines sociétés étrangères et crée la retenue de 10 % sur les honoraires des médecins payés par les cliniques.", "CGI, édition annotée de la DGID, janvier 2025", "cgi", "credit-de-tva-remboursement"),
+ ("2025-01-06", "6 janvier 2025", "Loi de finances pour 2025", "La loi n° 2025-02 modifie notamment le remboursement des crédits de TVA (quinze jours après approbation), impose un quitus de moins de trente jours pour payer certaines sociétés étrangères et crée une retenue libératoire de 10 % sur les sommes versées par les établissements de soins privés aux médecins et paramédicaux non salariés (art. 212 ter).", "CGI, édition annotée de la DGID, janvier 2025", "cgi", "credit-de-tva-remboursement"),
 ]
 
 
@@ -707,7 +716,7 @@ MESURES = [
  ("Retour de la dispense de timbre jusqu'à 100 000 FCFA", "Annoncée pour le nouveau Code, la dispense pour les quittances jusqu'à 100 000 FCFA est déjà rétablie par la loi de finances rectificative pour 2026, mise en vigueur par décret le 19 novembre 2026.", "Note du ministère des Finances ; LFR 2026", "timbre-quittances-paiement-especes"),
  ("Économie numérique et plateformes étrangères", "L'économie numérique et le commerce en ligne entrent dans l'élargissement de l'assiette ; selon la presse, les entreprises numériques non résidentes seraient imposées en cas de présence significative.", "Note du ministère des Finances ; Seneweb", "economie-numerique-plateformes-etrangeres"),
  ("Mobile money", "La monnaie électronique est visée par la note du ministère. La LFR 2026 a déjà supprimé la taxe de 0,5 % sur les transferts et le code marchand et créé une contribution des opérateurs de 8 à 10 % de leur chiffre d'affaires. Paiement des impôts par mobile money facilité.", "Note du ministère des Finances ; LFR 2026", "mobile-money-code-marchand-transferts-impots"),
- ("Professions libérales et réglementées", "Davantage de retenues à la source ; selon la DGID, 10 % pour certains revenus des médecins exerçant dans plusieurs cliniques, avec déclaration annuelle maintenue.", "Note du ministère des Finances ; DGID", "professions-liberales-retenue-a-la-source"),
+ ("Professions libérales et réglementées", "Davantage de retenues à la source (note du ministère). Déjà en vigueur : retenue libératoire de 10 % sur les sommes versées par les établissements de soins privés aux professions médicales et paramédicales non salariées (CGI, art. 212 ter). Selon un responsable de la DGID, le projet viserait aussi certains revenus des médecins exerçant dans plusieurs cliniques ou hors de leur activité principale, avec déclaration annuelle maintenue (déclaration, pas un texte).", "Note du ministère des Finances ; DGID", "professions-liberales-retenue-a-la-source"),
  ("Informel, agriculture, élevage", "Formalisation de l'informel, contribution globale agricole, neutralité de la TVA sur les aliments du bétail.", "Note du ministère des Finances ; DGID", "secteur-informel-nouveau-cgi"),
  ("Jeux, lutte, droits d'auteur", "Jeux de hasard y compris en ligne, lutte professionnelle, droits d'auteur et droits voisins dans l'assiette.", "Note du ministère des Finances", "jeux-de-hasard-lutte-droits-d-auteur"),
  ("Investissement et recherche", "Avantages pour les secteurs stratégiques et l'industrie pharmaceutique, crédit d'impôt recherche et développement, régime de recyclage d'actifs, incitations aux dépenses de responsabilité sociétale.", "Note du ministère des Finances", "investissement-avantages-fiscaux"),
@@ -722,7 +731,7 @@ def nouveau_cgi_page():
     blocs = "".join('<h2 id="m%d">%d. %s</h2><p>%s</p><p class="note-source"><span class="etiquette etiquette-attente">Projet : pas encore en vigueur</span> Source : %s.</p><p><a class="lien-fleche" href="/fiches/%s/">Ce qui s\'applique aujourd\'hui et ce qui reste à confirmer %s</a></p>' % (i, i, e(t), e(x), e(s), f, ICONES["fleche"]) for i, (t, x, s, f) in enumerate(MESURES, 1))
     main = bandeau([(chemin, "Nouveau CGI 2026")], "Nouveau Code général des impôts 2026 : ce qui est annoncé",
                    etiquette("Projet adopté en Conseil des ministres le 10 décembre 2026", "attente") + etiquette("Pas encore en vigueur", "attente") + etiquette("Mis à jour le " + MAJ, "cal"),
-                   "Les douze grandes orientations du projet, telles que le ministère des Finances les présente, chacune reliée à la fiche qui compare avec le droit en vigueur.")
+                   "Les douze grandes orientations du projet, d'après la note du ministère des Finances, complétées des déclarations de la DGID et d'informations de presse signalées comme telles, chacune reliée à la fiche qui compare avec le droit en vigueur.")
     main += '<div class="conteneur page-simple"><div class="prose article">'
     main += '<section class="essentiel"><b>%s L\'essentiel</b><p>Le Conseil des ministres a adopté le projet de loi portant Code général des impôts le 10 décembre 2026. Selon le ministère des Finances, il est le fruit de près de vingt mois de travail et de la consultation de près de quatre-vingts structures, et vise à faire passer la pression fiscale d\'environ 18 %% vers la norme communautaire de 20 %% en élargissant le nombre de contribuables plutôt qu\'en relevant les taux. Le texte doit encore être voté par l\'Assemblée nationale. Aucun article, aucun taux détaillé ni aucune date d\'entrée en vigueur ne sont publiés à ce jour. <a href="/suivi-du-projet-de-loi/">Suivre les étapes</a>.</p></section>' % ICONES["eclair"]
     main += blocs
@@ -738,7 +747,7 @@ def nouveau_cgi_page():
 
 ETAPES = [
  ("10 décembre 2026", "Adoption du projet de loi en Conseil des ministres", "ok", "Fait"),
- ("11 décembre 2026", "Diffusion de la note du ministère des Finances « ce qu'il faut retenir »", "ok", "Fait"),
+ ("Décembre 2026 (rapportée par Le Soleil le 11 décembre)", "Diffusion de la note du ministère des Finances « ce qu'il faut retenir »", "ok", "Fait"),
  ("À venir", "Dépôt du projet de loi à l'Assemblée nationale : le texte devient public", "attente", "Attendu"),
  ("À venir", "Examen et rapport de la commission des finances", "attente", "Attendu"),
  ("À venir", "Vote en séance plénière", "attente", "Attendu"),
@@ -858,7 +867,7 @@ def pages_simples():
            "<li><strong>Le projet de nouveau CGI</strong> : communiqué du Conseil des ministres du 10 décembre 2026 et note du ministère des Finances « Nouveau Code général des impôts (CGI) : ce qu'il faut retenir ». Le texte du projet n'est pas encore public.</li>"
            "<li><strong>Les déclarations de responsables</strong> de l'administration fiscale rapportées par la presse, toujours signalées comme telles.</li></ul>"
            "<h2>Les niveaux de vérification</h2><ul class=\"sources\"><li><span>Règle relevée dans le CGI en vigueur</span><span class=\"etiquette etiquette-ok\">CGI en vigueur, article relevé</span></li><li><span>Règle d'une loi publiée lue à travers des sources concordantes</span><span class=\"etiquette etiquette-attente\">Loi publiée, sources concordantes</span></li><li><span>Mesure annoncée, pas encore votée</span><span class=\"etiquette etiquette-attente\">Projet : pas encore en vigueur</span></li><li><span>Information de presse sans source officielle</span><span class=\"etiquette etiquette-attente\">Presse, à confirmer</span></li></ul>"
-           "<h2>Nos limites, dites clairement</h2><ul><li>L'édition du CGI que nous avons lue date de janvier 2025 : une loi de finances postérieure peut avoir modifié un taux sans que nous l'ayons encore relevé. Nous corrigeons dès qu'on nous le signale.</li><li>Les mesures du nouveau CGI sont reprises de la présentation du ministère : leurs conditions exactes ne seront connues qu'avec le texte.</li><li>Les calculateurs donnent des estimations, pas des avis d'imposition.</li></ul>"
+           "<h2>Nos limites, dites clairement</h2><ul><li>L'édition du CGI que nous avons lue date de janvier 2025 : une loi de finances postérieure peut avoir modifié un taux sans que nous l'ayons encore relevé. Nous corrigeons dès qu'on nous le signale.</li><li>Les mesures du nouveau CGI sont reprises de la note du ministère des Finances, complétées de déclarations de responsables de la DGID et d'informations de presse, chacune signalée comme telle : leurs conditions exactes ne seront connues qu'avec le texte.</li><li>Les calculateurs donnent des estimations, pas des avis d'imposition.</li></ul>"
            "<h2>Ce que nous ne faisons pas</h2><p>Nous ne donnons pas de consultation fiscale individuelle et nous ne représentons pas l'administration. Pour un dossier précis, adressez-vous à votre centre des services fiscaux, à un expert-comptable ou à un conseil fiscal.</p>"
            "<p>Une erreur ? Signalez-la : elle sera vérifiée et corrigée en priorité. <a href=\"/poser-une-question/?depuis=signalement\">Écrire</a> ou <a href=\"mailto:hello@aurelienmizeret.com\">hello@aurelienmizeret.com</a>.</p>")
     simple("/qui-sommes-nous/", "Qui sommes-nous : Impôts Sénégal", "Qui sommes-nous", "Impôts Sénégal est édité par Aurélien Mizeret, éditeur de droitdutravailsenegal.com, securitesocialesenegal.com, Yoon RH et Keur Jàng.",
@@ -866,7 +875,7 @@ def pages_simples():
            "<p>Il est édité par <strong>Aurélien Mizeret</strong>, consultant et formateur, qui accompagne depuis plus de dix ans les professionnels des ressources humaines, en France, en Belgique et en Afrique de l'Ouest. Il dirige aussi <a href=\"%s\" rel=\"noopener\">Keur Jàng</a>, plateforme de formations à distance pour le Sénégal et l'Afrique de l'Ouest, et <a href=\"%s\" rel=\"noopener\">Yoon RH</a>, logiciel RH pensé pour le Code du travail 2026.</p>"
            "<h2>Notre engagement</h2><ul><li>Une information gratuite, accessible sans inscription.</li><li>Chaque règle reliée à son article et à sa source.</li><li>Ce qui s'applique séparé de ce qui est seulement annoncé.</li><li>Une indépendance totale vis-à-vis de l'administration fiscale.</li></ul>" % (e(utm("https://droitdutravailsenegal.com/", "qui", "qui")), e(utm("https://securitesocialesenegal.com/", "qui", "qui")), e(utm("https://keur-jang.com/", "qui", "qui")), e(utm("https://yoonrh.com/", "qui", "qui"))))
     simple("/mises-a-jour/", "Mises à jour du site", "Mises à jour", "Journal des mises à jour de impotssenegal.com.",
-           "<h2>14 décembre 2026</h2><ul><li>Ouverture du site : %d fiches pratiques, %d calculateurs, %d quiz.</li><li>Publication du texte intégral du CGI en vigueur (%d articles), à jour de la loi n° 2025-17, avec les textes d'application reproduits par la DGID.</li><li>Publication des %d chiffres clés du CGI en vigueur.</li><li>Modèles de lettres (recours hiérarchique, remise gracieuse, restitution, quitus), jeu « Droit ou mythe ? » et veille fiscale.</li><li>Synthèse des mesures annoncées du nouveau CGI et page de suivi du projet de loi.</li><li>Prise en compte de la loi de finances rectificative pour 2026 (décret du 19 novembre 2026) : fin de la taxe sur les transferts d'argent et du prélèvement code marchand, contribution des opérateurs de monnaie électronique, impôt minimum forfaitaire, dispense de timbre jusqu'à 100 000 FCFA.</li><li>Tableaux du Code reconstitués d'après le PDF de la DGID (train de vie, usufruit, licences, liste des médicaments exonérés) ; fiche véhicules corrigée : la taxe annuelle sur les véhicules est perçue sur le carburant.</li><li>Liens vers les sites frères : droit du travail, sécurité sociale, Keur Jàng et Yoon RH.</li></ul>" % (len(FICHES), len(OUTILS), len(QUIZ), len(ARTS), len(REPERES)))
+           "<h2>14 décembre 2026 (soir)</h2><ul><li>Audit juridique complet : chaque fiche, chaque calculateur et chaque quiz a été confronté au texte du CGI (édition DGID de janvier 2025) et de la loi n° 2025-17, renvois compris. Les mesures du projet de nouveau CGI restent présentées comme un projet.</li><li>Principales corrections : taxe sur les véhicules (le barème de l'article 551 vise les voitures des sociétés ; la taxe des particuliers est incluse dans le prix du carburant), contribution foncière de la résidence principale (abattement, art. 285), retenue de 5 %% sur les loyers payés par un particulier (art. 201), CFCE et contribution globale unique (art. 134), pénalité de 25 %% en cas de défaut de paiement (art. 671), contribution économique locale au réel simplifié (art. 337), plus-value immobilière, sursis de paiement.</li><li>Calculateurs : TRIMF du conjoint sans revenus en option, pénalités, contribution économique locale et plus-value immobilière corrigées.</li></ul><h2>14 décembre 2026</h2><ul><li>Ouverture du site : %d fiches pratiques, %d calculateurs, %d quiz.</li><li>Publication du texte intégral du CGI en vigueur (%d articles), à jour de la loi n° 2025-17, avec les textes d'application reproduits par la DGID.</li><li>Publication des %d chiffres clés du CGI en vigueur.</li><li>Modèles de lettres (recours hiérarchique, remise gracieuse, restitution, quitus), jeu « Droit ou mythe ? » et veille fiscale.</li><li>Synthèse des mesures annoncées du nouveau CGI et page de suivi du projet de loi.</li><li>Prise en compte de la loi de finances rectificative pour 2026 (décret du 19 novembre 2026) : fin de la taxe sur les transferts d'argent et du prélèvement code marchand, contribution des opérateurs de monnaie électronique, impôt minimum forfaitaire, dispense de timbre jusqu'à 100 000 FCFA.</li><li>Tableaux du Code reconstitués d'après le PDF de la DGID (train de vie, usufruit, licences, liste des médicaments exonérés) ; fiche véhicules corrigée : la taxe annuelle sur les véhicules est perçue sur le carburant.</li><li>Liens vers les sites frères : droit du travail, sécurité sociale, Keur Jàng et Yoon RH.</li></ul>" % (len(FICHES), len(OUTILS), len(QUIZ), len(ARTS), len(REPERES)))
     simple("/mentions-legales/", "Mentions légales et confidentialité", "Mentions légales et confidentialité", "Mentions légales, données personnelles et cookies de impotssenegal.com.",
            "<h2>Éditeur</h2><p>Aurélien Mizeret, consultant et formateur, Rue du Nord 25 boîte E, 7500 Tournai (Belgique), numéro d'entreprise 1004.769.352. Contact : <a href=\"mailto:hello@aurelienmizeret.com\">hello@aurelienmizeret.com</a>. Directeur de la publication : Aurélien Mizeret.</p>"
            "<h2>Hébergement</h2><p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.</p>"

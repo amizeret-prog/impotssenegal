@@ -4,8 +4,9 @@ Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour 
 
 ## Niveaux de source
 - **CGI** : Code général des impôts, loi n° 2012-31 du 31 décembre 2012, édition « CGI annoté, mis à jour janvier 2025 » publiée par la DGID (https://www.dgid.sn/storage/docs/CGI-2025.pdf). Lu par extraits (environnement sans téléchargement direct) ; chiffres relevés article par article.
-- **L2025-17** : loi n° 2025-17 du 27 septembre 2025 modifiant le CGI, JO n° 7853 du 2 octobre 2025. Texte officiel non lu directement ; contenu connu par la DGID (tableau « Mesures fiscales récentes » de dgid.sn/loi-reglement), Deloitte Société d'Avocats et le cabinet Cabex. Statut : source secondaire concordante.
+- **L2025-17** : loi n° 2025-17 du 27 septembre 2025 modifiant le CGI, JO n° 7853 du 2 octobre 2025. Texte officiel lu (sources/jo-7853-loi-2025-17.txt ; art. 212 quater, 212 quinquies, 220 ter, 395 à 399 ter, 413, 434, 439 et 516 du CGI) ; contenu aussi connu par la DGID (tableau « Mesures fiscales récentes » de dgid.sn/loi-reglement), Deloitte Société d'Avocats et le cabinet Cabex. Statut : texte officiel lu.
 - **MEFP** : note du ministère de l'Économie, des Finances et du Plan « Nouveau Code général des impôts (CGI) : ce qu'il faut retenir » (décembre 2026), connue par Le Soleil (11/12/2026), Senego, Dakaractu, SenTV, Journal du Sénégal. Statut : projet, pas en vigueur.
+- **CI2025** : loi n° 2025-16 du 27 septembre 2025 portant Code des investissements. Texte officiel non lu article par article : le fichier du JO n° 7853 en mentionne l'intitulé et la date, sans que son contenu ait été vérifié. Contenu connu par une source secondaire unique (Deloitte Société d'Avocats). Statut : en attente de vérification sur le Journal officiel ; la fiche investissement le dit explicitement.
 - **CM** : communiqué du Conseil des ministres du 10 décembre 2026 : « Le Conseil a examiné et adopté le projet de loi portant Code général des Impôts. »
 - **DGID-TN** : déclarations de Talla Niang (DGID, bureau du contentieux de la Direction de la législation) sur RFM, rapportées par Senego (12/12/2026). Statut : déclaration d'un responsable, pas un texte.
 
@@ -22,7 +23,7 @@ Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour 
 - Art. 106 : bons de caisse, prélèvement libératoire 20 %.
 - Art. 126 : réel normal obligatoire au-delà de 100 millions de CA TTC (et marchands de biens, lotisseurs, location/gestion immobilière sans seuil) ; retour au régime inférieur après 3 années consécutives sous le seuil.
 - Art. 130 : réel simplifié entre 50 et 100 millions.
-- Art. 134 : la CGU remplace IR sur BIC, IMF, CEL, TVA, CFCE, licence ; retenues du chapitre IV restent dues.
+- Art. 134 : la CGU remplace IR sur BIC, impôt du minimum fiscal, CEL, TVA, CFCE, licence des débits de boissons ; retenues du chapitre IV restent dues (art. 137 : retenues et précomptes subis définitivement acquis au Trésor).
 - Art. 135 : CGU pour personnes physiques, CA TTC ≤ 50 millions. Art. 136 : exclus BNC, associés sociétés transparentes (art. 51), activités immobilières.
 - Art. 138 : option pour le réel avant le 31 janvier, totale et irrévocable.
 - Art. 139/143 : CA fixé par l'administration, 20 jours pour accepter ou contester ; base = CA de l'année précédente.
@@ -42,9 +43,9 @@ Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour 
 - Art. 214 : acomptes IS : 15 premiers jours de février, 30 avril ; chacun un tiers de l'impôt du dernier exercice ; solde 15 juin.
 - Art. 220 : acompte sur importations 3 %. Art. 220 bis : prélèvement de conformité fiscale 12 %.
 - Art. 249-252 : crédit d'impôt pour investissement : 40 % (nouvelle), 30 % (extension), plafond 50 % du bénéfice (70 % hors Dakar) ; investissements ≥ 100 millions ; PME : 15 millions, CA < 250 millions, 3 à 50 emplois.
-- Art. 253 : exportateurs (≥ 80 % de la production) déduction 50 % du bénéfice.
+- Art. 253 : entreprises industrielles, agricoles et de téléservices exportant ≥ 80 % de leur production : déduction 50 % du bénéfice (exportation effective et rapatriement des devises ; exportations indirectes, mines et pétrole exclus). Art. 253 bis : déduction 30 % pour les entreprises fabriquant localement des biens destinés aux énergies renouvelables ou produisant ces énergies, si la totalité du chiffre d'affaires en provient.
 - Art. 263 : exonérations CFCE (exportateurs ; 3 ans si ≥ 50 emplois CDI nouveaux ; 5 à 8 ans entreprises agréées ; 3 ans entreprises nouvelles hors grandes entreprises). Art. 266 : assiette = traitements, salaires, primes, indemnités, avantages ; hors remboursements de frais et prestations familiales. Art. 267 : taux 3 %. Art. 268 : versement dans les mêmes délais que la retenue sur salaires.
-- Art. 285 : exonération CFPB résidence principale (valeur locative ≤ 1 500 000) ; pensionnés (revenus ≤ 1 800 000). Art. 287 : constructions neuves exonérées jusqu'à la 6e année. Art. 294 : CFPB 5 % de la valeur locative. Art. 302 : CFPNB 5 % de la valeur vénale.
+- Art. 285 : exonération CFPB résidence principale pour la partie de la valeur locative ≤ 1 500 000 (un seul immeuble) ; pensionnés (revenus ≤ 1 800 000). Art. 287 : constructions nouvelles imposées à compter de la 6e année suivant celle de l'achèvement (déclarations des art. 288 et 289 requises). Art. 294 : CFPB 5 % de la valeur locative. Art. 302 : CFPNB 5 % de la valeur vénale.
 - Art. 314/333 : déclarations foncières et CEL au plus tard le 31 janvier.
 - Art. 363 : TVA exigible au plus tard le 15 du mois suivant. Art. 369 : TVA 18 % ; 10 % hébergement touristique agréé. Arrêté prestations numériques : 18 %.
 - Art. 390-393 : restitution de crédit de TVA ≥ 500 000 F ; instruction 30 jours ; remboursement 15 jours après approbation.
@@ -52,9 +53,9 @@ Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour 
 - Art. 434 : tabac 70 % (porté à 100 % par L2025-17). Art. 413 : alcools 50 % / 25 % (portés à 65 % / 40 % par L2025-17).
 - Art. 464 : enregistrement : actes notariés de mutation d'immeubles 10 jours ; conventions 1 mois ; successions 1 an après le décès.
 - Art. 466-18 : successions mobilières ≤ 1 000 000 F exonérées. Art. 468-19 : abattement succession 200 millions.
-- Art. 472 : 10 % donations entre vifs ; 5 % ventes d'immeubles, fonds de commerce, mutations par décès ; 3 % ventes de meubles, échanges d'immeubles ; 2 % entre époux et ligne directe ; 1 % logements sociaux.
+- Art. 472 : 10 % donations entre vifs ; 5 % ventes d'immeubles, fonds de commerce, mutations par décès ; 3 % ventes de meubles, échanges d'immeubles ; 2 % entre époux et ligne directe ; 1 % logements sociaux vendus par un promoteur agréé (art. 472, V ; décret n° 2016-448) ; 3 % cessions de terrains domaniaux à usage d'habitation ; 2 % immeubles situés hors du Sénégal.
 - Art. 516 : timbre des quittances : dispense jusqu'à 100 000 F, 1 % au-delà (seuil supprimé par L2025-17) ; reçus de dépôts d'espèces 200 F.
-- Art. 551 : taxe sur les véhicules : 50 000 F (≤ 4 CV), 100 000 F (5-11 CV), 200 000 F (> 11 CV). Art. 553-554 : avant le 1er février.
+- Art. 549 : taxe annuelle sur les véhicules et engins à moteur, montant défini par l'art. 444 (1 000 F par hectolitre dans la taxe sur les produits pétroliers). Art. 550-551 : taxe spéciale sur les voitures particulières des personnes morales : 50 000 F (≤ 4 CV), 100 000 F (5-11 CV), 200 000 F (> 11 CV). Art. 554 : paiement avant le 1er février lors de la déclaration.
 - Art. 556 : plus-value immobilière 15 % (terrains non bâtis ou insuffisamment bâtis), 10 % autres cas. Art. 557 : frais d'acquisition forfaitaires 20 %.
 - Art. 569 : réponse à demande écrite 20 jours.
 - Art. 586 : avis de vérification au moins 5 jours avant.
@@ -71,12 +72,12 @@ Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour 
 - Art. 707-709 : recours hiérarchique 2 mois ; réponse 3 mois, silence = rejet ; recours juridictionnel 2 mois.
 
 ## Loi n° 2025-17 (JO n° 7853, 2 octobre 2025)
-- TTA 0,5 %, plafond 2 000 F par transaction (art. 395 à 399 ter) ; exonérations : dépôts, retraits ≤ 20 000 F/jour, virements bancaires, salaires et bourses, État et collectivités, transferts internes ; exigible le 15 du mois suivant.
+- TTA 0,5 %, plafond 2 000 F par transaction (art. 395 à 399 ter) ; exonérations : dépôts, retraits ≤ 20 000 F/jour, virements bancaires, salaires et bourses, transferts effectués par l'État et les collectivités territoriales ou pour leur compte, transferts internes ; exigible dans le mois qui suit celui du fait générateur, sous les mêmes conditions et garanties que la TVA (art. 399 bis).
 - Prélèvement 0,5 % sur paiements reçus par code marchand (art. 220 ter).
 - Timbre 1 % sur quittances sans seuil (exceptions par arrêté).
 - Taxe 10 % sur tous les véhicules importés (art. 439-440).
 - Alcools 65 % / 40 % ; tabac 100 %.
-- Jeux de hasard : 20 % sur revenus des opérateurs ; 20 % sur gains des joueurs (retenue LONASE).
+- Jeux de hasard : 20 % sur revenus des opérateurs ; 20 % sur gains des joueurs (retenue par la structure détentrice du monopole, que le texte ne nomme pas).
 
 ## Projet de nouveau CGI (MEFP, décembre 2026)
 - Adopté en Conseil des ministres le 10 décembre 2026 ; doit passer à l'Assemblée nationale ; pas en vigueur.

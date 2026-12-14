@@ -16,7 +16,7 @@ h1="Nouveau Code général des impôts : quand s'appliquera-t-il ?",
 title="Nouveau CGI Sénégal 2026 : date d'entrée en vigueur et étapes du vote",
 desc="Le projet de nouveau Code général des impôts a été adopté en Conseil des ministres le 10 décembre 2026. Il n'est pas en vigueur : voici les étapes qui restent et ce qui s'applique en attendant.",
 arts="Projet de loi portant Code général des impôts (Conseil des ministres du 10 décembre 2026)", statut="projet",
-essentiel="Le Conseil des ministres a adopté le projet de loi portant Code général des impôts le 10 décembre 2026. Ce n'est qu'une étape : le texte doit encore être examiné et voté par l'Assemblée nationale, puis promulgué et publié au Journal officiel. Aucune date d'entrée en vigueur n'a été annoncée. Jusque-là, c'est le Code de 2012, modifié depuis, qui s'applique : impôts, taux et délais actuels restent dus.",
+essentiel="Le Conseil des ministres a adopté le projet de loi portant Code général des impôts le 10 décembre 2026. Ce n'est qu'une étape : le texte doit encore être examiné et voté par l'Assemblée nationale, puis promulgué et publié au Journal officiel. Aucune date d'entrée en vigueur n'a été annoncée. Jusque-là, c'est le Code de 2012, avec ses modifications successives, qui s'applique. Une loi de finances ou une autre loi peut toutefois modifier certains taux ou délais avant l'entrée en vigueur du nouveau Code : nous vérifions chaque texte publié au Journal officiel et datons nos mises à jour.",
 corps="""
 <h2 id="ou-en-est-le-texte">Où en est le texte</h2>
 <p>Le communiqué du Conseil des ministres du 10 décembre 2026 tient en une phrase : le Conseil « a examiné et adopté le projet de loi portant Code général des Impôts ». Le ministère des Finances a ensuite diffusé une note de présentation, « Nouveau Code général des impôts (CGI) : ce qu'il faut retenir », qui décrit les grandes orientations sans publier les articles.</p>
@@ -31,12 +31,12 @@ corps="""
 <tr><td>3. Examen en commission</td><td>La commission des finances l'étudie, l'amende et publie un rapport</td><td><span class="etiquette etiquette-attente">Attendu</span></td></tr>
 <tr><td>4. Vote en séance plénière</td><td>Les députés adoptent le texte, avec ses amendements</td><td><span class="etiquette etiquette-attente">Attendu</span></td></tr>
 <tr><td>5. Promulgation</td><td>Le Président de la République signe la loi, qui reçoit son numéro</td><td><span class="etiquette etiquette-attente">Attendu</span></td></tr>
-<tr><td>6. Journal officiel</td><td>La publication fixe le texte qui fait foi ; la loi précise sa date d'application</td><td><span class="etiquette etiquette-attente">Attendu</span></td></tr>
+<tr><td>6. Journal officiel</td><td>La publication fixe le texte qui fait foi ; la loi peut prévoir sa date d'application, des dates différentes selon les mesures ou des dispositions transitoires</td><td><span class="etiquette etiquette-attente">Attendu</span></td></tr>
 </tbody></table></div>
 <p>Pour donner un ordre de grandeur, le Code du travail de 2026 a été adopté par l'Assemblée le 18 août 2026, promulgué le 3 septembre et publié au Journal officiel le 17 septembre. Chaque texte suit toutefois son propre calendrier : nous ne pouvons pas prédire celui du CGI.</p>
 
 <h2 id="en-attendant">Ce qui s'applique en attendant</h2>
-<p>Tant que la nouvelle loi n'est pas publiée, le Code général des impôts issu de la loi n° 2012-31 du 31 décembre 2012 reste la référence, avec ses modifications successives, dont la loi n° 2025-17 du 27 septembre 2025 (taxe sur les transferts d'argent, jeux de hasard, timbre). Toutes les fiches de ce site présentent d'abord ce droit en vigueur, puis, dans un encadré distinct, ce que le projet annonce.</p>
+<p>Tant que la nouvelle loi n'est pas publiée, le Code général des impôts issu de la loi n° 2012-31 du 31 décembre 2012 reste la référence, avec ses modifications successives, dont la loi n° 2025-17 du 27 septembre 2025 (taxe sur les transferts d'argent, jeux de hasard, timbre). Toutes les fiches de ce site présentent d'abord ce droit en vigueur, puis, dans un encadré distinct, ce que le projet annonce. Une loi de finances ou une autre loi peut toutefois modifier certains taux ou délais avant l'entrée en vigueur du nouveau Code : chaque fiche porte sa date de mise à jour.</p>
 
 <h2 id="ce-que-nous-ferons">Ce que ce site fera à chaque étape</h2>
 <ul>
@@ -48,8 +48,8 @@ corps="""
 """,
 faq=[
 ("Le nouveau Code général des impôts est-il déjà en vigueur ?", "Non. Il a été adopté en Conseil des ministres le 10 décembre 2026 sous forme de projet de loi. Il doit encore être voté par l'Assemblée nationale, promulgué et publié au Journal officiel."),
-("Quelle date d'entrée en vigueur a été annoncée ?", "Aucune, à notre connaissance au 14 décembre 2026. La date figurera dans la loi publiée au Journal officiel."),
-("Dois-je continuer à appliquer les règles actuelles ?", "Oui. Jusqu'à la publication de la nouvelle loi, le Code général des impôts de 2012 modifié reste applicable, y compris les mesures de la loi n° 2025-17."),
+("Quelle date d'entrée en vigueur a été annoncée ?", "Aucune, à notre connaissance au 14 décembre 2026. La loi publiée au Journal officiel pourra prévoir sa date d'application, des dates différentes selon les mesures ou des dispositions transitoires : nous les indiquerons dès la publication."),
+("Dois-je continuer à appliquer les règles actuelles ?", "Oui. Jusqu'à l'entrée en vigueur de la nouvelle loi, le Code général des impôts de 2012 modifié reste applicable, y compris les mesures de la loi n° 2025-17. Une loi de finances ou une autre loi peut toutefois modifier certains taux ou délais d'ici là : vérifiez la date de mise à jour de chaque fiche."),
 ("Où lire le texte du projet ?", "Le texte n'a pas encore été rendu public. Seule la note de présentation du ministère des Finances circule. Nous l'analyserons dès son dépôt à l'Assemblée nationale."),
 ],
 sources=[CM, MEFP, L2025],
@@ -76,8 +76,8 @@ corps="""
 <tr><td>Employeur de jeunes</td><td>Les salaires des travailleurs de moins de 30 ans sortiraient de l'assiette de la contribution forfaitaire à la charge des employeurs (aujourd'hui 3 %)</td><td><a href="/fiches/salaires-moins-de-30-ans-contribution-forfaitaire/">Lire</a></td></tr>
 <tr><td>Particulier ou commerçant payant en espèces</td><td>Dispense de droit de timbre pour les quittances jusqu'à 100 000 FCFA, déjà rétablie par la LFR 2026</td><td><a href="/fiches/timbre-quittances-paiement-especes/">Lire</a></td></tr>
 <tr><td>Commerçant payé par mobile money</td><td>Prélèvement sur les paiements marchands supprimé et remplacé par une contribution des opérateurs : c'est fait depuis la LFR 2026</td><td><a href="/fiches/mobile-money-code-marchand-transferts-impots/">Lire</a></td></tr>
-<tr><td>Médecin, avocat, huissier, profession libérale</td><td>Élargissement des retenues à la source sur les honoraires ; déclaration annuelle maintenue</td><td><a href="/fiches/professions-liberales-retenue-a-la-source/">Lire</a></td></tr>
-<tr><td>Acteur de l'informel</td><td>Formalisation encouragée, paiement de l'impôt par téléphone</td><td><a href="/fiches/secteur-informel-nouveau-cgi/">Lire</a></td></tr>
+<tr><td>Médecin, profession libérale</td><td>Déjà en vigueur : retenue libératoire de 10 % sur les sommes versées par les établissements de soins privés aux professions médicales et paramédicales non salariées (CGI, art. 212 ter). Annoncé : davantage de retenues à la source et les professions libérales et réglementées dans l'élargissement de l'assiette (note du ministère) ; selon un responsable de la DGID interrogé à la radio, retenue de 10 % sur certains revenus des médecins exerçant dans plusieurs cliniques, déclaration annuelle maintenue (déclaration, pas un texte)</td><td><a href="/fiches/professions-liberales-retenue-a-la-source/">Lire</a></td></tr>
+<tr><td>Acteur de l'informel</td><td>Formalisation encouragée (note du ministère) ; paiement de l'impôt par téléphone évoqué par un responsable de la DGID (déclaration, pas un texte)</td><td><a href="/fiches/secteur-informel-nouveau-cgi/">Lire</a></td></tr>
 <tr><td>Entreprise numérique étrangère</td><td>Imposition au Sénégal en cas de présence significative (presse, à confirmer)</td><td><a href="/fiches/economie-numerique-plateformes-etrangeres/">Lire</a></td></tr>
 <tr><td>Propriétaire, promoteur</td><td>Mesures en faveur de la résidence principale et de la promotion immobilière ; patrimoine foncier dans l'élargissement de l'assiette</td><td><a href="/fiches/contribution-fonciere-impot-sur-les-proprietes/">Lire</a></td></tr>
 <tr><td>Automobiliste</td><td>Taxe sur la pollution automobile ; exonération des véhicules électriques</td><td><a href="/fiches/vehicules-vignette-taxe-importation/">Lire</a></td></tr>
@@ -88,7 +88,7 @@ corps="""
 </tbody></table></div>
 
 <h2 id="les-outils-de-collecte">Comment l'État compte collecter</h2>
-<p>La note du ministère cite trois mécanismes : davantage de retenues à la source, un précompte de TVA et de nouvelles obligations de communication d'informations à l'administration. Concrètement, une partie de l'impôt serait prélevée par celui qui paie, avant que le bénéficiaire ne déclare ses revenus. C'est déjà le cas aujourd'hui pour les salaires, les loyers et certaines prestations (art. 200 et 201).</p>
+<p>La note du ministère cite trois mécanismes : davantage de retenues à la source, un précompte de TVA et de nouvelles obligations de communication d'informations à l'administration. Concrètement, une partie de l'impôt serait prélevée par celui qui paie, avant que le bénéficiaire ne déclare ses revenus. C'est déjà le cas aujourd'hui pour les salaires (CGI, art. 182 à 185), les loyers (art. 201) et certaines prestations (art. 200).</p>
 
 <h2 id="ce-qu-on-ne-sait-pas">Ce que nous ne savons pas encore</h2>
 <ul>
@@ -114,11 +114,11 @@ court="Informel, agriculture et nouveau CGI",
 h1="Secteur informel, agriculture : ce que le nouveau CGI prévoit et ce qui s'applique déjà",
 title="Secteur informel et impôts au Sénégal : CGU, nouveau CGI 2026, mobile money",
 desc="Commerçants, artisans, transporteurs, agriculteurs : le régime de la contribution globale unique aujourd'hui, et ce que le projet de nouveau CGI annonce pour faire entrer l'informel dans l'impôt.",
-arts="CGI, art. 134 à 147 et 633 ; projet de nouveau CGI", statut="projet",
-essentiel="Aujourd'hui, un commerçant ou un prestataire, personne physique, dont le chiffre d'affaires ne dépasse pas 50 millions de FCFA relève de la contribution globale unique (CGU) : 2 % du chiffre d'affaires pour les commerçants, 5 % pour les prestataires, avec un minimum (art. 135 et 141). Le nouveau CGI veut faire contribuer davantage d'acteurs de l'informel, en simplifiant la déclaration et le paiement, notamment par téléphone, et crée une contribution globale agricole.",
+arts="CGI, art. 134 à 147, 200 et 633 ; projet de nouveau CGI", statut="projet",
+essentiel="Aujourd'hui, un commerçant ou un prestataire, personne physique, dont le chiffre d'affaires ne dépasse pas 50 millions de FCFA relève de la contribution globale unique (CGU) : 2 % du chiffre d'affaires pour les commerçants, 5 % pour les prestataires, avec un minimum (art. 135 et 141). Selon la note du ministère des Finances, le projet de nouveau CGI, qui n'est pas encore voté, vise à faire contribuer davantage d'acteurs de l'informel en simplifiant la déclaration et le paiement, et créerait une contribution globale agricole. Le paiement par téléphone est évoqué par un responsable de la DGID (déclaration, pas un texte).",
 corps="""
 <h2 id="aujourd-hui">Ce qui s'applique aujourd'hui : la CGU</h2>
-<p>La contribution globale unique est un impôt synthétique : un seul paiement remplace l'impôt sur le revenu des bénéfices industriels et commerciaux, l'impôt minimum forfaitaire, la contribution économique locale, la TVA, la contribution forfaitaire à la charge des employeurs et la licence (art. 134). Les retenues à la source restent dues.</p>
+<p>La contribution globale unique est un impôt synthétique : un seul paiement remplace l'impôt sur le revenu assis sur les bénéfices industriels et commerciaux, l'impôt du minimum fiscal, la contribution économique locale, la TVA, la contribution forfaitaire à la charge des employeurs et la licence des débits de boissons (art. 134). Les retenues à la source du chapitre IV du Code restent dues. Celles que le contribuable subit sur ses achats, ses importations ou son chiffre d'affaires sont définitivement acquises au Trésor et ne se déduisent pas de la CGU (art. 137).</p>
 <ul>
 <li><strong>Qui</strong> : les personnes physiques qui vendent des biens ou rendent des services, dont le chiffre d'affaires annuel, toutes taxes comprises, ne dépasse pas 50 millions de FCFA (art. 135).</li>
 <li><strong>Exclus</strong> : les professions non commerciales (professions libérales), les associés de certaines sociétés transparentes et les activités de vente, lotissement, location ou gestion d'immeubles (art. 136).</li>
@@ -130,17 +130,17 @@ corps="""
 <h2 id="ce-que-le-projet-annonce">Ce que le projet annonce</h2>
 """ + projet("""<ul>
 <li>Faire contribuer davantage d'acteurs économiques, notamment dans l'informel, par la formalisation, la tenue d'une comptabilité et les obligations déclaratives (déclarations de Talla Niang, DGID).</li>
-<li>Faciliter le paiement des impôts par mobile money, avec un calcul et un paiement depuis le téléphone, en particulier pour les transporteurs.</li>
-<li>Instaurer une contribution globale agricole et intégrer certaines activités agricoles dans l'assiette.</li>
-<li>Rendre la TVA neutre sur les aliments du bétail.</li>
+<li>Faciliter le paiement des impôts par mobile money, avec un calcul et un paiement depuis le téléphone, en particulier pour les transporteurs (déclarations de Talla Niang, DGID).</li>
+<li>Instaurer une contribution globale agricole et intégrer certaines activités agricoles dans l'assiette (note du ministère des Finances).</li>
+<li>Rendre la TVA neutre sur les aliments du bétail (note du ministère des Finances).</li>
 </ul>
 <p>Ni les taux de la contribution globale agricole ni les seuils ne sont publiés. Nous ignorons aussi si le régime de la CGU sera modifié.</p>""") + """
 
 <h2 id="commencer">Se mettre en règle dès maintenant</h2>
-<p>Toute personne qui commence une activité imposable doit souscrire une déclaration d'existence dans les vingt jours qui suivent le début de l'activité (art. 633). Être déclaré permet d'obtenir un NINEA, de facturer des entreprises (qui exigent ce numéro sur la facture pour appliquer la retenue de 5 %, art. 200) et, à terme, d'accéder aux marchés et au crédit.</p>
+<p>Toute personne qui commence une activité imposable doit souscrire une déclaration d'existence dans les vingt jours qui suivent le début de l'activité (art. 633). Être déclaré permet d'obtenir un NINEA, obligatoire avant toute activité (art. 633, IV) et qui doit figurer sur les factures de prestations de services. Les entreprises clientes retiennent 5 % du montant hors taxes des prestations facturées 25 000 FCFA ou plus (art. 200) : cette retenue ne vise pas les ventes de marchandises. Être déclaré ouvre aussi, à terme, l'accès aux marchés et au crédit.</p>
 
 <h2 id="exemple">Exemple</h2>
-<p>Awa tient une boutique d'alimentation à Kaolack : 18 millions de FCFA de chiffre d'affaires en 2026. Elle relève de la CGU au taux de 2 % : 18 000 000 × 2 % = <strong>360 000 FCFA</strong> pour l'année. L'impôt dépassant 100 000 FCFA, elle paie deux acomptes de 120 000 FCFA en mars et en mai, puis le solde lorsqu'il est mis en recouvrement.</p>
+<p>Awa tient une boutique d'alimentation à Kaolack : 18 millions de FCFA de chiffre d'affaires en 2026. Sa CGU de 2027 est établie sur ce chiffre d'affaires (art. 143), tel que l'administration l'évalue et le lui notifie (art. 139). Elle relève de la CGU au taux de 2 % : 18 000 000 × 2 % = <strong>360 000 FCFA</strong>. L'impôt dépassant 100 000 FCFA, elle verse deux acomptes de 120 000 FCFA dans les quinze premiers jours de mars et de mai 2027, puis le solde à sa mise en recouvrement (art. 144).</p>
 """,
 faq=[
 ("Un commerçant de l'informel doit-il payer la TVA ?", "Non, s'il relève de la contribution globale unique : la CGU remplace notamment la TVA (CGI, art. 134). Elle concerne les personnes physiques dont le chiffre d'affaires ne dépasse pas 50 millions de FCFA."),
@@ -154,29 +154,30 @@ outil="calcul-cgu-contribution-globale-unique",
 
 dict(
 slug="professions-liberales-retenue-a-la-source", theme="reforme-2026",
-court="Professions libérales : retenue de 10 %",
-h1="Médecins, avocats, huissiers : la retenue à la source de 10 % et le nouveau CGI",
-title="Retenue à la source 10 % professions libérales Sénégal : médecins, avocats (CGI 2026)",
-desc="Depuis 2025, les cliniques privées retiennent 10 % sur les honoraires des médecins non salariés. Le nouveau CGI veut étendre la retenue à d'autres professions libérales. Ce qui s'applique, ce qui est annoncé.",
+court="Médecins en clinique et professions libérales",
+h1="Médecins en clinique : la retenue de 10 % (art. 212 ter) ; professions libérales : ce que le projet de nouveau CGI pourrait changer",
+title="Retenue à la source 10 % médecins en clinique Sénégal (art. 212 ter) et professions libérales : nouveau CGI",
+desc="Depuis 2025, les cliniques privées retiennent 10 % sur les honoraires des médecins non salariés. Le projet de nouveau CGI viserait davantage les professions libérales : ce qui s'applique, ce qui est annoncé, ce qui reste à confirmer.",
 arts="CGI, art. 200 et 212 ter ; projet de nouveau CGI", statut="projet",
-essentiel="Depuis la loi de finances pour 2025, les établissements de soins privés retiennent 10 % du montant hors taxes des sommes versées aux médecins et paramédicaux qui ne sont pas leurs salariés ; cette retenue est libératoire de l'impôt sur le revenu (art. 212 ter). Les autres prestations versées à des personnes physiques supportent une retenue de 5 % dès 25 000 FCFA (art. 200). Le nouveau CGI viserait davantage les professions libérales et réglementées ; selon la DGID, une retenue de 10 % s'appliquerait notamment aux médecins exerçant dans plusieurs cliniques, et la déclaration annuelle resterait obligatoire.",
+essentiel="Depuis la loi de finances pour 2025, les établissements de soins privés retiennent 10 % du montant hors taxes des sommes versées aux médecins et paramédicaux qui ne sont pas leurs salariés ; cette retenue est libératoire de l'impôt sur le revenu (art. 212 ter). Les prestations versées aux exploitants individuels non imposés au réel supportent une retenue de 5 % dès 25 000 FCFA (art. 200). Le projet de nouveau CGI viserait davantage les professions libérales et réglementées ; selon Talla Niang (DGID), propos rapportés par Senego, le projet prévoirait une retenue de 10 % notamment sur les revenus des médecins exerçant dans plusieurs cliniques, et la déclaration annuelle resterait obligatoire. Le texte du projet n'est pas public.",
 corps="""
 <h2 id="aujourd-hui">Ce qui s'applique aujourd'hui</h2>
 <h3>Professions médicales et paramédicales</h3>
-<p>Les établissements de soins privés retiennent <strong>10 %</strong> du montant brut hors taxes des sommes versées aux membres des professions médicales et paramédicales qui ne font pas partie de leur personnel salarié (art. 212 ter, issu de la loi de finances pour 2025). La retenue est libératoire de l'impôt sur le revenu pour ces sommes. Elle est reversée dans les quinze premiers jours du mois suivant.</p>
+<p>Les établissements de soins privés retiennent <strong>10 %</strong> du montant brut hors taxes des sommes versées aux membres des professions médicales et paramédicales qui ne font pas partie de leur personnel salarié (art. 212 ter, issu de la loi de finances pour 2025). La retenue est libératoire de l'impôt sur le revenu pour ces sommes. Elle est reversée dans les quinze premiers jours du mois suivant, dans les conditions de l'article 185, qui permet un versement trimestriel dans certains cas (art. 212 ter, 4 et 185).</p>
 <h3>Autres prestataires personnes physiques</h3>
-<p>Toute entreprise, administration ou organisme établi au Sénégal qui paie une prestation de services à une personne physique résidente retient <strong>5 %</strong> du montant hors taxes lorsque la facture atteint au moins 25 000 FCFA (art. 200). Les prestations des hôteliers et restaurateurs sont exclues. La facture doit porter le NINEA du prestataire.</p>
+<p>La retenue de <strong>5 %</strong> du montant brut hors taxes s'applique aux exploitants individuels résidents non effectivement soumis à un régime d'imposition d'après les bénéfices réels, pour les factures d'au moins 25 000 FCFA (art. 200, 3 et 6). Elle est opérée par l'entreprise, l'administration ou l'organisme établi au Sénégal qui les paie. Un exploitant soumis au régime réel n'y est soumis que s'il a opté, de façon définitive et irrévocable, pour cette retenue. Les prestations des hôteliers et restaurateurs sont exclues. La facture doit porter le NINEA du prestataire.</p>
+<p>Pour un avocat ou un autre professionnel libéral à la déclaration contrôlée, l'application de la retenue dépend de la lecture de cette condition, que le Code ne tranche pas expressément : en cas de doute, interrogez la DGID.</p>
 
 <h2 id="ce-que-le-projet-annonce">Ce que le projet annonce</h2>
 """ + projet("""<ul>
 <li>Les professions libérales et réglementées font partie des secteurs dont l'imposition doit être élargie (note du ministère des Finances).</li>
-<li>Selon Talla Niang, de la DGID, la retenue à la source est de 10 % sur les revenus concernés, notamment pour les médecins qui exercent dans plusieurs cliniques privées ou qui réalisent des prestations en dehors de leur activité principale. La presse cite aussi les avocats et les huissiers parmi les professions visées.</li>
+<li>Selon Talla Niang (DGID), propos rapportés par Senego le 12 décembre 2026, le projet prévoirait une retenue de 10 % notamment sur les revenus des médecins exerçant dans plusieurs cliniques privées ou hors de leur activité principale. Le texte du projet n'est pas public : les professions visées et le taux ne pourront être confirmés qu'à sa publication.</li>
 <li>Le professionnel resterait tenu de déposer sa déclaration annuelle d'impôt sur le revenu.</li>
 </ul>
-<p>À confirmer sur le texte : la liste exacte des professions, le caractère libératoire ou non de la retenue, et le traitement des sommes déjà soumises à la retenue de 5 %.</p>""") + """
+<p>À confirmer sur le texte : la liste exacte des professions, le taux, le caractère libératoire ou non de la retenue, et le traitement des sommes déjà soumises à la retenue de 5 %. Aucune source identifiée ne vise à ce jour les avocats ni les huissiers.</p>""") + """
 
 <h2 id="exemple">Exemple</h2>
-<p>Une clinique de Dakar verse 1 200 000 FCFA hors taxes d'honoraires à un chirurgien non salarié pour le mois de mars. Elle retient 1 200 000 × 10 % = <strong>120 000 FCFA</strong>, verse 1 080 000 FCFA au chirurgien et reverse la retenue au Trésor avant le 15 avril.</p>
+<p>Une clinique de Dakar verse 1 200 000 FCFA hors taxes d'honoraires à un chirurgien non salarié pour le mois de mars. Elle retient 1 200 000 × 10 % = <strong>120 000 FCFA</strong>, verse 1 080 000 FCFA au chirurgien et reverse la retenue au Trésor dans les quinze premiers jours d'avril, soit au plus tard le 15 avril (art. 212 ter, 4 et 185).</p>
 
 <h2 id="conseils">Ce qu'un professionnel libéral peut faire dès maintenant</h2>
 <ul>
@@ -187,7 +188,7 @@ corps="""
 """,
 faq=[
 ("Un médecin vacataire en clinique paie-t-il déjà une retenue ?", "Oui. Depuis la loi de finances pour 2025, la clinique retient 10 % du montant hors taxes des sommes versées aux médecins non salariés, et cette retenue est libératoire de l'impôt sur le revenu pour ces sommes (CGI, art. 212 ter)."),
-("Un avocat subit-il une retenue sur ses honoraires ?", "Aujourd'hui, l'entreprise cliente établie au Sénégal retient 5 % des honoraires hors taxes dès 25 000 FCFA, si l'avocat exerce en personne physique (art. 200). Le nouveau CGI pourrait porter cette retenue à 10 % pour certaines professions réglementées ; à confirmer sur le texte."),
+("Un avocat subit-il une retenue sur ses honoraires ?", "La retenue de 5 % de l'article 200 vise les exploitants individuels non effectivement soumis à un régime d'imposition d'après les bénéfices réels, pour les factures d'au moins 25 000 FCFA. Pour un avocat à la déclaration contrôlée, son application dépend de la lecture de cette condition, que le Code ne tranche pas expressément : interrogez la DGID. Le projet de nouveau CGI ne permet pas, à ce jour, de dire que les avocats seraient visés : son texte n'est pas public."),
 ("La retenue dispense-t-elle de déclarer ses revenus ?", "La retenue de l'article 212 ter est libératoire pour les sommes concernées. Selon la DGID, sous le nouveau Code, le professionnel resterait tenu de faire sa déclaration annuelle."),
 ],
 sources=[CGI("art. 185, 200 et 212 ter"), MEFP, TN],
@@ -201,13 +202,13 @@ h1="Mobile money : taxe sur les transferts, prélèvement code marchand et nouve
 title="Taxe mobile money Sénégal : transferts 0,5 %, code marchand, nouveau CGI 2026",
 desc="Taxe sur les transferts d'argent de 0,5 % plafonnée à 2 000 FCFA, prélèvement de 0,5 % sur les paiements reçus par code marchand : ce que la loi de 2025 impose, et ce que le nouveau CGI changerait.",
 arts="CGI, art. 220 ter et 395 à 399 ter (loi n° 2025-17) ; projet de nouveau CGI", statut="projet",
-essentiel="Depuis la loi n° 2025-17 publiée le 2 octobre 2025, les transferts d'argent supportent une taxe de 0,5 % plafonnée à 2 000 FCFA par transaction, avec de nombreuses exonérations (retraits jusqu'à 20 000 FCFA par jour, salaires, virements bancaires). Les commerçants payés par code marchand subissent un prélèvement de 0,5 %. Le nouveau CGI supprimerait ce prélèvement sur les paiements marchands et le remplacerait par une contribution assise sur le chiffre d'affaires des opérateurs, selon la presse.",
+essentiel="Depuis la loi n° 2025-17 publiée le 2 octobre 2025, les transferts d'argent supportent une taxe de 0,5 % plafonnée à 2 000 FCFA par transaction, avec de nombreuses exonérations (retraits ne dépassant pas 20 000 FCFA en vingt-quatre heures, salaires, virements bancaires). Les commerçants payés par code marchand subissent un prélèvement de 0,5 %. Le nouveau CGI supprimerait ce prélèvement sur les paiements marchands et le remplacerait par une contribution assise sur le chiffre d'affaires des opérateurs, selon la presse.",
 corps="""
 <h2 id="tta">La taxe sur les transferts d'argent (TTA)</h2>
 <p>Créée par la loi n° 2025-17, la TTA s'applique aux transferts électroniques, mobiles, postaux et bancaires et aux paiements par carte (CGI, art. 395 à 399 ter, dans leur rédaction issue de cette loi) :</p>
 <ul>
 <li><strong>Taux</strong> : 0,5 % de la somme transférée, plafonné à <strong>2 000 FCFA</strong> par transaction.</li>
-<li><strong>Exonérations</strong> : dépôts d'espèces, retraits jusqu'à 20 000 FCFA par jour, virements bancaires, transferts de salaires et de bourses, transferts de ou vers l'État et les collectivités, transferts internes aux réseaux des prestataires.</li>
+<li><strong>Exonérations</strong> : dépôts d'espèces, retraits d'espèces ne dépassant pas 20 000 FCFA en vingt-quatre heures, virements bancaires, transferts de salaires et de bourses, virements et transferts effectués par l'État et les collectivités territoriales ou pour leur compte, transferts de fonds au sein du réseau de distribution et de leurs partenaires (art. 397, issu de la loi n° 2025-17).</li>
 <li><strong>Base</strong> : la somme transférée ; la commission payée à l'envoi ou au retrait n'en fait pas partie (art. 398).</li>
 <li><strong>Collecte</strong> : par l'opérateur, sur chaque opération. La taxe est exigible le mois qui suit l'opération et se reverse selon les mêmes règles que la TVA (art. 399 bis et 399 ter).</li>
 </ul>
@@ -226,13 +227,13 @@ corps="""
 
 <h2 id="ce-qu-il-faut-faire">Pour un commerçant, en pratique</h2>
 <ul>
-<li>Le prélèvement de 0,5 % est retenu par l'opérateur : il n'y a pas de démarche à faire, mais il réduit la marge sur chaque vente encaissée par code marchand.</li>
+<li>Le prélèvement de 0,5 % est retenu par l'opérateur : vous n'avez pas de déclaration à faire (CGI, art. 220 ter), mais il réduit la marge sur chaque vente encaissée par code marchand. La loi ne précise pas s'il peut s'imputer sur votre impôt sur le revenu ou sur les sociétés ; si vous êtes à la CGU, il est définitivement acquis au Trésor (art. 137). Demandez à la DGID ou à votre conseil s'il est imputable dans votre cas.</li>
 <li>Gardez les relevés de l'opérateur : ils montrent les sommes prélevées.</li>
 </ul>
 """,
 faq=[
 ("Quel est le montant maximum de la taxe sur un transfert ?", "2 000 FCFA par transaction : la taxe est de 0,5 % du montant, plafonnée à 2 000 FCFA (loi n° 2025-17)."),
-("Les retraits sont-ils taxés ?", "Les retraits jusqu'à 20 000 FCFA par jour sont exonérés, de même que les dépôts d'espèces, les virements bancaires et les transferts de salaires et de bourses."),
+("Les retraits sont-ils taxés ?", "Les retraits d'espèces ne dépassant pas 20 000 FCFA en vingt-quatre heures sont exonérés, de même que les dépôts d'espèces, les virements bancaires et les transferts de salaires et de bourses."),
 ("Le prélèvement code marchand va-t-il disparaître ?", "C'est ce qu'annonce la presse au sujet du nouveau CGI, qui le remplacerait par une contribution des opérateurs. Tant que le nouveau Code n'est pas publié et en vigueur, le prélèvement de 0,5 % reste dû."),
 ],
 sources=[L2025, MEFP, SENEWEB, TN],
@@ -245,12 +246,13 @@ court="Économie numérique et plateformes",
 h1="Économie numérique : TVA sur les services en ligne et imposition des plateformes étrangères",
 title="Impôts économie numérique Sénégal : TVA 18 % services en ligne, présence significative",
 desc="Les prestations numériques vendues au Sénégal supportent déjà la TVA de 18 %. Le nouveau CGI veut imposer localement les entreprises numériques étrangères ayant une présence significative. Le point.",
-arts="CGI, art. 369 et arrêté sur les prestations numériques ; projet de nouveau CGI", statut="projet",
-essentiel="Le taux normal de TVA est de 18 % (art. 369) et s'applique aussi aux prestations de services numériques, selon l'arrêté qui en règle la déclaration chaque mois. Le nouveau CGI fait de l'économie numérique un axe de l'élargissement de l'assiette : selon la presse, les entreprises numériques non résidentes seraient imposées au Sénégal dès lors qu'elles y ont une « présence significative ». Le seuil n'est pas publié.",
+arts="CGI, art. 355, 355 bis, 363, 369 et 691 bis ; arrêté n° 034269 ; projet de nouveau CGI", statut="projet",
+essentiel="Le taux normal de TVA est de 18 % (art. 369) et s'applique aussi aux prestations de services numériques, la TVA étant collectée par la plateforme ou le fournisseur (CGI, art. 355 bis). Le rythme de déclaration est incertain : la loi prévoit une déclaration trimestrielle, l'arrêté n° 034269 une déclaration mensuelle. Le nouveau CGI fait de l'économie numérique un axe de l'élargissement de l'assiette : selon la presse, les entreprises numériques non résidentes seraient imposées au Sénégal dès lors qu'elles y ont une « présence significative ». Le seuil n'est pas publié.",
 corps="""
 <h2 id="aujourd-hui">Ce qui s'applique aujourd'hui</h2>
 <ul>
-<li>La TVA au taux normal de <strong>18 %</strong> (art. 369) s'applique aux prestations numériques fournies à des clients au Sénégal ; un arrêté organise leur déclaration au plus tard dans les quinze premiers jours de chaque mois.</li>
+<li>La TVA au taux normal de <strong>18 %</strong> (art. 369) s'applique aux prestations numériques fournies à des clients au Sénégal. Elle est collectée et reversée par la plateforme intermédiaire ou par le fournisseur qui dispose de sa propre technologie (art. 355 bis). Le rythme de déclaration est incertain : la loi prévoit une déclaration trimestrielle au plus tard le 15 janvier, avril, juillet et octobre (art. 363, 4), alors que l'arrêté n° 034269 du 8 novembre 2023 prévoit une déclaration dans les quinze premiers jours de chaque mois (art. 6). Interrogez la DGID avant de choisir.</li>
+<li>Si vous êtes une entreprise assujettie et que la plateforme étrangère n'est pas immatriculée au Sénégal, c'est à vous de liquider et verser la TVA (art. 355, 3 ; arrêté n° 034269, art. 4). Une plateforme qui ne déclare pas ou ne paie pas s'expose à la suspension de son accès au Sénégal (art. 691 bis). L'immatriculation à la TVA d'une plateforme étrangère ne crée pas d'établissement stable (arrêté, art. 5).</li>
 <li>Une entreprise numérique établie au Sénégal relève des règles de droit commun : impôt sur les sociétés à 30 % (art. 36), TVA, retenues sur salaires.</li>
 </ul>
 
@@ -265,10 +267,10 @@ corps="""
 <p>Les plateformes de vente en ligne, de streaming, de publicité, de réservation et les éditeurs de logiciels vendus en abonnement à des clients sénégalais. Pour les créateurs de contenu et vendeurs en ligne établis au Sénégal, rien de nouveau n'est annoncé à ce stade : leurs revenus relèvent déjà de l'impôt sur le revenu ou de la CGU selon leur activité.</p>
 """,
 faq=[
-("Mon abonnement à un service étranger est-il soumis à la TVA ?", "Oui, en principe : les prestations numériques fournies au Sénégal relèvent de la TVA à 18 %, collectée par le prestataire selon l'arrêté sur les prestations numériques."),
+("Mon abonnement à un service étranger est-il soumis à la TVA ?", "Oui, en principe : les prestations numériques fournies au Sénégal relèvent de la TVA à 18 %, collectée et reversée par la plateforme intermédiaire ou par le fournisseur étranger (CGI, art. 355 bis). Si la plateforme n'est pas immatriculée au Sénégal, l'entreprise cliente assujettie doit liquider et verser elle-même la taxe (art. 355, 3 ; arrêté n° 034269, art. 4)."),
 ("Qu'est-ce que la présence significative ?", "Une notion annoncée par la presse pour le nouveau CGI, permettant d'imposer une entreprise étrangère sans établissement physique au Sénégal. Ses critères ne sont pas encore publiés."),
 ],
-sources=[CGI("art. 36 et 369 ; arrêté sur les prestations numériques reproduit dans l'édition annotée"), MEFP, SENEWEB],
+sources=[CGI("art. 36, 355, 355 bis, 363, 369 et 691 bis ; arrêté n° 034269 du 8 novembre 2023 reproduit dans l'édition annotée"), MEFP, SENEWEB],
 voir=["tva-taux-declaration-facture-electronique", "nouveau-cgi-ce-qui-change-pour-vous", "impot-sur-les-societes-imf-acomptes"],
 ),
 
@@ -278,14 +280,14 @@ court="Jeux, lutte et droits d'auteur",
 h1="Jeux de hasard, lutte, droits d'auteur : ce qui est taxé et ce que le nouveau CGI ajoute",
 title="Impôt sur les gains de jeux Sénégal 20 %, lutte, droits d'auteur : CGI et réforme 2026",
 desc="Depuis octobre 2025, les gains versés aux joueurs supportent un prélèvement de 20 %. Le nouveau CGI vise aussi la lutte professionnelle, les droits d'auteur et les jeux en ligne. Le point.",
-arts="Loi n° 2025-17 ; projet de nouveau CGI", statut="projet",
-essentiel="La loi n° 2025-17 a institué une taxe de 20 % sur les revenus des opérateurs de jeux de hasard et un prélèvement de 20 % sur les gains versés aux joueurs, retenus par la structure qui détient le monopole des jeux de hasard, la LONASE. Le nouveau CGI élargirait l'assiette aux jeux en ligne, à la lutte professionnelle (avec, selon la presse, une retenue à la source sur les cachets des lutteurs) et aux droits d'auteur et droits voisins.",
+arts="CGI, art. 200, 212 quater et 212 quinquies (loi n° 2025-17) ; projet de nouveau CGI", statut="projet",
+essentiel="La loi n° 2025-17 a institué une taxe de 20 % sur les revenus des opérateurs de jeux de hasard et un prélèvement de 20 % sur les gains versés aux joueurs, retenus par la structure détentrice du monopole des jeux de hasard au Sénégal (le texte ne la nomme pas). Le nouveau CGI élargirait l'assiette aux jeux en ligne, à la lutte professionnelle (avec, selon la presse, une retenue à la source sur les cachets des lutteurs) et aux droits d'auteur et droits voisins.",
 corps="""
 <h2 id="aujourd-hui">Ce qui s'applique aujourd'hui</h2>
 <ul>
-<li><strong>Gains des joueurs</strong> : prélèvement de <strong>20 %</strong> sur les gains versés, retenu par la structure détentrice du monopole des jeux de hasard (la LONASE) et reversé dans les quinze premiers jours du mois suivant (loi n° 2025-17).</li>
-<li><strong>Opérateurs de jeux</strong> : taxe de 20 % sur les sommes revenant aux opérateurs, collectée par la société publique détentrice du monopole (loi n° 2025-17).</li>
-<li><strong>Cachets, droits d'auteur</strong> : ils relèvent aujourd'hui de l'impôt sur le revenu selon les règles de droit commun ; lorsqu'une entreprise établie au Sénégal paie une prestation à une personne physique, elle retient 5 % dès 25 000 FCFA (art. 200).</li>
+<li><strong>Gains des joueurs</strong> : prélèvement de <strong>20 %</strong> sur les gains versés, retenu par la structure détentrice du monopole des jeux de hasard et reversé dans les quinze premiers jours du mois suivant (CGI, art. 212 quinquies, loi n° 2025-17, art. 3). Cet article vise les opérateurs « visés par les dispositions de l'article 212 ter », qui concerne les professions médicales : il s'agit d'une erreur matérielle apparente de renvoi, l'opérateur de jeux étant défini à l'article 212 quater.</li>
+<li><strong>Opérateurs de jeux</strong> : taxe de 20 % sur les sommes revenant aux opérateurs, retenue par la structure détentrice du monopole des jeux de hasard (CGI, art. 212 quater, loi n° 2025-17, art. 2).</li>
+<li><strong>Cachets, droits d'auteur</strong> : ils relèvent aujourd'hui de l'impôt sur le revenu selon les règles de droit commun ; lorsqu'un débiteur établi au Sénégal rémunère une prestation fournie par une personne physique résidente non soumise à un régime réel d'imposition, il retient 5 % dans les conditions de l'article 200. L'application de cette retenue aux droits d'auteur proprement dits n'est pas expressément prévue par le texte : à confirmer auprès de la DGID.</li>
 </ul>
 <p>Exemple : un joueur gagne 500 000 FCFA à un pari ; il reçoit 400 000 FCFA, le prélèvement de 100 000 FCFA étant retenu à la source.</p>
 
@@ -310,8 +312,8 @@ court="Barème de l'impôt sur le revenu",
 h1="Impôt sur le revenu au Sénégal : barème, parts et réduction pour charges de famille",
 title="Barème impôt sur le revenu Sénégal 2026 : tranches, parts, réduction famille (CGI art. 173)",
 desc="Le barème de l'impôt sur le revenu au Sénégal, tranche par tranche (0 % à 43 %), le nombre de parts selon la situation de famille et la réduction d'impôt correspondante, article par article.",
-arts="CGI, art. 52, 173 à 178", statut="ok",
-essentiel="Le revenu imposable est soumis à un barème progressif de 0 % jusqu'à 630 000 FCFA, puis 20 %, 30 %, 35 %, 37 %, 40 % et 43 % au-delà de 50 millions (art. 173). La situation de famille ne divise pas le revenu : elle donne droit à une réduction d'impôt, de 10 % à 45 % selon le nombre de parts, encadrée par un minimum et un maximum (art. 174). Le nouveau CGI n'annonce pas, à ce stade, de changement de ce barème.",
+arts="CGI, art. 52, 173 à 179 et 191", statut="ok",
+essentiel="Le revenu imposable est soumis à un barème progressif de 0 % jusqu'à 630 000 FCFA, puis 20 %, 30 %, 35 %, 37 %, 40 % et 43 % au-delà de 50 millions (art. 173). La situation de famille ne divise pas le revenu : elle donne droit à une réduction d'impôt, de 10 % à 45 % selon le nombre de parts, encadrée par un minimum et un maximum (art. 174). La note du ministère des Finances sur le projet de nouveau CGI, connue par la presse, ne mentionne pas de changement de ce barème ; le texte du projet n'est pas public.",
 corps="""
 <h2 id="bareme">Le barème (art. 173)</h2>
 <p>Le revenu imposable, arrondi au millier de francs inférieur, est taxé par tranches :</p>
@@ -328,7 +330,7 @@ corps="""
 </tbody></table></div>
 <p>Chaque taux ne s'applique qu'à la fraction du revenu comprise dans la tranche. Les personnes dont le revenu net imposable ne dépasse pas 630 000 FCFA sont exonérées (art. 52).</p>
 
-<h2 id="parts">Le nombre de parts (art. 174 à 178)</h2>
+<h2 id="parts">Le nombre de parts (art. 174 à 179)</h2>
 <div class="table-defile"><table>
 <thead><tr><th>Situation</th><th>Sans enfant</th><th>1 enfant</th><th>2 enfants</th><th>3 enfants</th></tr></thead>
 <tbody>
@@ -338,9 +340,11 @@ corps="""
 </tbody></table></div>
 <ul>
 <li>Chaque enfant supplémentaire ajoute une demi-part ; le nombre de parts ne peut jamais dépasser <strong>5</strong> (art. 174).</li>
-<li>La demi-part d'un enfant est partagée entre les parents qui ont des revenus. Lorsqu'un seul des conjoints a des revenus imposables, il bénéficie d'une demi-part supplémentaire (art. 174). Le texte ne précise pas tous les cas d'application de cette demi-part : en cas de doute, demandez à votre centre des services fiscaux comment votre employeur doit la prendre en compte.</li>
-<li>Est à charge l'enfant sans revenus distincts, mineur, infirme ou âgé de moins de 25 ans et poursuivant des études (art. 177). La situation retenue est celle au 1er janvier (art. 178).</li>
-<li>Un contribuable seul sans enfant à charge passe à 1,5 part s'il a eu un enfant décédé, s'il est titulaire d'une pension d'invalidité d'au moins 40 % ou s'il a adopté un enfant (art. 175). Les non-résidents sont limités à 1,5 part (art. 176).</li>
+<li>Chaque enfant à charge donne droit, « de façon égale », à une demi-part « au profit de chacun des parents disposant de revenus » (art. 174, 2). Le texte peut se lire de deux manières : une demi-part pour chacun des parents, ou une demi-part répartie également entre eux. La pratique de l'administration sur ce point est à confirmer auprès du centre des services fiscaux.</li>
+<li>Lorsqu'un seul des conjoints dispose de revenus imposables, il bénéficie d'une demi-part supplémentaire (art. 174, 3). Pour que l'employeur l'applique, le salarié marié doit lui communiquer l'état civil de son conjoint et, le cas échéant, le nom et l'adresse de l'employeur de celui-ci ; à défaut, la demi-part supplémentaire ne lui est pas attribuée (art. 191, 8).</li>
+<li>Est à charge l'enfant sans revenus distincts, mineur, infirme ou âgé de moins de 25 ans et poursuivant des études (art. 177). Sont également à charge, aux mêmes conditions, les enfants orphelins ou abandonnés recueillis et les enfants dont la puissance paternelle vous est déléguée selon le Code de la famille (art. 177). En cas de divorce ou de séparation de corps, le parent qui verse une pension alimentaire fixée par décision de justice ne peut pas cumuler sa déduction avec les parts attribuées pour les enfants (art. 179).</li>
+<li>La situation de famille retenue est celle au 1er janvier de l'année d'imposition, ou celle au 1er janvier de l'année de réalisation des revenus si elle est plus favorable au contribuable (art. 178).</li>
+<li>Un contribuable célibataire, divorcé ou veuf sans enfant à charge bénéficie de 1,5 part s'il a eu un ou plusieurs enfants décédés, s'il est titulaire d'une pension d'invalidité de guerre ou d'accident du travail d'au moins 40 %, ou d'une pension de guerre du chef de son conjoint, ou s'il a adopté un enfant (art. 175). Les non-résidents sont limités à 1,5 part (art. 176).</li>
 </ul>
 
 <h2 id="reduction">La réduction pour charges de famille (art. 174)</h2>
@@ -368,14 +372,14 @@ corps="""
 <li>Avec 3 parts : 25 % donne 327 250 FCFA, inférieur au minimum de 400 000 : impôt de <strong>909 000 FCFA</strong>.</li>
 </ul>
 <p>Faites votre propre calcul avec le <a href="/outils/calcul-impot-sur-le-revenu-salaire/">calculateur d'impôt sur le salaire</a>.</p>
-""" + projet("<p>La note du ministère des Finances sur le nouveau CGI ne mentionne pas de modification du barème de l'impôt sur le revenu ni de la réduction pour charges de famille. Nous vérifierons ce point dans le texte dès sa publication.</p>"),
+""" + projet("<p>La note du ministère des Finances sur le projet de nouveau CGI, connue par la presse, ne mentionne pas de modification du barème de l'impôt sur le revenu ni de la réduction pour charges de famille. Le texte du projet n'est pas public : nous vérifierons ce point dès sa publication.</p>"),
 faq=[
 ("Quel est le taux maximum de l'impôt sur le revenu au Sénégal ?", "43 %, sur la fraction du revenu imposable qui dépasse 50 millions de FCFA (CGI, art. 173)."),
 ("À partir de quel revenu paie-t-on l'impôt ?", "Au-delà de 630 000 FCFA de revenu net imposable par an ; en dessous, on est exonéré (art. 52 et 173)."),
-("Combien de parts pour un couple marié avec deux enfants ?", "2,5 parts selon le tableau de l'article 174. Une demi-part supplémentaire est prévue lorsqu'un seul conjoint a des revenus imposables ; le plafond est de 5 parts."),
+("Combien de parts pour un couple marié avec deux enfants ?", "2,5 parts selon le tableau de l'article 174. Une demi-part supplémentaire est prévue lorsqu'un seul conjoint dispose de revenus imposables (art. 174, 3), sous réserve que le salarié marié communique à son employeur l'état civil de son conjoint (art. 191, 8) ; le plafond est de 5 parts."),
 ("Les parts divisent-elles le revenu comme en France ?", "Non. Au Sénégal, les parts ouvrent droit à une réduction d'impôt en pourcentage, encadrée par un minimum et un maximum (art. 174)."),
 ],
-sources=[CGI("art. 52, 173 à 178 ; barème concordant avec le tableau publié par la DGID sur dgid.sn")],
+sources=[CGI("art. 52, 173 à 179 et 191 ; barème concordant avec le tableau publié par la DGID sur dgid.sn")],
 voir=["salaire-retenue-a-la-source-abattement-30", "revenus-fonciers-loyers-cgf", "nouveau-cgi-ce-qui-change-pour-vous"],
 outil="calcul-impot-sur-le-revenu-salaire",
 ),
@@ -386,12 +390,12 @@ court="Impôt sur le salaire : retenue et abattement",
 h1="Impôt sur le salaire : la retenue à la source et l'abattement de 30 %",
 title="Retenue à la source sur salaire Sénégal : abattement 30 % plafonné 900 000 (CGI)",
 desc="Comment l'employeur calcule l'impôt retenu sur votre salaire : abattement forfaitaire de 30 % plafonné à 900 000 FCFA par an, barème, parts, reversement avant le 15 du mois suivant.",
-arts="CGI, art. 168, 173, 174, 182 et 185", statut="ok",
-essentiel="L'impôt sur le salaire est retenu chaque mois par l'employeur. Le salaire brut imposable est diminué d'un abattement forfaitaire de 30 %, plafonné à 900 000 FCFA par an, qui tient lieu de cotisations de retraite obligatoires et de frais professionnels (art. 168 et 182). On applique ensuite le barème et la réduction pour charges de famille. L'employeur reverse les retenues dans les quinze premiers jours du mois suivant (art. 185).",
+arts="CGI, art. 134, 167, 168, 173, 174, 182, 185, 263, 267 et 268", statut="ok",
+essentiel="L'impôt sur le salaire est retenu chaque mois par l'employeur. Le salaire brut imposable est diminué d'un abattement forfaitaire de 30 %, plafonné à 900 000 FCFA par an, qui tient lieu de cotisations de retraite obligatoires et de frais professionnels (art. 168 et 182). On applique ensuite le barème et la réduction pour charges de famille. L'employeur reverse les retenues dans les quinze premiers jours du mois suivant, ou chaque trimestre dans certains cas (art. 185).",
 corps="""
 <h2 id="etapes">Les étapes du calcul</h2>
 <ol>
-<li><strong>Salaire brut imposable</strong> : salaire, primes, indemnités et avantages en nature, hors remboursements de frais justifiés.</li>
+<li><strong>Salaire brut imposable</strong> : salaire, primes, indemnités et avantages en nature, à l'exclusion notamment des remboursements de frais justifiés, des allocations familiales, des indemnités légales de licenciement, de départ à la retraite et de décès, et des cotisations d'assurance maladie dans la limite de 10 % du revenu brut salarial (art. 167). L'indemnité kilométrique pour usage du véhicule personnel est exclue dans la limite de 50 000 FCFA par mois, 100 000 FCFA pour les représentants commerciaux parcourant au moins 500 km par semaine (art. 168, c et arrêté n° 12911 du 31 juillet 2013).</li>
 <li><strong>Abattement de 30 %</strong>, plafonné à <strong>900 000 FCFA par an</strong> (soit 75 000 FCFA par mois). Il représente forfaitairement les cotisations de retraite obligatoires et les frais liés à la fonction. Il ne s'applique pas aux pensions et rentes viagères (art. 168 b et 182).</li>
 <li><strong>Barème progressif</strong> de l'article 173 sur le revenu annuel ainsi obtenu.</li>
 <li><strong>Réduction pour charges de famille</strong> selon le nombre de parts (art. 174).</li>
@@ -401,8 +405,8 @@ corps="""
 
 <h2 id="employeur">Les obligations de l'employeur</h2>
 <ul>
-<li>Retenir l'impôt sur chaque paie et le reverser dans les <strong>quinze premiers jours du mois suivant</strong>. Si les retenues mensuelles ne dépassent pas 20 000 FCFA, le versement peut être trimestriel (art. 185).</li>
-<li>Verser en même temps la contribution forfaitaire à la charge des employeurs de 3 % (art. 267 et 268), qui est une charge de l'employeur et ne se retient pas sur le salaire.</li>
+<li>Retenir l'impôt sur chaque paie et le reverser dans les <strong>quinze premiers jours du mois suivant</strong>. Les employeurs soumis au régime du réel simplifié ou de la contribution globale unique le versent dans les quinze premiers jours de janvier, avril, juillet et octobre pour le trimestre écoulé. Lorsque les retenues mensuelles ne dépassent pas 20 000 FCFA, le versement peut aussi être trimestriel ; si un mois dépasse ce montant, toutes les retenues du trimestre en cours sont versées dans les quinze jours du mois suivant (art. 185).</li>
+<li>Verser en même temps la contribution forfaitaire à la charge des employeurs de 3 % (art. 267 et 268), sauf si l'entreprise relève de la contribution globale unique, qui tient lieu de cette contribution (art. 134), ou d'une exonération de l'article 263. Cette contribution est une charge de l'employeur et ne se retient pas sur le salaire.</li>
 <li>Une retenue non reversée expose à une pénalité de 50 % (art. 671).</li>
 </ul>
 
@@ -416,10 +420,10 @@ corps="""
 """,
 faq=[
 ("Quel est le plafond de l'abattement de 30 % ?", "900 000 FCFA par an, soit 75 000 FCFA par mois (CGI, art. 168 b et 182)."),
-("Quand l'employeur doit-il reverser l'impôt retenu ?", "Dans les quinze premiers jours du mois suivant la paie ; trimestriellement si les retenues mensuelles ne dépassent pas 20 000 FCFA (art. 185)."),
+("Quand l'employeur doit-il reverser l'impôt retenu ?", "Dans les quinze premiers jours du mois suivant la paie. Le versement est trimestriel (15 premiers jours de janvier, avril, juillet et octobre) pour les employeurs au réel simplifié ou à la contribution globale unique, et peut l'être si les retenues mensuelles ne dépassent pas 20 000 FCFA (art. 185)."),
 ("Le nouveau CGI change-t-il l'impôt sur les salaires ?", "La note du ministère des Finances n'annonce pas de changement de l'impôt retenu sur les salaires. Elle annonce en revanche que les salaires des moins de 30 ans sortiraient de l'assiette de la contribution forfaitaire à la charge des employeurs."),
 ],
-sources=[CGI("art. 164, 168, 173, 174, 182, 185, 267, 268, 282 et 671"), MEFP],
+sources=[CGI("art. 134, 164, 167, 168, 173, 174, 182, 185, 263, 267, 268, 282 et 671"), MEFP],
 voir=["impot-sur-le-revenu-bareme-parts", "salaires-moins-de-30-ans-contribution-forfaitaire", "penalites-interets-de-retard"],
 outil="calcul-impot-sur-le-revenu-salaire",
 ),
@@ -429,30 +433,30 @@ slug="revenus-fonciers-loyers-cgf", theme="particuliers-et-salaries",
 court="Loyers perçus : revenus fonciers et CGF",
 h1="Vous louez un logement : comment vos loyers sont imposés",
 title="Impôt sur les loyers au Sénégal : revenus fonciers, CGF, retenue 5 % (CGI)",
-desc="Propriétaire bailleur au Sénégal : contribution globale foncière jusqu'à 30 millions de loyers, déduction forfaitaire de 30 %, retenue de 5 % par le locataire entreprise. Les règles du CGI.",
-arts="CGI, art. 68, 69, 75 à 79 et 201", statut="ok",
-essentiel="Les loyers perçus sont des revenus fonciers. Le revenu net est calculé après une déduction forfaitaire de 30 % des revenus bruts (art. 68). Le propriétaire dont les loyers bruts annuels ne dépassent pas 30 millions de FCFA peut relever de la contribution globale foncière (CGF), avec un minimum de 30 000 FCFA (art. 75 à 78). Lorsque le locataire est une entreprise, il retient 5 % du loyer hors taxes, sauf si le loyer mensuel est inférieur à 150 000 FCFA (art. 201).",
+desc="Propriétaire bailleur au Sénégal : contribution globale foncière jusqu'à 30 millions de loyers, déduction forfaitaire de 30 %, retenue de 5 % sur les loyers dans les cas prévus par l'article 201. Les règles du CGI.",
+arts="CGI, art. 68, 69, 74 à 79 et 201", statut="ok",
+essentiel="Les loyers perçus sont des revenus fonciers. Le revenu net est calculé après les charges de l'article 68, dont une déduction forfaitaire de 30 % des revenus bruts. Le propriétaire personne physique dont les loyers bruts annuels ne dépassent pas 30 millions de FCFA peut opter pour la contribution globale foncière (CGF), avec un minimum de 30 000 FCFA (art. 75 à 78). La retenue de 5 % du loyer hors taxes s'applique aux loyers payés par les entreprises, l'État et les organismes, par les locataires individuels et, pour le compte des propriétaires, par les agences, gérants et SCI, sauf si le loyer mensuel d'un même local est inférieur à 150 000 FCFA (art. 201).",
 corps="""
 <h2 id="revenu-net">Le revenu foncier net</h2>
-<p>Le revenu net foncier est égal aux loyers bruts diminués d'une <strong>déduction forfaitaire de 30 %</strong> (art. 68 c). Un déficit foncier peut être reporté sur les trois années suivantes (art. 69).</p>
+<p>Le revenu net foncier est égal aux loyers bruts diminués des frais de gérance et de rémunération des gardiens effectivement supportés, des intérêts des emprunts contractés pour acquérir, construire, conserver ou réparer le bien, d'une <strong>déduction forfaitaire de 30 %</strong> des revenus bruts (entretien, gestion, assurance, amortissement) et de la contribution foncière (art. 68). Le calcul se fait propriété par propriété ; un déficit global se reporte jusqu'à la troisième année suivante (art. 69).</p>
 
 <h2 id="cgf">La contribution globale foncière (CGF)</h2>
 <ul>
-<li>Elle concerne les propriétaires dont le loyer brut annuel n'excède pas <strong>30 millions de FCFA</strong> (art. 75).</li>
+<li>C'est un régime sur option, ouvert aux personnes physiques et aux associés personnes physiques des sociétés civiles immobilières dont le loyer brut annuel n'excède pas <strong>30 millions de FCFA</strong> ; il ne s'applique pas aux personnes morales (art. 75, 1 et 2). Le seuil se calcule sur les loyers prévisionnels de tous les immeubles loués, y compris exonérés ; s'il est dépassé en cours d'année, le revenu net foncier est déterminé selon les règles des articles 66 à 68 (art. 75, 3 à 5). La CGF tient lieu d'impôt sur les revenus fonciers, d'impôt du minimum fiscal, de contribution foncière des propriétés bâties et de contribution forfaitaire à la charge des employeurs (art. 74).</li>
 <li>L'impôt est égal à une fraction du loyer brut annuel prévisionnel (art. 78) : <strong>1/12</strong> jusqu'à 12 000 000 FCFA (un mois de loyer), <strong>1,5/12</strong> de 12 000 001 à 18 000 000 FCFA (un mois et demi), <strong>2/12</strong> à partir de 18 000 001 FCFA (deux mois). Il ne peut être inférieur à <strong>30 000 FCFA</strong>.</li>
-<li>La déclaration se fait avant le 1er février ; l'impôt se paie en trois versements, fin février, fin avril et fin juin (art. 79).</li>
-<li>Le propriétaire qui a choisi un autre régime ne peut y renoncer qu'après trois ans (art. 77).</li>
+<li>La déclaration se fait avant le 1er février ; l'impôt se paie en trois versements, fin février, fin avril et fin juin, ou en un seul paiement au plus tard fin février pour qui le souhaite (art. 79).</li>
+<li>Le propriétaire qui a opté pour la CGF ne peut y renoncer, pour revenir au régime réel de droit commun, qu'après une période d'au moins trois ans ; selon le texte, le changement de régime court à compter du 1er janvier de l'année de l'option (art. 77).</li>
 </ul>
 <p class="encart">Notre lecture : le texte parle d'une fraction « du loyer brut annuel » et l'exprime en mois de loyer. La fraction s'applique donc à l'ensemble du loyer de l'année, et non tranche par tranche. Un loyer annuel de 15 000 000 FCFA donne ainsi 1 875 000 FCFA (un mois et demi). En cas de doute sur votre situation, faites confirmer le calcul par votre centre des services fiscaux.</p>
 
 <h2 id="retenue">La retenue de 5 % par le locataire</h2>
-<p>Lorsqu'une entreprise, l'État ou un organisme loue un local, il retient <strong>5 %</strong> du loyer brut hors taxes et le reverse dans les quinze premiers jours du mois suivant. Pas de retenue lorsque le loyer mensuel d'un même local est inférieur à <strong>150 000 FCFA</strong>. Si le loyer est payé à une agence ou à un gérant, c'est l'intermédiaire qui retient, et le locataire particulier en est dispensé (art. 201).</p>
+<p>La retenue de <strong>5 %</strong> du loyer brut hors taxes s'applique aux loyers payés par les entreprises et organismes visés à l'article 200, aux loyers payés par un locataire individuel et aux loyers encaissés pour des propriétaires personnes physiques par les agences, gérants et SCI (art. 201, 1). Elle est reversée dans les quinze premiers jours du mois suivant. Le locataire particulier qui paie par une agence, un gérant ou une SCI n'a pas à retenir : l'intermédiaire le fait (art. 201, 2). La retenue n'est pas obligatoire si le loyer mensuel d'un même local est inférieur à <strong>150 000 FCFA</strong> (art. 201, 3). Elle ne s'applique pas aux loyers perçus pour une personne morale passible de l'impôt sur les sociétés (art. 201, 2). La portée pour un particulier qui paie directement son bailleur n'est pas précisée par le Code : à confirmer auprès de la DGID.</p>
 
 <h2 id="exemple">Exemple</h2>
-<p>Moussa loue un appartement 400 000 FCFA par mois à une société. Chaque mois, la société lui verse 380 000 FCFA et reverse 20 000 FCFA au Trésor. Sur l'année, ses loyers bruts sont de 4 800 000 FCFA, sous le seuil de la CGF. S'il en relève, sa contribution est de 1/12 de ce montant, soit 400 000 FCFA, l'équivalent d'un mois de loyer (art. 78).</p>
+<p>Moussa loue un appartement 400 000 FCFA par mois à une société. Chaque mois, la société lui verse 380 000 FCFA et reverse 20 000 FCFA au Trésor. Sur l'année, ses loyers bruts sont de 4 800 000 FCFA, sous le seuil de la CGF. S'il en relève, sa contribution est de 1/12 de ce montant, soit 400 000 FCFA, l'équivalent d'un mois de loyer (art. 78). Sous la CGF, les 240 000 FCFA retenus dans l'année (20 000 FCFA × 12) restent acquis au Trésor et ne se déduisent pas de la contribution (art. 76). Moussa supporte donc au total 640 000 FCFA.</p>
 """ + projet("<p>Le patrimoine foncier figure parmi les secteurs dont l'imposition doit être élargie, et le projet annonce des mesures en faveur de la résidence principale et de la promotion immobilière. Aucun détail n'est publié sur la CGF ni sur la retenue sur les loyers.</p>"),
 faq=[
-("Un particulier qui loue à un autre particulier subit-il une retenue ?", "Non. La retenue de 5 % est opérée par les entreprises, l'État et les organismes qui louent, ainsi que par les agences et gérants qui encaissent les loyers (CGI, art. 201)."),
+("Un particulier qui loue à un autre particulier subit-il une retenue ?", "L'article 201 étend l'obligation de retenue aux loyers payés par un locataire individuel, avec le seuil de 150 000 FCFA par mois et par local. Le locataire particulier qui paie par une agence, un gérant ou une SCI en est dispensé : l'intermédiaire retient. La portée pour un paiement direct entre particuliers n'est pas précisée par le Code : confirmez auprès de la DGID."),
 ("Quel est le seuil de la contribution globale foncière ?", "30 millions de FCFA de loyer brut annuel (art. 75), avec un impôt minimum de 30 000 FCFA (art. 78)."),
 ],
 sources=[CGI("art. 68, 69, 75 à 79 et 201"), MEFP],
@@ -464,16 +468,16 @@ slug="timbre-quittances-paiement-especes", theme="particuliers-et-salaries",
 court="Timbre de 1 % sur les paiements en espèces",
 h1="Droit de timbre sur les quittances : 1 % sur les paiements en espèces, et ce que le nouveau CGI changerait",
 title="Timbre 1 % paiement en espèces Sénégal : quittances, seuil 100 000 FCFA, nouveau CGI",
-desc="Depuis la loi n° 2025-17, le droit de timbre de 1 % s'applique aux quittances de paiement en espèces sans seuil. Le nouveau CGI rétablirait une dispense jusqu'à 100 000 FCFA. Explications.",
-arts="CGI, art. 516 ; loi n° 2025-17 ; projet de nouveau CGI", statut="projet",
-essentiel="Le droit de timbre frappe les quittances et reçus délivrés pour un paiement en espèces. Avant octobre 2025, les quittances jusqu'à 100 000 FCFA en étaient dispensées et le taux de 1 % ne s'appliquait qu'au-delà (art. 516). La loi n° 2025-17 a supprimé ce seuil : le 1 % s'applique désormais à tous les paiements en espèces, sauf exceptions fixées par arrêté. Le nouveau CGI rétablirait la dispense pour les quittances jusqu'à 100 000 FCFA.",
+desc="Depuis la loi n° 2025-17, le droit de timbre de 1 % s'applique aux quittances de paiement en espèces sans seuil, sauf produits exclus par arrêté. Le nouveau CGI rétablirait une dispense jusqu'à 100 000 FCFA. Explications.",
+arts="CGI, art. 516 et 520 ; loi n° 2025-17 ; projet de nouveau CGI", statut="projet",
+essentiel="Le droit de timbre frappe les quittances et reçus délivrés pour un paiement en espèces. Il est à la charge du débiteur ; le créancier qui donne quittance en contravention à l'article 517 en est personnellement tenu (art. 520). Avant octobre 2025, les quittances jusqu'à 100 000 FCFA en étaient dispensées et le taux de 1 % ne s'appliquait qu'au-delà (art. 516). La loi n° 2025-17 a supprimé ce seuil : le 1 % s'applique désormais au montant total du paiement en espèces, sauf pour des achats de produits limitativement énumérés par arrêté du ministre des Finances. Le nouveau CGI rétablirait la dispense pour les quittances jusqu'à 100 000 FCFA.",
 corps="""
 <h2 id="avant">La règle d'avant octobre 2025</h2>
 <p>L'article 516 du CGI dispensait de timbre les quittances jusqu'à 100 000 FCFA et fixait le droit à 1 % au-delà. Les reçus de dépôts d'espèces supportaient un droit fixe de 200 FCFA.</p>
 
 <h2 id="aujourd-hui">Ce qui s'applique aujourd'hui</h2>
-<p>La loi n° 2025-17, publiée au Journal officiel le 2 octobre 2025, a supprimé le seuil de 100 000 FCFA : le droit de timbre de <strong>1 %</strong> s'applique à tous les paiements en espèces, sous réserve des exceptions fixées par arrêté du ministre des Finances. Les reçus de dépôts bancaires restent au forfait de 200 FCFA.</p>
-<p>Exemple : un paiement en espèces de 50 000 FCFA donnant lieu à une quittance supporte 500 FCFA de timbre, alors qu'il en était dispensé avant la réforme.</p>
+<p>La loi n° 2025-17, publiée au Journal officiel le 2 octobre 2025, a supprimé le seuil de 100 000 FCFA : le droit de timbre des quittances est de <strong>1 %</strong> du montant total du paiement en espèces, sauf pour des achats de produits limitativement énumérés par arrêté du ministre des Finances (CGI, art. 516, rédaction de la loi n° 2025-17). Auparavant, le droit visait toutes les quittances au-delà de 100 000 FCFA, quel que soit le mode de paiement. Le timbre est à la charge du débiteur ; le créancier qui donne quittance en contravention à l'article 517 en est personnellement tenu (art. 520). La liste des produits exclus relève d'un arrêté que nous n'avons pas lu. Les reçus de dépôts bancaires restent au forfait de 200 FCFA.</p>
+<p>Exemple : un paiement en espèces de 50 000 FCFA, hors produits exclus par arrêté, donnant lieu à une quittance supporte 500 FCFA de timbre, alors qu'il en était dispensé avant la réforme.</p>
 
 <h2 id="ce-que-le-projet-annonce">Ce que le projet annonce</h2>
 """ + projet("<p>La note du ministère des Finances annonce la <strong>dispense de droit de timbre pour les quittances jusqu'à 100 000 FCFA</strong>, au titre des mesures en faveur des populations. Ce serait un retour au seuil supprimé en 2025. Le traitement des paiements au-delà de 100 000 FCFA n'est pas précisé.</p>") + """
@@ -482,7 +486,7 @@ corps="""
 <p>Le droit porte sur les paiements en espèces. Un règlement par virement, chèque ou mobile money n'est pas un paiement en espèces, mais d'autres taxes peuvent alors s'appliquer, comme la taxe sur les transferts d'argent de 0,5 % plafonnée à 2 000 FCFA.</p>
 """,
 faq=[
-("Le timbre s'applique-t-il aux petits paiements en espèces ?", "Oui, depuis la loi n° 2025-17 : le seuil de 100 000 FCFA a été supprimé et le taux de 1 % s'applique à tous les paiements en espèces, sauf exceptions fixées par arrêté."),
+("Le timbre s'applique-t-il aux petits paiements en espèces ?", "Oui, depuis la loi n° 2025-17 : le seuil de 100 000 FCFA a été supprimé et le taux de 1 % s'applique au montant total du paiement en espèces, sauf pour des achats de produits limitativement énumérés par arrêté."),
 ("Le nouveau CGI supprime-t-il ce timbre ?", "Il rétablirait une dispense pour les quittances jusqu'à 100 000 FCFA, selon la note du ministère des Finances. Tant que le nouveau Code n'est pas en vigueur, la règle de 2025 s'applique."),
 ],
 sources=[CGI("art. 516 (rédaction antérieure à la loi n° 2025-17)"), L2025, MEFP],
@@ -494,28 +498,31 @@ slug="vehicules-vignette-taxe-importation", theme="particuliers-et-salaries",
 court="Véhicules : vignette et taxe d'importation",
 h1="Voitures : vignette annuelle, taxe de 10 % à l'importation et taxe pollution annoncée",
 title="Vignette auto Sénégal : taxe sur les véhicules, taxe 10 % importation, véhicules électriques",
-desc="Taxe annuelle sur les véhicules de 50 000 à 200 000 FCFA selon la puissance, taxe de 10 % sur les véhicules importés depuis 2025, taxe pollution et exonération des électriques annoncées par le nouveau CGI.",
-arts="CGI, art. 439, 440, 551 à 555 ; loi n° 2025-17 ; projet de nouveau CGI", statut="projet",
-essentiel="La taxe annuelle sur les véhicules s'élève à 50 000 FCFA jusqu'à 4 CV, 100 000 FCFA de 5 à 11 CV et 200 000 FCFA au-delà ; elle se paie avant le 1er février (art. 551 à 554). Depuis la loi n° 2025-17, une taxe de 10 % s'applique à tous les véhicules importés. Le nouveau CGI créerait une taxe sur la pollution automobile et exonérerait les véhicules électriques.",
+desc="Taxe annuelle sur les véhicules perçue à travers la taxe sur les produits pétroliers, taxe spéciale des sociétés de 50 000 à 200 000 FCFA, taxe de 10 % sur les véhicules importés depuis 2025, taxe pollution et exonération des électriques annoncées par le nouveau CGI.",
+arts="CGI, art. 408, 409, 439, 440, 444, 549 à 555 ; loi n° 2025-17 ; projet de nouveau CGI", statut="projet",
+essentiel="La taxe annuelle sur les véhicules et engins à moteur frappe les véhicules immatriculés ou utilisés au Sénégal ; son montant est défini selon les modalités de l'article 444, c'est-à-dire à travers la taxe sur les produits pétroliers, dont 1 000 FCFA par hectolitre la représentent (art. 549 et 444). Le barème de 50 000, 100 000 et 200 000 FCFA par an concerne la taxe spéciale sur les voitures particulières des personnes morales (art. 550 et 551). Depuis la loi n° 2025-17, la taxe de 10 % s'applique à tous les véhicules importés. Le nouveau CGI créerait une taxe sur la pollution automobile et exonérerait les véhicules électriques.",
 corps="""
-<h2 id="taxe-annuelle">La taxe annuelle sur les véhicules</h2>
+<h2 id="taxe-annuelle">La taxe annuelle sur les véhicules et engins à moteur</h2>
+<p>Elle frappe les véhicules terrestres à moteur immatriculés au Sénégal et les engins à moteur utilisés au Sénégal (CGI, art. 549). Son montant est perçu à travers la taxe sur les produits pétroliers : 1 000 FCFA par hectolitre de carburant, hors essence pirogue, représentent cette taxe (art. 549, II, et 444). Elle est recouvrée dans les mêmes conditions que la taxe spécifique sur les produits pétroliers (art. 549, III).</p>
+<h2 id="taxe-speciale">La taxe spéciale sur les voitures particulières des personnes morales</h2>
+<p>Le barème ci-dessous ne concerne que les voitures particulières détenues ou utilisées par les sociétés et établissements publics industriels et commerciaux (art. 550 et 551). Voir la <a href="/fiches/taxe-vehicules-de-societes-tvs/">fiche dédiée</a>.</p>
 <div class="table-defile"><table>
 <thead><tr><th>Puissance fiscale</th><th>Taxe annuelle</th></tr></thead>
 <tbody><tr><td>4 CV et moins</td><td>50 000 FCFA</td></tr><tr><td>De 5 à 11 CV</td><td>100 000 FCFA</td></tr><tr><td>Plus de 11 CV</td><td>200 000 FCFA</td></tr></tbody></table></div>
-<p>Elle se déclare et se paie avant le 1er février de chaque année (art. 553 et 554). L'action en recouvrement se prescrit par cinq ans (art. 555).</p>
+<p>Elle est acquittée avant le 1er février de chaque année, lors du dépôt de la déclaration (art. 554). L'action en recouvrement se prescrit par cinq ans (art. 555).</p>
 
 <h2 id="importation">La taxe de 10 % sur les véhicules importés</h2>
-<p>La loi n° 2025-17 a réécrit les articles 439 et 440 : la taxe, auparavant limitée aux véhicules de tourisme, s'applique désormais à <strong>tous les véhicules importés</strong>, au taux de 10 %.</p>
+<p>La loi n° 2025-17 a réécrit l'article 439 : la taxe spécifique, jusque-là réservée aux véhicules de tourisme (le chapitre vise ceux d'au moins 13 CV), s'applique désormais à <strong>tous les véhicules importés</strong> au Sénégal. Le taux reste de 10 % (art. 440). Il s'applique à la valeur en douane majorée des droits et taxes liquidés par la douane, hors TVA et hors taxe elle-même (art. 408), lors de la mise à la consommation (art. 409).</p>
 
 <h2 id="ce-que-le-projet-annonce">Ce que le projet annonce</h2>
 """ + projet("<ul><li>Une <strong>taxe sur la pollution automobile</strong>.</li><li>L'<strong>exonération des véhicules électriques</strong>.</li></ul><p>Ni le taux de la taxe pollution, ni ses critères (âge, cylindrée, émissions), ni le périmètre de l'exonération ne sont publiés.</p>") + """
 """,
 faq=[
-("Quand payer la vignette au Sénégal ?", "Avant le 1er février de chaque année (CGI, art. 553 et 554)."),
-("Combien coûte la taxe pour une voiture de 7 CV ?", "100 000 FCFA par an, tarif applicable de 5 à 11 CV (art. 551)."),
+("La taxe de 100 000 FCFA concerne-t-elle ma voiture personnelle de 7 CV ?", "Non, en principe : le barème de l'article 551 vise la taxe spéciale sur les voitures particulières des personnes morales. La taxe annuelle sur les véhicules des particuliers est perçue à travers la taxe sur les produits pétroliers (art. 549 et 444)."),
+("Quand payer la taxe spéciale des sociétés ?", "Avant le 1er février de chaque année, lors du dépôt de la déclaration (CGI, art. 554)."),
 ("Les voitures électriques seront-elles exonérées ?", "C'est annoncé pour le nouveau CGI par le ministère des Finances. Le périmètre exact sera connu avec le texte."),
 ],
-sources=[CGI("art. 551 à 555"), L2025, MEFP],
+sources=[CGI("art. 408, 409, 439, 440, 444, 549 à 555"), L2025, MEFP],
 voir=["nouveau-cgi-ce-qui-change-pour-vous", "timbre-quittances-paiement-especes", "investissement-avantages-fiscaux"],
 ),
 
@@ -527,24 +534,26 @@ h1="Contribution forfaitaire à la charge des employeurs (CFCE) : 3 %, et l'all�
 title="CFCE Sénégal 3 % : calcul, exonérations, salaires des moins de 30 ans (nouveau CGI)",
 desc="La contribution forfaitaire à la charge des employeurs est de 3 % de la masse salariale. Le nouveau CGI en sortirait les salaires des moins de 30 ans. Calcul, exonérations, délais, simulation.",
 arts="CGI, art. 263 à 269 ; projet de nouveau CGI", statut="projet",
-essentiel="Tout employeur qui verse des salaires paie une contribution forfaitaire de 3 % sur le total des salaires, primes, indemnités et avantages, hors remboursements de frais et prestations familiales (art. 263, 266 et 267). Elle se verse dans les mêmes délais que l'impôt retenu sur les salaires (art. 268). Le nouveau CGI exclurait de son assiette les salaires des travailleurs de moins de 30 ans, ce qui baisserait le coût de leur embauche.",
+essentiel="Les employeurs qui versent des salaires paient une contribution forfaitaire de 3 % sur le total des salaires, primes, indemnités et avantages, hors remboursements de frais et prestations familiales (art. 263, 266 et 267), sauf exonération ou si l'entreprise relève de la contribution globale unique, qui en tient lieu (art. 134). Elle se verse dans les mêmes délais que l'impôt retenu sur les salaires (art. 268). Le nouveau CGI exclurait de son assiette les salaires des travailleurs de moins de 30 ans, ce qui baisserait le coût de leur embauche.",
 corps="""
 <h2 id="aujourd-hui">Ce qui s'applique aujourd'hui</h2>
 <ul>
-<li><strong>Qui paie</strong> : les personnes physiques et morales et les organismes qui versent des traitements et salaires. L'État et les collectivités locales en sont exonérés (art. 263).</li>
+<li><strong>Qui paie</strong> : les personnes physiques et morales et les organismes qui versent des traitements et salaires (art. 263, 1). En sont exclus l'État, les collectivités locales, les organismes publics ou parapublics étrangers ou internationaux (art. 263, 1) et les contribuables relevant de la contribution globale unique, qui en tient lieu (art. 134).</li>
 <li><strong>Assiette</strong> : le total des traitements et salaires, y compris congés payés, gratifications, primes, indemnités de toute nature et avantages en argent ou en nature. Sont exclus les remboursements de frais et les prestations familiales (art. 266).</li>
 <li><strong>Taux</strong> : <strong>3 %</strong> (art. 267).</li>
-<li><strong>Paiement</strong> : au Trésor, dans les mêmes conditions et délais que les retenues d'impôt sur les salaires, soit dans les quinze premiers jours du mois suivant (art. 268 et 185).</li>
+<li><strong>Paiement</strong> : au Trésor, dans les mêmes conditions et délais que les retenues d'impôt sur les salaires (art. 268), soit en principe dans les quinze premiers jours du mois suivant, ou dans les quinze premiers jours de janvier, avril, juillet et octobre pour les employeurs au réel simplifié et dans les cas de versement trimestriel prévus à l'article 185.</li>
 </ul>
 <p>La CFCE est une charge de l'employeur : elle ne se retient pas sur le salaire.</p>
 
-<h2 id="exonerations">Les exonérations actuelles (art. 263)</h2>
+<h2 id="exonerations">Les exonérations actuelles (art. 263 et 264)</h2>
 <ul>
 <li>Les entreprises exportatrices visées à l'article 253.</li>
 <li>Pendant trois ans, les entreprises qui créent au moins cinquante emplois nouveaux et stables en CDI, sans cumul avec d'autres exonérations.</li>
-<li>Pendant cinq ans, prolongés jusqu'à huit ans selon l'emploi créé ou la localisation hors de Dakar, les entreprises nouvelles ou en extension agréées au titre des articles 249 à 252.</li>
-<li>Pendant trois ans à compter de leur création, les entreprises nouvelles qui ne relèvent pas du service des grandes entreprises.</li>
+<li>Pendant cinq ans, les entreprises nouvelles ou ayant réalisé un programme d'extension, éligibles au régime des articles 249 à 252 ; la durée passe à huit ans si les emplois créés dépassent 200 (entreprise nouvelle) ou 100 (extension), ou si au moins 90 % des emplois créés sont situés hors de la région de Dakar (art. 263, 2, c).</li>
+<li>Pendant trois ans à compter de leur création, les entreprises nouvelles qui ne relèvent pas du service des grandes entreprises (art. 263, 4).</li>
+<li>Les entreprises titulaires d'une autorisation de prospection ou d'exploration d'hydrocarbures ou d'un permis de recherche minière, pendant ces phases et la phase de développement, dans la limite des durées prévues par les textes sectoriels, ainsi que les titulaires de concessions minières pendant trois ans à compter de la première production (art. 264).</li>
 </ul>
+<p>Pour bénéficier des exonérations du 2 de l'article 263, l'employeur dépose, avec l'état annuel des salaires de janvier, un dossier complet comprenant l'état des effectifs, la description des postes nouvellement pourvus et un exemplaire de chaque contrat (art. 263, 3).</p>
 
 <h2 id="ce-que-le-projet-annonce">Ce que le projet annonce</h2>
 """ + projet("<p>Selon la note du ministère des Finances, <strong>les salaires des travailleurs âgés de moins de 30 ans seront exclus de la base de calcul de la contribution forfaitaire à la charge des employeurs</strong>. L'objectif affiché est l'emploi des jeunes.</p><p>À confirmer sur le texte : l'âge s'apprécie-t-il à l'embauche ou à chaque paie ? La mesure vise-t-elle tous les contrats ou seulement certains ? Est-elle limitée dans le temps ?</p>") + """
@@ -561,9 +570,10 @@ faq=[
 ("Quel est le taux de la CFCE au Sénégal ?", "3 % du total des salaires et avantages versés (CGI, art. 267)."),
 ("La CFCE se retient-elle sur le salaire ?", "Non. C'est une contribution à la charge de l'employeur, calculée sur la masse salariale."),
 ("Les salaires des moins de 30 ans sont-ils déjà exonérés ?", "Non. C'est une mesure annoncée pour le nouveau CGI, qui doit encore être voté et publié. D'ici là, la CFCE de 3 % s'applique à tous les salaires."),
-("Une entreprise nouvelle paie-t-elle la CFCE ?", "Les entreprises nouvelles qui ne relèvent pas du service des grandes entreprises en sont exonérées pendant trois ans à compter de leur création (art. 263)."),
+("Une entreprise nouvelle paie-t-elle la CFCE ?", "Les entreprises nouvelles qui ne relèvent pas du service des grandes entreprises en sont exonérées pendant trois ans à compter de leur création (art. 263, 4)."),
+("Un commerçant à la CGU paie-t-il la CFCE ?", "Non : la contribution globale unique est représentative de la contribution forfaitaire à la charge des employeurs et en tient lieu (CGI, art. 134)."),
 ],
-sources=[CGI("art. 185, 249 à 253, 263 à 269"), MEFP],
+sources=[CGI("art. 134, 185, 249 à 253, 263 à 269"), MEFP],
 voir=["salaire-retenue-a-la-source-abattement-30", "nouveau-cgi-ce-qui-change-pour-vous", "retenues-a-la-source-prestataires-loyers"],
 outil="calcul-cfce-contribution-forfaitaire-employeurs",
 ),
@@ -574,38 +584,41 @@ court="Retenues de 5 % sur prestataires et loyers",
 h1="Retenues à la source de 5 % : prestataires personnes physiques et loyers",
 title="Retenue à la source 5 % Sénégal : prestations de services, loyers, seuils (CGI art. 200, 201)",
 desc="Entreprise ou administration : quand retenir 5 % sur une facture de prestataire (dès 25 000 FCFA) ou sur un loyer (dès 150 000 FCFA par mois), comment reverser, quelles sanctions.",
-arts="CGI, art. 200, 201, 212 ter et 671", statut="ok",
-essentiel="Tout débiteur établi au Sénégal qui paie une prestation de services à une personne physique résidente retient 5 % du montant hors taxes lorsque la facture atteint 25 000 FCFA (art. 200). Le locataire professionnel retient 5 % du loyer hors taxes, sauf loyer mensuel inférieur à 150 000 FCFA (art. 201). Les retenues se reversent dans les quinze premiers jours du mois suivant ; une retenue non reversée coûte une pénalité de 50 % (art. 671).",
+arts="CGI, art. 137, 185, 188, 190, 200, 201, 212 ter, 665 et 671", statut="ok",
+essentiel="Tout débiteur établi au Sénégal retient 5 % du montant hors taxes des prestations de services payées à un exploitant individuel résidant au Sénégal qui n'est pas effectivement imposé d'après son bénéfice réel (CGU notamment), lorsque la facture atteint 25 000 FCFA (art. 200). La retenue de 5 % s'applique aussi aux loyers, notamment ceux des locaux pris à bail par les entreprises, l'État et les organismes, sauf si le loyer mensuel d'un même local est inférieur à 150 000 FCFA (art. 201). Les retenues se reversent dans les quinze premiers jours du mois suivant, ou chaque trimestre dans certains cas (art. 185) ; une retenue non reversée coûte une pénalité de 50 % (art. 671).",
 corps="""
 <h2 id="prestations">Les prestations de services (art. 200)</h2>
 <ul>
 <li><strong>Qui retient</strong> : toute personne physique ou morale ayant son domicile fiscal ou un établissement stable au Sénégal, l'État, les collectivités, les établissements publics, les représentations diplomatiques et les organismes internationaux.</li>
-<li><strong>Sur quoi</strong> : les sommes versées à des personnes physiques résidant au Sénégal pour des prestations de toute nature (toute opération autre qu'une vente). Les prestations des hôteliers et restaurateurs sont exclues.</li>
+<li><strong>Sur quoi</strong> : les sommes versées pour des prestations de toute nature (toute opération autre qu'une vente) à des personnes physiques résidant au Sénégal. Le Code désigne ainsi l'exploitant individuel non effectivement soumis à un régime d'imposition d'après les bénéfices réels (c'est le cas de la CGU). L'exploitant imposé au réel n'y est soumis que s'il a opté, de façon définitive et irrévocable, pour la retenue. Les sociétés et groupements n'ayant pas opté pour l'impôt sur les sociétés sont assimilés à des personnes physiques (art. 200, 3). Les prestations des hôteliers et restaurateurs sont exclues.</li>
 <li><strong>Taux et seuil</strong> : 5 % du montant brut hors taxes, lorsque la facture atteint au moins 25 000 FCFA.</li>
-<li><strong>Obligations</strong> : reverser dans les quinze premiers jours du mois suivant, déposer un état trimestriel des versements, exiger le NINEA sur la facture.</li>
+<li><strong>Obligations</strong> : reverser les retenues d'un mois dans les quinze premiers jours du mois suivant ; les payeurs au réel simplifié ou à la CGU, et ceux dont les retenues mensuelles ne dépassent pas 20 000 FCFA, reversent dans les quinze premiers jours de janvier, avril, juillet et octobre pour le trimestre écoulé (art. 200, 7 et 185). Déposer aussi un état trimestriel des versements et exiger le NINEA sur la facture.</li>
 </ul>
 <p>Pour les médecins et paramédicaux payés par une clinique privée, la retenue spécifique est de 10 % (art. 212 ter) : voir la <a href="/fiches/professions-liberales-retenue-a-la-source/">fiche professions libérales</a>.</p>
 
 <h2 id="loyers">Les loyers (art. 201)</h2>
 <ul>
-<li>Le locataire professionnel retient 5 % du loyer brut hors taxes.</li>
+<li>La retenue de 5 % du loyer brut hors taxes s'applique aux loyers payés par un débiteur établi au Sénégal (entreprise, administration, organisme), aux loyers payés par un locataire individuel et aux loyers encaissés pour le compte de personnes physiques par les agences immobilières, gérants de biens et SCI (art. 201, 1). La portée de l'obligation pour un particulier qui paie directement son bailleur n'est pas précisée par le Code : à confirmer auprès de la DGID.</li>
 <li>Pas de retenue si le loyer mensuel d'un même local est inférieur à 150 000 FCFA ; ce seuil peut être modifié par arrêté.</li>
 <li>Pas de retenue sur les loyers versés à une société soumise à l'impôt sur les sociétés.</li>
-<li>Quand le loyer est payé à une agence immobilière, un gérant ou une SCI, c'est l'intermédiaire qui retient.</li>
+<li>Le locataire individuel qui paie son loyer à une agence immobilière, un gérant de biens ou une SCI est dispensé de la retenue, effectuée par l'intermédiaire (art. 201, 2). Pour une entreprise locataire passant par un intermédiaire, le Code ne prévoit pas expressément cette dispense.</li>
 </ul>
 
 <h2 id="sanction">Le risque en cas d'oubli</h2>
-<p>Ne pas reverser une retenue opérée est sanctionné d'une pénalité de 50 % (art. 671), à laquelle s'ajoutent les intérêts de retard de 5 % puis 0,5 % par mois (art. 665). Ne pas opérer la retenue rend en principe le payeur redevable de l'impôt qu'il aurait dû retenir.</p>
+<p>Ne pas reverser une retenue opérée est sanctionné d'une pénalité de 50 % (art. 671), à laquelle s'ajoutent les intérêts de retard de 5 % puis 0,5 % par mois (art. 665). Le payeur qui n'opère pas la retenue, ou une retenue insuffisante, devient personnellement redevable de son montant et encourt la pénalité de 25 % (art. 200, 10, 188 et 671, I). S'il a retenu sans reverser, la pénalité est de 50 % (art. 190 et 671, III), outre les intérêts de retard (art. 665).</p>
+
+<h2 id="beneficiaire">Pour le bénéficiaire de la retenue</h2>
+<p>Pour le prestataire ou le bailleur, la retenue s'impute sur l'impôt sur le revenu de l'année s'il ne relève pas de la CGU ; l'excédent est restitué sur réclamation déposée avant le 1er avril de l'année suivante (art. 200, 9, et 201, 3). S'il relève de la CGU, la retenue est définitivement acquise au Trésor (art. 137).</p>
 
 <h2 id="exemple">Exemple</h2>
-<p>Une société paie 300 000 FCFA hors taxes à un consultant indépendant. Elle retient 15 000 FCFA, lui verse le solde et reverse la retenue au Trésor avant le 15 du mois suivant.</p>
+<p>Une société paie 300 000 FCFA hors taxes à un artisan indépendant relevant de la CGU pour des travaux. Elle retient 300 000 × 5 % = <strong>15 000 FCFA</strong>, lui verse le solde et reverse la retenue au Trésor dans les quinze premiers jours du mois suivant, soit au plus tard le 15 (art. 200, 7).</p>
 """ + projet("<p>Le nouveau CGI annonce davantage de retenues à la source et de nouvelles obligations de communication d'informations à l'administration. Les taux et seuils des retenues existantes pourraient donc évoluer : nous les vérifierons sur le texte.</p>"),
 faq=[
-("À partir de quel montant faut-il retenir 5 % sur une facture ?", "Dès que le montant de la prestation figurant sur la facture atteint 25 000 FCFA, si le prestataire est une personne physique résidente (CGI, art. 200)."),
+("À partir de quel montant faut-il retenir 5 % sur une facture ?", "Dès que le montant de la prestation figurant sur la facture atteint 25 000 FCFA, si le prestataire est un exploitant individuel résidant au Sénégal non effectivement imposé au réel (CGI, art. 200)."),
 ("Faut-il retenir 5 % sur une facture de restaurant ?", "Non, les prestations des hôteliers et restaurateurs sont exclues (art. 200)."),
-("Un loyer de 120 000 FCFA par mois est-il soumis à la retenue ?", "Non : la retenue ne s'applique pas lorsque le loyer mensuel d'un même local est inférieur à 150 000 FCFA (art. 201)."),
+("Un loyer de 120 000 FCFA par mois est-il soumis à la retenue ?", "Non : la retenue n'est pas obligatoire lorsque le loyer mensuel d'un même local est inférieur à 150 000 FCFA (art. 201)."),
 ],
-sources=[CGI("art. 200, 201, 212 ter, 665 et 671"), MEFP],
+sources=[CGI("art. 137, 185, 188, 190, 200, 201, 212 ter, 665 et 671"), MEFP],
 voir=["professions-liberales-retenue-a-la-source", "revenus-fonciers-loyers-cgf", "penalites-interets-de-retard"],
 ),
 ]
