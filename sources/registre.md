@@ -107,3 +107,8 @@ Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour 
 - LFI 2026 : JO n° 7873 du 8 janvier 2026 (numéro spécial) ; aucune modification du CGI relevée dans la partie lue.
 - Tableaux reconstitués avec pdfplumber sur le PDF DGID : art. 169 (p. 80), art. 468 (p. 229), annexe II (p. 155), annexe I (p. 215 à 219, 145 lignes, `_outils/annexe1.json`).
 - Correction : la taxe annuelle sur les véhicules (art. 549) est représentée par 1 000 FCFA par hectolitre de la taxe sur les produits pétroliers (art. 444) ; le barème 50 000 / 100 000 / 200 000 est celui de la taxe spéciale sur les voitures des sociétés (art. 551).
+
+## PDF de la LFR 2026 reçu (14 décembre 2026, 15 h 30)
+
+- Fichier : projet de loi de finances rectificative pour 2026, 122 pages, SHA-256 82988e6f7c3c14cfef5aa46f9310649ea455c01e05a53506956e68d53345a673. Extrait texte des articles 27 à 41 : `sources/plfr-2026-art-27-a-41.txt` (pages 38 à 43).
+- Les résumés des articles 40, 220 ter, 395 à 399 ter et 516 sont remplacés par le texte exact ; l'article 537 (publicité foncière) est ajouté ; fiches nouvelles sur l'article 32 (logements sociaux) et les articles 33 à 39 (marquage fiscal).

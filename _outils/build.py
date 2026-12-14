@@ -8,7 +8,7 @@ from outils_quiz import OUTILS, QUIZ
 
 FICHES = fiches_a.FICHES + fiches_b.FICHES + fiches_c.FICHES
 _MAJ = {f["slug"]: f for f in fiches_maj.FICHES}
-FICHES = [_MAJ.get(f["slug"], f) for f in FICHES]
+FICHES = [_MAJ.get(f["slug"], f) for f in FICHES] + fiches_maj.NOUVELLES
 CGI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cgi.json"), encoding="utf-8"))
 ARTS = CGI["articles"]
 ANNOTS = CGI["annots"]
@@ -16,24 +16,51 @@ ART_ID = {a["id"]: a for a in ARTS}
 
 # ---- loi de finances rectificative pour 2026 (décret n° 2026-2416 du 19 novembre 2026), d'après le projet publié (art. 27 à 31)
 LFR_MENTION = "Loi de finances rectificative pour 2026, mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026"
-LFR_NOTE = "Rédaction résumée d'après le projet de loi de finances rectificative publié sur vie-publique.sn, mis en vigueur dans sa version initiale. Seul le texte officiel fait foi."
+LFR_NOTE = "Texte de la loi de finances rectificative pour 2026, reproduit d'après le projet publié sur vie-publique.sn (version initiale, mise en vigueur par décret). Seul le Journal officiel fait foi."
 
 
-def _lfr(aid, art_lfr, texte, abroge=False):
+def _lfr(aid, art_lfr, blocs, abroge=False):
     a = ART_ID[aid]
     ancien = a["blocs"]
     a["modif"] = "%s (art. %s)%s" % (LFR_MENTION, art_lfr, " : article abrogé" if abroge else "")
-    a["blocs"] = [["note", texte], ["note", LFR_NOTE], ["ancien", ancien]]
+    a["blocs"] = blocs + [["note", LFR_NOTE], ["ancien", ancien]]
 
 
 for _x in ["395", "396", "397", "398", "399", "399-bis", "399-ter"]:
-    _lfr(_x, 27, "Article abrogé par l'article 27 de la loi de finances rectificative pour 2026, avec l'ensemble de la taxe sur les opérations de transfert d'argent créée par la loi n° 2025-17.", abroge=True)
+    _lfr(_x, 27, [["note", "Article 27 de la LFR 2026 : « Sont abrogées les dispositions des articles 395, 396, 397, 398, 399, 399 bis et 399 ter du Code général des Impôts. »"]], abroge=True)
 ART_ID["220-ter"]["titre"] = "Contribution de solidarité économique des opérateurs de monnaie électronique"
-_lfr("220-ter", 29, "Contribution de solidarité économique des opérateurs de monnaie électronique. Elle est due, au profit du budget de l'État, par tout opérateur de transfert d'argent ou de monnaie électronique pour les transferts et paiements à destination ou en provenance du Sénégal. Sa base est constituée par la valeur ou le revenu dû sur ces services. Son taux est progressif : 8 % jusqu'à 150 000 000 000 FCFA ; 9 % de 150 000 000 001 à 300 000 000 000 FCFA ; 10 % au-delà. Elle n'est pas déductible de l'impôt sur les sociétés. Elle est payée en trois acomptes égaux chacun au quart du montant dû au titre de l'année précédente, dans les quinze premiers jours de juin, de septembre et de décembre, le solde étant acquitté dans les quinze premiers jours de mars. Elle remplace le prélèvement de 0,5 % sur les paiements par code marchand créé par la loi n° 2025-17.")
-_lfr("40", 28, "L'impôt minimum forfaitaire est dû sur le chiffre d'affaires hors taxes réalisé l'année précédant celle de l'imposition, à raison de 0,5 %. Pour les grandes entreprises, le montant dû ne peut être ni inférieur à 1 000 000 FCFA ni supérieur à 10 000 000 FCFA. Pour les moyennes entreprises, ni inférieur à 500 000 FCFA ni supérieur à 5 000 000 FCFA. Pour les contribuables relevant des autres services fiscaux, ni inférieur à 250 000 FCFA ni supérieur à 5 000 000 FCFA.")
+_lfr("220-ter", 29, [["p", x] for x in [
+    "8) Il est institué, au profit du budget de l’Etat, une contribution progressive assise sur le chiffre d’affaires des opérateurs de transfert d’argent ou de monnaie électronique, dénommée Contribution de Solidarité économique des Opérateurs de monnaie électronique ;",
+    "9) La contribution n’est pas déductible de l’impôt sur les sociétés dû par les assujettis ;",
+    "10) Est assujetti tout opérateur de transfert d’argent ou de monnaie électronique effectuant des opérations de transfert ou de paiement en monnaie électronique à partir ou à destination du Sénégal ;",
+    "11) La base de la contribution est constituée par la valeur ou le revenu dû sur toute prestation liée à l’activité de transfert d’argent ou de paiement en monnaie électronique effectuée par un opérateur de transfert d’argent ou de monnaie électronique ;",
+    "12) Pour la liquidation de la Contribution, il est fait application d’un barème progressif tenant compte des tranches suivantes :"]]
+    + [["table", ["Tranche de la base", "Taux"], [["Jusqu’à 150 000 000 000 FCFA", "8 %"], ["De 150 000 000 001 à 300 000 000 000 FCFA", "9 %"], ["Au-delà de 300 000 000 000 FCFA", "10 %"]]]]
+    + [["p", x] for x in [
+    "13) Le paiement de la Contribution donne lieu, chaque année, au versement de trois acomptes, chacun égal au quart du montant global dû au titre des opérations de l’année précédente et au paiement du solde.",
+    "Les acomptes doivent être versés à la caisse du comptable public compétent de l’Administration fiscale.",
+    "Ils doivent être acquittés : pour le premier acompte, dans les quinze premiers jours du mois de juin ; pour le deuxième acompte, dans les quinze premiers jours du mois de septembre ; pour le troisième acompte, dans les quinze premiers jours du mois de décembre.",
+    "Le solde, après imputation des trois premiers acomptes, est acquitté dans les quinze premiers jours du mois de mars sur une base constituée des opérations réalisées au titre du dernier exercice clos telle que définie au (4) du présent article.",
+    "14) Le contrôle et le contentieux de la Contribution de Solidarité économique des opérateurs de monnaie électronique se font dans les mêmes conditions et sous les mêmes garanties qu’en matière de taxes indirectes.",
+    ]] + [["note", "La numérotation (8) à (14) et le renvoi au « (4) » sont ceux du texte publié."]])
+_lfr("40", 28, [["p", "L'impôt minimum forfaitaire est dû sur le chiffre d’affaires hors taxes réalisé l'année précédant celle de l'imposition, à raison de 0,5%."], ["p", "En aucun cas :"],
+    ["p", "- pour les personnes physiques ou morales immatriculées au service en charge des grandes entreprises, le montant dû ne peut être ni inférieur à un million (1 000 000) FCFA ni supérieur à dix millions (10 000 000) FCFA ;"],
+    ["p", "- pour les personnes physiques ou morales immatriculées au service en charge des moyennes entreprises, le montant dû ne peut être ni inférieur à cinq cent mille (500 000) FCFA ni supérieur à cinq millions (5 000 000) FCFA ;"],
+    ["p", "- pour les personnes physiques ou morales immatriculées aux services de la Direction des Services fiscaux, le montant dû ne peut être ni inférieur à deux cent cinquante mille (250 000) FCFA ni supérieur à cinq millions (5 000 000) FCFA."]])
+_lfr("537", 31, [["p", x] for x in [
+    "Les tarifs des droits fixes sont les suivants :", "1) duplicata par titre : 30 000 FCFA ;", "2) fusion et morcellement par titre fusionné ou créé : 20 000 FCFA ;", "3) autre inscription par titre : 5 000 FCFA.",
+    "Le tarif des droits proportionnels est fixé à 0,80% pour tous les actes prévus à l’article 536 du présent Code.",
+    "La radiation d’un droit d’usage à temps est assise sur le montant du loyer ou de la redevance, augmenté des charges afférentes au temps restant à courir.",
+    "En cas de concession du droit de superficie par l’Etat ou de bail emphytéotique consenti par une collectivité publique ou d’aliénation d'un immeuble immatriculé, il est dû par le bénéficiaire outre les droits exigibles en vertu de cet acte, le remboursement des frais d’immatriculation liquidé, sur la base de la valeur vénale, au taux de 1%.",
+    "Ce remboursement des frais d’immatriculation n’est dû qu’une seule fois pour un même immeuble, à l’occasion de la première mutation de jouissance, de la première concession du droit de superficie ou de l’aliénation de l’immeuble."]])
 _a516 = ART_ID["516"]
 _a516["modif"] = LFR_MENTION + " (art. 30) : timbre des quittances"
-_a516["blocs"] = [["note", "Timbre des quittances, dans la rédaction de l'article 30 de la loi de finances rectificative pour 2026 : le droit de timbre est dispensé pour les sommes de 0 à 100 000 FCFA ; il est fixé à 1 % du montant total du paiement lorsque les sommes sont supérieures à 100 000 FCFA. Les reçus de dépôts d'espèces dans les banques et établissements assimilés sont frappés d'un droit de timbre de 200 FCFA, à l'exception des imprimés utilisés par les systèmes financiers décentralisés. Le paragraphe correspondant reproduit plus bas, issu de la loi n° 2025-17, est remplacé."], ["note", LFR_NOTE]] + _a516["blocs"]
+_i = next(n for n, x in enumerate(_a516["blocs"]) if x[0] == "p" and x[1].startswith("Timbre des quittances"))
+_a516["blocs"] = _a516["blocs"][:_i] + [["p", "Timbre des quittances"], ["p", "Le droit de timbre des quittances est :"], ["p", "- dispensé pour les sommes comprises entre 0 et 100 000 francs ;"], ["p", "- fixé à 1% sur le montant total du paiement lorsque les sommes sont supérieures à 100 000 francs."],
+    ["p", "A l’exception des imprimés utilisés par les systèmes financiers décentralisés, les reçus constatant des dépôts d’espèces effectués chez une banque, un établissement financier, un courtier en valeurs mobilières ou la Caisse des Dépôts et Consignations, sont frappés d’un droit de timbre de 200 francs."],
+    ["note", "Paragraphe dans la rédaction de l'article 30 de la loi de finances rectificative pour 2026. " + LFR_NOTE], ["ancien", _a516["blocs"][_i:]]]
+
+
 RACINE_CODE = "/code-general-des-impots/"
 
 
@@ -187,6 +214,7 @@ REPERES = [
  (285, "Foncier", "Exonération de la résidence principale", "Valeur locative jusqu'à 1 500 000 FCFA", "contribution-fonciere-impot-sur-les-proprietes"),
  (556, "Foncier", "Plus-value immobilière", "15 % (terrain non bâti) ou 10 %", "plus-value-immobiliere"),
  (551, "Véhicules", "Taxe spéciale sur les voitures des sociétés", "50 000, 100 000 ou 200 000 FCFA selon la puissance", "taxe-vehicules-de-societes-tvs"),
+ (537, "Enregistrement", "Publicité foncière", "Droits fixes 30 000 / 20 000 / 5 000 FCFA, 0,80 % proportionnel, remboursement des frais d'immatriculation à 1 % (LFR 2026)", "droits-enregistrement-vente-immeuble"),
  (549, "Véhicules", "Taxe annuelle sur les véhicules", "Perçue sur le carburant : 1 000 FCFA par hectolitre (art. 444)", "vehicules-vignette-taxe-importation"),
  (589, "Contrôle et recours", "Durée de la vérification", "12 mois ; 4 mois sous 1 milliard de chiffre d'affaires", "controle-fiscal-verification-delais"),
  (611, "Contrôle et recours", "Réponse au redressement", "30 jours ; le silence vaut acceptation", "controle-fiscal-verification-delais"),
@@ -595,6 +623,7 @@ def jeu_page():
 VEILLE = [
  ("2026-11-25", "25 novembre 2026", "L'Assemblée nationale adopte une résolution sur le décret de mise en vigueur de la LFR 2026", "Après le rejet du projet le 3 novembre, les députés adoptent une résolution relative au décret du 19 novembre.", "Senego, 8 décembre 2026", "presse", "mobile-money-code-marchand-transferts-impots"),
  ("2026-11-19", "19 novembre 2026", "La LFR 2026 mise en vigueur par décret : fin de la taxe sur les transferts", "Le décret n° 2026-2416 met en vigueur la loi de finances rectificative pour 2026 dans sa version initiale. Elle abroge la taxe de 0,5 % sur les transferts d'argent, remplace le prélèvement sur le code marchand par une contribution des opérateurs de 8 à 10 % de leur chiffre d'affaires, encadre l'impôt minimum forfaitaire entre un minimum et un plafond selon la taille de l'entreprise et rétablit la dispense de timbre des quittances jusqu'à 100 000 FCFA.", "Projet de LFR 2026 (vie-publique.sn) ; Senego", "lfr", "mobile-money-code-marchand-transferts-impots"),
+ ("2026-11-19", "19 novembre 2026", "Logements sociaux et marquage fiscal : deux régimes nouveaux", "La même LFR 2026 crée un régime fiscal dérogatoire pour les promoteurs de logements économiques agréés (IS réduit de 50 %, TVA suspendue, droits d'enregistrement réduits de 50 % sur les terrains) et institue un marquage fiscal des produits importés ou fabriqués localement, dont la liste sera fixée par arrêté. Elle modifie aussi les droits de publicité foncière (art. 537).", "Projet de LFR 2026, art. 31 à 39", "lfr", "marquage-fiscal-produits"),
  ("2026-11-03", "3 novembre 2026", "Les députés rejettent le projet de loi de finances rectificative pour 2026", "Le projet déposé le 18 septembre 2026 est rejeté en séance plénière.", "Senego, 8 décembre 2026", "presse", "impot-sur-les-societes-imf-acomptes"),
  ("2026-01-08", "8 janvier 2026", "Loi de finances pour 2026 publiée au Journal officiel", "La loi de finances pour 2026 (JO n° 7873, numéro spécial) reprend dans ses prévisions les mesures de la loi n° 2025-17. Nous n'y avons pas trouvé de nouvelle modification du CGI ; elle institue un droit de sortie sur les noix de cajou, perçu comme en matière de douane.", "Journal officiel n° 7873 du 8 janvier 2026", "jo", "alcool-tabac-taxes-specifiques-2025"),
  ("2026-12-12", "12 décembre 2026", "Création d'une Direction générale des Domaines, du Cadastre et des Affaires foncières", "Un décret du 4 décembre 2026 crée une direction générale distincte pour les domaines, le cadastre et le foncier. Les conséquences pour la contribution foncière et les droits d'enregistrement restent à préciser.", "Senegal7, 12 décembre 2026", "presse", "contribution-fonciere-impot-sur-les-proprietes"),

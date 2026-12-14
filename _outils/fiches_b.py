@@ -237,7 +237,7 @@ corps="""
 <ul><li>Acte notarié portant mutation d'immeuble : dix jours à compter de sa date.</li><li>Convention de mutation sous seing privé : un mois.</li></ul>
 
 <h2 id="publicite">La publicité foncière (art. 536 et 537)</h2>
-<p>La formalité se fait dans les deux mois suivant l'enregistrement, un mois pour la formalité fusionnée. Elle donne lieu à des droits fixes (par exemple 30 000 FCFA pour une immatriculation) et à un droit proportionnel de 1 % pour l'immatriculation et de 0,80 % pour les autres actes.</p>
+<p>La formalité se fait dans les deux mois suivant l'enregistrement, un mois pour la formalité fusionnée. Depuis la loi de finances rectificative pour 2026, elle donne lieu à des droits fixes (30 000 FCFA par duplicata de titre, 20 000 FCFA par titre fusionné ou créé, 5 000 FCFA pour une autre inscription) et à un droit proportionnel de 0,80 % pour tous les actes de l'article 536. Lors de l'aliénation d'un immeuble immatriculé, d'une concession du droit de superficie par l'État ou d'un bail emphytéotique consenti par une collectivité publique, le bénéficiaire rembourse aussi les frais d'immatriculation, à 1 % de la valeur vénale, une seule fois pour un même immeuble (art. 537 modifié).</p>
 
 <h2 id="plus-value">Le vendeur et la plus-value</h2>
 <p>Le vendeur peut devoir une taxe sur la plus-value immobilière, payée lors de l'enregistrement : voir la <a href="/fiches/plus-value-immobiliere/">fiche plus-value</a>.</p>
@@ -249,7 +249,7 @@ faq=[
 ("Combien de droits d'enregistrement pour l'achat d'un terrain ?", "5 % du prix pour une vente d'immeuble (CGI, art. 472, II), hors frais de publicité foncière et de notaire."),
 ("Dans quel délai enregistrer l'acte de vente ?", "Dix jours pour un acte notarié, un mois pour une convention sous seing privé (art. 464)."),
 ],
-sources=[CGI("art. 464, 472, 536 et 537"), MEFP],
+sources=[CGI("art. 464, 472, 536 et 537"), LFR26, MEFP],
 voir=["plus-value-immobiliere", "succession-donation-droits", "contribution-fonciere-impot-sur-les-proprietes"],
 outil="calcul-droits-enregistrement-vente-immeuble",
 ),
