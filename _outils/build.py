@@ -2,6 +2,7 @@
 """Construit impotssenegal.com."""
 import json, os, re, html as H
 from gabarit import *  # noqa
+from gabarit import WA_GROUPE
 import fiches_a, fiches_b, fiches_c, fiches_maj
 from sources_def import STATUT_SRC
 from outils_quiz import OUTILS, QUIZ
@@ -755,6 +756,7 @@ def suivi_page():
     main += '<div class="table-defile"><table><thead><tr><th>Date</th><th>Étape</th><th>État</th></tr></thead><tbody>%s</tbody></table></div>' % rows
     main += "<p>Aucune date n'a été annoncée pour les étapes suivantes. À titre de repère, le Code du travail de 2026 a été voté le 18 août, promulgué le 3 septembre et publié au Journal officiel le 17 septembre 2026. Chaque texte a toutefois son propre calendrier.</p>"
     main += '<h2 id="alertes">Être prévenu à chaque étape</h2><p>Laissez votre numéro WhatsApp ou votre e-mail : vous recevrez, à chaque étape, ce qui change et pour qui.</p>'
+    main += '<p><a class="bouton bouton-wa" href="%s" rel="noopener" target="_blank">%s Rejoindre le groupe WhatsApp des alertes</a></p>' % (WA_GROUPE, ICONES["wa"])
     main += '<div data-gx-alertes data-titre="Soyez prévenu à chaque étape du nouveau Code général des impôts"></div>'
     main += '<h2 id="en-attendant">En attendant</h2><p>Le CGI en vigueur continue de s\'appliquer. Consultez les <a href="/chiffres-cles-cgi/">chiffres clés</a> et les <a href="/nouveau-code-general-des-impots-2026/">mesures annoncées</a>.</p>'
     main += "</div></div>"

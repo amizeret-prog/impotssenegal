@@ -316,7 +316,7 @@
         titre: place.getAttribute("data-titre") || "Soyez prévenu le jour où un décret d'application paraît",
         sous: SITE === "impots" ? "Dépôt à l'Assemblée, vote, promulgation, Journal officiel : à chaque étape du nouveau Code général des impôts, ce qui change, pour qui, à partir de quand. Par WhatsApp ou par e-mail." : "Plus de cinquante textes d'application sont annoncés. Pour chacun : ce qui change, pour qui, à partir de quand. Par WhatsApp ou par e-mail.",
         bouton: "Recevoir les alertes",
-        merci: function (v) { return SITE === "impots" ? "C'est noté, " + esc(v.prenom) + " : vous serez prévenu à chaque étape du nouveau Code général des impôts, expliquée." : "C'est noté, " + esc(v.prenom) + " : vous recevrez chaque nouveau texte, expliqué. <a href=\"https://chat.whatsapp.com/H7GpmYaBnXi3at58sfj9HP\" rel=\"noopener\" target=\"_blank\">Rejoindre aussi le groupe WhatsApp</a>"; }
+        merci: function (v) { return SITE === "impots" ? "C'est noté, " + esc(v.prenom) + " : vous serez prévenu à chaque étape du nouveau Code général des impôts, expliquée. <a href=\"https://chat.whatsapp.com/ELXidrSUxG1DkA7SbmtqsB\" rel=\"noopener\" target=\"_blank\">Rejoindre aussi le groupe WhatsApp</a>." : "C'est noté, " + esc(v.prenom) + " : vous recevrez chaque nouveau texte, expliqué. <a href=\"https://chat.whatsapp.com/H7GpmYaBnXi3at58sfj9HP\" rel=\"noopener\" target=\"_blank\">Rejoindre aussi le groupe WhatsApp</a>"; }
       }));
     });
 

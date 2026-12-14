@@ -3,6 +3,7 @@
 import html, json, os, re, urllib.parse
 
 DOMAINE = "https://impotssenegal.com"
+WA_GROUPE = "https://chat.whatsapp.com/ELXidrSUxG1DkA7SbmtqsB"
 NOM = "Impôts Sénégal"
 SOUS = "Le nouveau CGI expliqué"
 MAJ = "14 décembre 2026"
@@ -138,7 +139,7 @@ def pied(chemin):
         '<footer class="pied"><div class="conteneur">\n'
         '<div><a class="marque" href="/"><span class="marque-signe" aria-hidden="true">F</span><span>%s<small>%s</small></span></a>\n'
         "<p>Information fiscale gratuite sur le Sénégal : le Code général des impôts en vigueur et le projet de nouveau CGI, publiée par <a href=\"/qui-sommes-nous/\">Aurélien Mizeret</a>. Pour un cas précis, adressez-vous à votre centre des services fiscaux, à un expert-comptable ou à un conseil fiscal.</p>\n"
-        '<div class="pied-actions"><a class="bouton bouton-wa" href="/suivi-du-projet-de-loi/#alertes">%s Être prévenu du vote</a><a class="bouton bouton-soleil" href="/poser-une-question/">%s Poser une question</a></div></div>\n'
+        '<div class="pied-actions"><a class="bouton bouton-wa" href="' + WA_GROUPE + '" rel="noopener" target="_blank">%s Groupe WhatsApp des alertes</a><a class="bouton bouton-soleil" href="/poser-une-question/">%s Poser une question</a></div></div>\n'
         "<div><h2>Thèmes</h2><ul>%s</ul></div>\n"
         '<div><h2>Outils</h2><ul><li><a href="/outils/">Calculateurs</a></li><li><a href="/quiz/">Quiz</a></li><li><a href="/nouveau-code-general-des-impots-2026/">Nouveau CGI 2026</a></li><li><a href="/suivi-du-projet-de-loi/">Suivi du projet de loi</a></li><li><a href="/chiffres-cles-cgi/">Chiffres clés du CGI en vigueur</a></li><li><a href="/code-general-des-impots/">Le CGI article par article</a></li><li><a href="/modeles-de-lettres/">Modèles de lettres</a></li><li><a href="/jeu-droit-ou-mythe/">Jeu « Droit ou mythe ? »</a></li><li><a href="/veille-fiscale/">Veille fiscale</a></li><li><a href="/fiches/">Toutes les fiches</a></li></ul></div>\n'
         "<div><h2>La même équipe</h2><ul><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li><a href=\"/qui-sommes-nous/\">Qui sommes-nous</a></li><li><a href=\"/methode-et-sources/\">Méthode et sources</a></li><li><a href=\"/mises-a-jour/\">Mises à jour</a></li><li><a href=\"/mentions-legales/\">Mentions légales</a></li></ul></div>\n"
@@ -211,9 +212,9 @@ def kj_aside(chemin):
 def alertes(depuis, titre="Le nouveau CGI arrive à l'Assemblée : soyez prévenu le jour même."):
     return (
         '<aside class="alertes" aria-label="Alertes et questions"><div><p class="alertes-sur">%s Restez à jour</p><p class="alertes-titre">%s</p>'
-        "<p class=\"alertes-sous\">Dépôt du projet de loi, vote, promulgation, Journal officiel : chaque étape changera ce site. Inscrivez-vous aux alertes. Une question que ce site ne traite pas ? Posez-la : les plus fréquentes deviennent de nouvelles fiches.</p></div>"
-        '<div class="alertes-actions"><a class="bouton bouton-wa" href="/suivi-du-projet-de-loi/#alertes">%s Recevoir les alertes</a><a class="bouton bouton-clair" href="/poser-une-question/?depuis=%s">%s Poser une question</a></div></aside>'
-    ) % (ICONES["cloche"], titre, ICONES["cloche"], e(depuis), ICONES["question"])
+        "<p class=\"alertes-sous\">Dépôt du projet de loi, vote, promulgation, Journal officiel : chaque étape changera ce site. Rejoignez le groupe WhatsApp des alertes ou inscrivez-vous. Une question que ce site ne traite pas ? Posez-la : les plus fréquentes deviennent de nouvelles fiches.</p></div>"
+        '<div class="alertes-actions"><a class="bouton bouton-wa" href="%s" rel="noopener" target="_blank">%s Rejoindre le groupe WhatsApp</a><a class="bouton bouton-clair" href="/suivi-du-projet-de-loi/#alertes">%s Alertes par e-mail</a><a class="bouton bouton-clair" href="/poser-une-question/?depuis=%s">%s Poser une question</a></div></aside>'
+    ) % (ICONES["cloche"], titre, WA_GROUPE, ICONES["wa"], ICONES["cloche"], e(depuis), ICONES["question"])
 
 
 def partage(titre, chemin, depuis):
