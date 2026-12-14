@@ -1,0 +1,19 @@
+# -*- coding: utf-8 -*-
+"""Sources citées par les fiches, avec leur niveau de vérification."""
+
+CGI = lambda a: ("Code général des impôts (loi n° 2012-31 du 31 décembre 2012), édition annotée de la DGID mise à jour en janvier 2025, " + a, "cgi")
+L2025 = ("Loi n° 2025-17 du 27 septembre 2025 modifiant le Code général des impôts (JO n° 7853 du 2 octobre 2025), d'après la DGID et les analyses concordantes de Deloitte Société d'Avocats et du cabinet Cabex", "l2025")
+MEFP = ("Note du ministère des Finances « Nouveau Code général des impôts (CGI) : ce qu'il faut retenir », décembre 2026, rapportée par Le Soleil le 11 décembre 2026", "projet")
+CM = ("Communiqué du Conseil des ministres du 10 décembre 2026 : adoption du projet de loi portant Code général des impôts", "officiel")
+TN = ("Déclarations de Talla Niang (DGID) sur RFM, rapportées par Senego le 12 décembre 2026", "declaration")
+SENEWEB = ("Seneweb, « Ce que change le nouveau Code des impôts… », 12 décembre 2026 (mesures présentées sans source précise)", "presse")
+CI2025 = ("Loi n° 2025-16 du 27 septembre 2025 portant Code des investissements, d'après Deloitte Société d'Avocats", "l2025")
+
+STATUT_SRC = {
+    "cgi": ("ok", "CGI en vigueur, article relevé"),
+    "officiel": ("ok", "Source officielle"),
+    "l2025": ("attente", "Loi publiée, lue à travers des sources concordantes"),
+    "projet": ("attente", "Projet : pas encore en vigueur"),
+    "declaration": ("attente", "Déclaration d'un responsable, pas un texte"),
+    "presse": ("attente", "Presse, à confirmer sur le texte"),
+}

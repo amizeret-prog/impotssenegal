@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /recherche/
+
+Sitemap: https://impotssenegal.com/sitemap.xml

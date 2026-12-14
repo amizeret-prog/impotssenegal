@@ -1,0 +1,28 @@
+{
+ "name": "Impôts Sénégal",
+ "short_name": "Impôts SN",
+ "description": "Le Code général des impôts du Sénégal et le nouveau CGI 2026 expliqués : fiches, calculateurs, chiffres clés.",
+ "lang": "fr-SN",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#4A1220",
+ "theme_color": "#4A1220",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
