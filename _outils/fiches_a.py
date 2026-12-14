@@ -208,7 +208,8 @@ corps="""
 <ul>
 <li><strong>Taux</strong> : 0,5 % de la somme transférée, plafonné à <strong>2 000 FCFA</strong> par transaction.</li>
 <li><strong>Exonérations</strong> : dépôts d'espèces, retraits jusqu'à 20 000 FCFA par jour, virements bancaires, transferts de salaires et de bourses, transferts de ou vers l'État et les collectivités, transferts internes aux réseaux des prestataires.</li>
-<li><strong>Collecte</strong> : par l'opérateur, qui la reverse au plus tard le 15 du mois suivant.</li>
+<li><strong>Base</strong> : la somme transférée ; la commission payée à l'envoi ou au retrait n'en fait pas partie (art. 398).</li>
+<li><strong>Collecte</strong> : par l'opérateur, sur chaque opération. La taxe est exigible le mois qui suit l'opération et se reverse selon les mêmes règles que la TVA (art. 399 bis et 399 ter).</li>
 </ul>
 <p>Exemple : un envoi de 100 000 FCFA supporte 500 FCFA de taxe ; un envoi de 1 000 000 FCFA supporte 2 000 FCFA, pas 5 000, grâce au plafond.</p>
 
@@ -278,11 +279,11 @@ h1="Jeux de hasard, lutte, droits d'auteur : ce qui est taxé et ce que le nouve
 title="Impôt sur les gains de jeux Sénégal 20 %, lutte, droits d'auteur : CGI et réforme 2026",
 desc="Depuis octobre 2025, les gains versés aux joueurs supportent un prélèvement de 20 %. Le nouveau CGI vise aussi la lutte professionnelle, les droits d'auteur et les jeux en ligne. Le point.",
 arts="Loi n° 2025-17 ; projet de nouveau CGI", statut="projet",
-essentiel="La loi n° 2025-17 a institué une taxe de 20 % sur les revenus des opérateurs de jeux de hasard et un prélèvement de 20 % sur les gains versés aux joueurs, retenus par la LONASE. Le nouveau CGI élargirait l'assiette aux jeux en ligne, à la lutte professionnelle (avec, selon la presse, une retenue à la source sur les cachets des lutteurs) et aux droits d'auteur et droits voisins.",
+essentiel="La loi n° 2025-17 a institué une taxe de 20 % sur les revenus des opérateurs de jeux de hasard et un prélèvement de 20 % sur les gains versés aux joueurs, retenus par la structure qui détient le monopole des jeux de hasard, la LONASE. Le nouveau CGI élargirait l'assiette aux jeux en ligne, à la lutte professionnelle (avec, selon la presse, une retenue à la source sur les cachets des lutteurs) et aux droits d'auteur et droits voisins.",
 corps="""
 <h2 id="aujourd-hui">Ce qui s'applique aujourd'hui</h2>
 <ul>
-<li><strong>Gains des joueurs</strong> : prélèvement de <strong>20 %</strong> sur les gains versés, retenu par la LONASE et reversé dans les quinze premiers jours du mois suivant (loi n° 2025-17).</li>
+<li><strong>Gains des joueurs</strong> : prélèvement de <strong>20 %</strong> sur les gains versés, retenu par la structure détentrice du monopole des jeux de hasard (la LONASE) et reversé dans les quinze premiers jours du mois suivant (loi n° 2025-17).</li>
 <li><strong>Opérateurs de jeux</strong> : taxe de 20 % sur les sommes revenant aux opérateurs, collectée par la société publique détentrice du monopole (loi n° 2025-17).</li>
 <li><strong>Cachets, droits d'auteur</strong> : ils relèvent aujourd'hui de l'impôt sur le revenu selon les règles de droit commun ; lorsqu'une entreprise établie au Sénégal paie une prestation à une personne physique, elle retient 5 % dès 25 000 FCFA (art. 200).</li>
 </ul>
@@ -411,7 +412,7 @@ corps="""
 <h2 id="exemple">Exemple</h2>
 <p>Fatou, célibataire sans enfant (1 part), perçoit 500 000 FCFA brut imposable par mois, soit 6 000 000 FCFA par an. Abattement : 30 % donnerait 1 800 000, plafonné à 900 000. Revenu imposable : 5 100 000 FCFA. Impôt annuel : 1 309 000 FCFA, soit environ <strong>109 083 FCFA</strong> retenus par mois. Mariée avec deux enfants et un conjoint sans revenus, elle aurait davantage de parts, donc une réduction plus forte.</p>
 <p>Simulez votre retenue avec le <a href="/outils/calcul-impot-sur-le-revenu-salaire/">calculateur</a>.</p>
-<p class="encart">La paie comporte aussi une taxe représentative de l'impôt du minimum fiscal (art. 282), forfaitaire, de 3 600 à 36 000 FCFA par an selon le revenu. Le calculateur ne l'inclut pas.</p>
+<p class="encart">La paie comporte aussi une taxe représentative de l'impôt du minimum fiscal (art. 282), forfaitaire, de 900 à 36 000 FCFA par an selon le revenu brut annuel, retenue par l'employeur. Le calculateur l'ajoute au résultat.</p>
 """,
 faq=[
 ("Quel est le plafond de l'abattement de 30 % ?", "900 000 FCFA par an, soit 75 000 FCFA par mois (CGI, art. 168 b et 182)."),
@@ -438,17 +439,17 @@ corps="""
 <h2 id="cgf">La contribution globale foncière (CGF)</h2>
 <ul>
 <li>Elle concerne les propriétaires dont le loyer brut annuel n'excède pas <strong>30 millions de FCFA</strong> (art. 75).</li>
-<li>L'impôt est égal à une fraction du loyer brut annuel, qui augmente par tranches (1/12 sur la tranche jusqu'à 12 millions, puis davantage au-delà, art. 78). Il ne peut être inférieur à <strong>30 000 FCFA</strong>.</li>
+<li>L'impôt est égal à une fraction du loyer brut annuel prévisionnel (art. 78) : <strong>1/12</strong> jusqu'à 12 000 000 FCFA (un mois de loyer), <strong>1,5/12</strong> de 12 000 001 à 18 000 000 FCFA (un mois et demi), <strong>2/12</strong> à partir de 18 000 001 FCFA (deux mois). Il ne peut être inférieur à <strong>30 000 FCFA</strong>.</li>
 <li>La déclaration se fait avant le 1er février ; l'impôt se paie en trois versements, fin février, fin avril et fin juin (art. 79).</li>
 <li>Le propriétaire qui a choisi un autre régime ne peut y renoncer qu'après trois ans (art. 77).</li>
 </ul>
-<p class="encart">Le tableau des fractions de l'article 78 au-delà de 12 millions est reproduit de manière imparfaite dans la version que nous avons lue. Nous ne publions donc pas de calcul au-delà de cette tranche tant que nous ne l'avons pas vérifié sur le texte.</p>
+<p class="encart">Notre lecture : le texte parle d'une fraction « du loyer brut annuel » et l'exprime en mois de loyer. La fraction s'applique donc à l'ensemble du loyer de l'année, et non tranche par tranche. Un loyer annuel de 15 000 000 FCFA donne ainsi 1 875 000 FCFA (un mois et demi). En cas de doute sur votre situation, faites confirmer le calcul par votre centre des services fiscaux.</p>
 
 <h2 id="retenue">La retenue de 5 % par le locataire</h2>
 <p>Lorsqu'une entreprise, l'État ou un organisme loue un local, il retient <strong>5 %</strong> du loyer brut hors taxes et le reverse dans les quinze premiers jours du mois suivant. Pas de retenue lorsque le loyer mensuel d'un même local est inférieur à <strong>150 000 FCFA</strong>. Si le loyer est payé à une agence ou à un gérant, c'est l'intermédiaire qui retient, et le locataire particulier en est dispensé (art. 201).</p>
 
 <h2 id="exemple">Exemple</h2>
-<p>Moussa loue un appartement 400 000 FCFA par mois à une société. Chaque mois, la société lui verse 380 000 FCFA et reverse 20 000 FCFA au Trésor. Sur l'année, ses loyers bruts sont de 4 800 000 FCFA, sous le seuil de la CGF.</p>
+<p>Moussa loue un appartement 400 000 FCFA par mois à une société. Chaque mois, la société lui verse 380 000 FCFA et reverse 20 000 FCFA au Trésor. Sur l'année, ses loyers bruts sont de 4 800 000 FCFA, sous le seuil de la CGF. S'il en relève, sa contribution est de 1/12 de ce montant, soit 400 000 FCFA, l'équivalent d'un mois de loyer (art. 78).</p>
 """ + projet("<p>Le patrimoine foncier figure parmi les secteurs dont l'imposition doit être élargie, et le projet annonce des mesures en faveur de la résidence principale et de la promotion immobilière. Aucun détail n'est publié sur la CGF ni sur la retenue sur les loyers.</p>"),
 faq=[
 ("Un particulier qui loue à un autre particulier subit-il une retenue ?", "Non. La retenue de 5 % est opérée par les entreprises, l'État et les organismes qui louent, ainsi que par les agences et gérants qui encaissent les loyers (CGI, art. 201)."),

@@ -2,11 +2,111 @@
 """Construit impotssenegal.com."""
 import json, os, re, html as H
 from gabarit import *  # noqa
-import fiches_a, fiches_b
+import fiches_a, fiches_b, fiches_c
 from sources_def import STATUT_SRC
 from outils_quiz import OUTILS, QUIZ
 
-FICHES = fiches_a.FICHES + fiches_b.FICHES
+FICHES = fiches_a.FICHES + fiches_b.FICHES + fiches_c.FICHES
+CGI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cgi.json"), encoding="utf-8"))
+ARTS = CGI["articles"]
+ANNOTS = CGI["annots"]
+ART_ID = {a["id"]: a for a in ARTS}
+RACINE_CODE = "/code-general-des-impots/"
+
+
+def slugify(t):
+    import unicodedata
+    t = unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+ROM = {"PREMIER": 1, "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10, "XI": 11, "XII": 12}
+
+
+def niveau(h):
+    m = re.match(r"(LIVRE|TITRE|CHAPITRE)\s+([A-Z]+)\s*:?\s*(.*)", h.strip(), re.I)
+    if not m:
+        return None
+    return m.group(1).upper(), ROM.get(m.group(2).upper(), 0), m.group(3).strip()
+
+
+ACC = {"benefices": "bénéfices", "societes": "sociétés", "ajoutee": "ajoutée", "activites": "activités", "foncieres": "foncières", "economique": "économique",
+       "impot": "impôt", "representative": "représentative", "regime": "régime", "generales": "générales", "competent": "compétent", "speciales": "spéciales",
+       "publicite": "publicité", "fonciere": "foncière", "immobiliere": "immobilière", "controle": "contrôle", "procedures": "procédures", "delais": "délais",
+       "executoires": "exécutoires", "exigibilite": "exigibilité", "modalites": "modalités", "suretes": "sûretés", "sûretes": "sûretés", "penales": "pénales",
+       "degrevement": "dégrèvement", "nonvaleur": "non-valeur", "alcoolises": "alcoolisés", "cafe": "café", "the": "thé", "petroliers": "pétroliers",
+       "vehicules": "véhicules", "particulieres": "particulières", "cosmetiques": "cosmétiques", "a": "à", "ajoutees": "ajoutées", "deliverance": "délivrance",
+       "delivrance": "délivrance", "recouvrement": "recouvrement", "assujettis": "assujettis", "proprement": "proprement", "administratifs": "administratifs",
+       "juridictionnels": "juridictionnels", "reprise": "reprise", "l’administration": "l’administration", "operations": "opérations", "elements": "éléments",
+       "interets": "intérêts", "privilegies": "privilégiés", "etat": "État", "deces": "décès", "mutations": "mutations", "personnes": "personnes", "superieure": "supérieure", "egale": "égale", "recuperables": "récupérables", "charcutiers": "charcutiers", "dispositions": "dispositions"}
+
+
+def accents(t):
+    mots = re.split(r"(\W+)", t)
+    out = []
+    for m in mots:
+        b = ACC.get(m.lower())
+        if b:
+            out.append(b if m[:1].islower() or not b[:1].isalpha() else b[:1].upper() + b[1:])
+        else:
+            out.append(m)
+    r = "".join(out)
+    return r[:1].upper() + r[1:]
+
+
+def plan_code():
+    pages, cur = [], None
+    etat = {"LIVRE": None, "TITRE": None, "CHAPITRE": None}
+    for a in ARTS:
+        nouveau = False
+        for h in a["avant"]:
+            n = niveau(h)
+            if n:
+                etat[n[0]] = n
+                if n[0] == "LIVRE":
+                    etat["TITRE"] = etat["CHAPITRE"] = None
+                if n[0] == "TITRE":
+                    etat["CHAPITRE"] = None
+                nouveau = True
+        if cur is None or nouveau:
+            cur = {"livre": etat["LIVRE"], "titre": etat["TITRE"], "chapitre": etat["CHAPITRE"], "arts": []}
+            pages.append(cur)
+        cur["arts"].append(a)
+    pages = [p for p in pages if p["arts"]]
+    for p in pages:
+        lv = p["livre"][1] if p["livre"] else 0
+        parts = ["livre-%d" % lv] if lv else ["dispositions-preliminaires"]
+        noms = []
+        if p["titre"]:
+            parts.append("titre-%d" % p["titre"][1]); noms.append(p["titre"][2])
+        if p["chapitre"]:
+            parts.append("chapitre-%d" % p["chapitre"][1]); noms.append(p["chapitre"][2])
+        nom = (noms[-1] if noms else (p["livre"][2] if p["livre"] else "Dispositions préliminaires"))
+        nom = accents(re.sub(r"\s+", " ", nom).strip(" .").capitalize())
+        p["nom"] = nom
+        p["slug"] = "-".join(parts) + "-" + "-".join(slugify(nom).split("-")[:6])
+        ref = ["Livre %s" % ["", "I", "II", "III", "IV"][lv]] if lv else []
+        if p["titre"]:
+            ref.append("titre %s" % ["", "I", "II", "III", "IV", "V", "VI"][p["titre"][1]] if p["titre"][1] < 7 else "titre")
+        if p["chapitre"]:
+            ref.append("chapitre %d" % p["chapitre"][1])
+        p["ref"] = ", ".join(ref) if ref else "Dispositions préliminaires"
+        p["premier"], p["dernier"] = p["arts"][0], p["arts"][-1]
+    return pages
+
+
+PAGES_CODE = plan_code()
+PAGE_DE = {a["id"]: p["slug"] for p in PAGES_CODE for a in p["arts"]}
+
+
+def lib(a):
+    return "%d%s" % (a["num"], (" " + a["suf"]) if a["suf"] else "")
+
+
+def lien_art(aid, texte=None):
+    if aid not in PAGE_DE:
+        return texte or aid
+    return '<a href="%s%s/#article-%s">%s</a>' % (RACINE_CODE, PAGE_DE[aid], aid, texte or ("art. " + aid.replace("-", " ")))
 PAR_SLUG = {f["slug"]: f for f in FICHES}
 OUTIL_SLUG = {o["slug"]: o for o in OUTILS}
 INDEX, SITEMAP = [], []
@@ -74,7 +174,7 @@ REP_ARTS = {r[0] for r in REPERES}
 
 
 def autoliens(html):
-    """Relie « art. N » au tableau des chiffres clés lorsque l'article y figure."""
+    """Relie « art. N » (et « art. N bis ») à l'article du CGI publié sur le site."""
     morceaux = re.split(r"(<[^>]+>)", html)
     dans_a = 0
     for i, m in enumerate(morceaux):
@@ -84,10 +184,25 @@ def autoliens(html):
             elif m.startswith("</a"):
                 dans_a = max(0, dans_a - 1)
             continue
-        if dans_a or re.search(r"<h[1-3]", morceaux[i - 1] if i else ""):
+        if dans_a:
             continue
-        morceaux[i] = re.sub(r"\bart\. (\d+)(?! (?:bis|ter|quater))", lambda x: '<a href="/chiffres-cles-cgi/#art-%s">art. %s</a>' % (x.group(1), x.group(1)) if int(x.group(1)) in REP_ARTS else x.group(0), m)
+        def rep(x):
+            aid = x.group(1) + ("-" + x.group(2) if x.group(2) else "")
+            return lien_art(aid, x.group(0)) if aid in PAGE_DE else x.group(0)
+        morceaux[i] = re.sub(r"\bart\. (\d+)(?: (bis|ter|quater|quinquies|sexies))?\b", rep, m)
     return "".join(morceaux)
+
+
+def refs_fiche(f):
+    t = f["arts"] + " " + f["corps"] + " " + f["essentiel"] + " " + " ".join(r for _, r in f["faq"])
+    out = set()
+    for m in re.finditer(r"(?:art\.|articles?) ((?:\d+(?: (?:bis|ter|quater|quinquies))?(?:\s?,\s?|\set\s|\sà\s)?)+)", t):
+        seg = m.group(1)
+        for a, b in re.findall(r"(\d+)\sà\s(\d+)", seg):
+            out.update(str(x) for x in range(int(a), int(b) + 1))
+        for n, sf in re.findall(r"(\d+)(?: (bis|ter|quater|quinquies))?", seg):
+            out.add(n + ("-" + sf if sf else ""))
+    return {x for x in out if x in PAGE_DE}
 
 
 # ----------------------------------------------------------------- fiches
@@ -208,14 +323,230 @@ def chiffres_page():
         INDEX.append({"t": "Art. %d : %s" % (a, objet), "u": "%s#art-%d" % (chemin, a), "y": "article", "n": a, "l": "CGI, " + g, "k": objet, "r": regle})
 
 
+
+# ----------------------------------------------------------------- texte du CGI
+REFS = {f["slug"]: refs_fiche(f) for f in FICHES}
+
+
+def renvois(t):
+    """« article 173 », « articles 185 et 186 », « l'article 212 ter » : liens internes au Code."""
+    def un(n, sf):
+        aid = n + ("-" + sf if sf else "")
+        return lien_art(aid, n + (" " + sf if sf else "")) if aid in PAGE_DE else n + (" " + sf if sf else "")
+    pat = r"\b(articles?) (\d+)(?: (bis|ter|quater|quinquies|sexies))?((?:(?:, | et | à )\d+(?: (?:bis|ter|quater|quinquies|sexies))?)*)(?! de la loi| du Code du travail| de l'Acte| de la Loi| du Code des)"
+    def rep(m):
+        out = m.group(1) + " " + un(m.group(2), m.group(3))
+        for sep, n, sf in re.findall(r"(, | et | à )(\d+)(?: (bis|ter|quater|quinquies|sexies))?", m.group(4)):
+            out += sep + un(n, sf)
+        return out
+    return re.sub(pat, rep, t)
+
+
+def bloc_html(b):
+    if b[0] == "p":
+        return "<p>%s</p>" % renvois(e(b[1]))
+    if b[0] == "note":
+        return '<p class="encart">%s</p>' % e(b[1])
+    if b[0] == "table":
+        return '<div class="table-defile"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
+            "".join("<th>%s</th>" % e(h) for h in b[1]), "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % e(c) for c in r) for r in b[2]))
+    if b[0] == "annot":
+        t = ANNOTS[b[1]]
+        ls = [l.strip() for l in t.split("\n") if l.strip()]
+        titre = ls.pop(0) if ls else "Texte d'application"
+        while ls and ls[0][:1].islower():
+            titre += " " + ls.pop(0)
+        corps = []
+        for l in ls:
+            if corps and not corps[-1].startswith(("-", "•")) and not re.search(r"[\.:;»!?]$", corps[-1]) and (l[:1].islower() or (len(corps[-1]) > 70 and not re.match(r"^([-•]|\d|Article|[A-Z]\.|[IVX]+\.)", l))):
+                corps[-1] += " " + l
+            else:
+                corps.append(l)
+        return '<details class="annot"><summary>%s Texte d\'application : %s</summary>%s<p class="note-source">Reproduit dans l\'édition annotée du CGI publiée par la DGID. Ce texte n\'a pas valeur de loi.</p></details>' % (
+            ICONES["livre"], e(titre[:220]), "".join("<p>%s</p>" % e(x) for x in corps))
+    return ""
+
+
+def article_html(a):
+    titre = "Article premier" if (a["num"], a["suf"]) == (1, "") else "Article " + lib(a)
+    sous = "".join('<p class="code-intertitre">%s</p>' % e(h) for h in a["avant"] if not niveau(h))
+    meta = ""
+    if a["refs"]:
+        meta += '<p class="note-source">Rédaction issue de : %s</p>' % e(" ; ".join(a["refs"]))
+    if a["modif"]:
+        meta += '<p class="note-source"><span class="etiquette etiquette-ok">%s</span> Texte du Journal officiel n° 7853 du 2 octobre 2025.</p>' % e(a["modif"])
+    lie = sorted([f for f in FICHES if a["id"] in REFS[f["slug"]]], key=lambda f: f["slug"])
+    fiches = ('<p class="art-fiches">Expliqué dans : %s</p>' % ", ".join('<a href="/fiches/%s/">%s</a>' % (f["slug"], e(f["court"])) for f in lie[:4])) if lie else ""
+    return '%s<section class="article-code" id="article-%s"><h3><a href="#article-%s">%s</a> <span>%s</span></h3>%s%s%s</section>' % (
+        sous, a["id"], a["id"], titre, e(a["titre"]), meta, "".join(bloc_html(b) for b in a["blocs"]), fiches)
+
+
+def code_pages():
+    racine = RACINE_CODE
+    livres, liste = [], ""
+    for p in PAGES_CODE:
+        lv = p["livre"][2] if p["livre"] else "Dispositions préliminaires"
+        if lv not in livres:
+            livres.append(lv)
+            liste += "<h2>%s</h2><div class=\"cartes\">" % e(accents(lv.capitalize())) if len(livres) == 1 else "</div><h2>%s</h2><div class=\"cartes\">" % e(accents(lv.capitalize()))
+        liste += '<a class="carte" href="%s%s/"><span class="rond">%s</span><strong>%s</strong><span>%s. Articles %s à %s.</span><span class="plus">Lire</span></a>' % (racine, p["slug"], ICONES["livre"], e(p["nom"]), e(p["ref"]), lib(p["premier"]), lib(p["dernier"]))
+    liste += "</div>"
+    main = bandeau([(racine, "Le CGI article par article")], "Le Code général des impôts, article par article",
+                   etiquette("Loi n° 2012-31 du 31 décembre 2012", "art") + etiquette("%d articles" % len(ARTS), "livre") + etiquette("À jour de la loi n° 2025-17", "ok"),
+                   "Le texte intégral du Code général des impôts en vigueur, tel que publié par la DGID (édition annotée de janvier 2025), complété des modifications de la loi n° 2025-17 du 27 septembre 2025. Chaque article a son lien direct et renvoie aux fiches qui l'expliquent.")
+    main += '<div class="conteneur page-simple"><form class="cherche cherche-code" action="/recherche/" method="get" role="search"><label for="q-code">Aller à un article ou chercher un mot</label><div class="cherche-ligne"><input id="q-code" name="q" type="search" placeholder="Ex. : article 173, CGU, timbre"><button type="submit">Chercher</button></div></form>'
+    main += '<p class="encart">Texte reproduit d\'après l\'édition annotée du CGI publiée par la Direction générale des impôts et des domaines (mise à jour de janvier 2025), complétée des articles créés ou modifiés par la loi n° 2025-17 (Journal officiel n° 7853 du 2 octobre 2025). Une loi de finances postérieure peut avoir modifié certains articles. Les tableaux sont simplifiés pour la lecture. Seul le texte publié au Journal officiel fait foi. Ce Code sera remplacé par le nouveau CGI dès sa publication : <a href="/suivi-du-projet-de-loi/">suivre le projet de loi</a>.</p>'
+    main += '<div class="prose">%s</div>' % liste
+    main += alertes("code") + "</div>"
+    page(racine, "Code général des impôts du Sénégal : texte intégral article par article (CGI 2026)", "Texte intégral du Code général des impôts du Sénégal (loi n° 2012-31 modifiée), à jour de la loi n° 2025-17 : impôt sur le revenu, IS, TVA, enregistrement, procédures, article par article.", main,
+         jsonld=[{"@context": "https://schema.org", "@type": "Legislation", "name": "Code général des impôts du Sénégal", "legislationIdentifier": "Loi n° 2012-31", "legislationDate": "2012-12-31", "legislationJurisdiction": "SN", "inLanguage": "fr"}])
+    sm(racine, "0.9")
+    INDEX.append({"t": "Code général des impôts : texte intégral", "u": racine, "y": "code", "l": "Texte officiel", "k": "code general des impots texte integral articles loi 2012-31 cgi", "r": "Le CGI en vigueur, article par article."})
+    code_idx = []
+    for i, p in enumerate(PAGES_CODE):
+        chemin = racine + p["slug"] + "/"
+        arts = "".join(article_html(a) for a in p["arts"])
+        nav = '<nav class="code-nav">%s%s</nav>' % (
+            ('<a href="%s%s/">‹ %s</a>' % (racine, PAGES_CODE[i - 1]["slug"], e(PAGES_CODE[i - 1]["nom"]))) if i else "<span></span>",
+            ('<a href="%s%s/">%s ›</a>' % (racine, PAGES_CODE[i + 1]["slug"], e(PAGES_CODE[i + 1]["nom"]))) if i < len(PAGES_CODE) - 1 else "")
+        sommaire = "".join('<li><a href="#article-%s"><b>%s</b> %s</a></li>' % (a["id"], lib(a), e(a["titre"])) for a in p["arts"])
+        fil = [(racine, "Le CGI"), (chemin, e(p["nom"]))]
+        main = bandeau(fil, e(p["nom"]), etiquette(e(p["ref"]), "art") + etiquette("Articles %s à %s" % (lib(p["premier"]), lib(p["dernier"])), "livre") + etiquette("Texte de la DGID", "ok"))
+        main += '<div class="conteneur grille-fiche"><article class="article code-texte">%s%s%s<p class="avertissement">Texte reproduit d\'après l\'édition annotée du CGI publiée par la DGID (janvier 2025) et la loi n° 2025-17. Seul le texte publié au Journal officiel fait foi. Une coquille ? <a href="/poser-une-question/?depuis=code-%s">Signalez-la</a>.</p>%s</article>' % (nav, arts, nav, p["slug"][:40], kj_aside(chemin))
+        main += '<aside class="cote"><div class="cote-colle"><nav class="sommaire sommaire-code" aria-label="Articles"><b>Articles de cette partie</b><ol>%s</ol></nav></div></aside></div>' % sommaire
+        page(chemin, "CGI Sénégal, %s (art. %s à %s)" % (p["nom"], lib(p["premier"]), lib(p["dernier"])), "Texte intégral des articles %s à %s du Code général des impôts du Sénégal : %s." % (lib(p["premier"]), lib(p["dernier"]), p["nom"]), main, jsonld=[fil_jsonld(fil)])
+        sm(chemin, "0.6")
+        for a in p["arts"]:
+            texte = plain(" ".join(b[1] for b in a["blocs"] if b[0] == "p"))
+            code_idx.append({"t": "Article %s%s" % (lib(a), (" : " + a["titre"]) if a["titre"] else ""), "u": "%s#article-%s" % (chemin, a["id"]), "y": "article", "n": a["num"], "l": "CGI, " + p["nom"], "k": a["titre"] + " " + p["nom"], "r": texte[:400]})
+    with open(os.path.join(SORTIE, "assets", "code-index.js"), "w", encoding="utf-8") as fh:
+        fh.write("window.SSN_CODE=" + json.dumps(code_idx, ensure_ascii=False, separators=(",", ":")) + ";")
+
+
+# ----------------------------------------------------------------- modèles de lettres
+LETTRES = [
+ ("recours", "Recours hiérarchique après un contrôle fiscal", "Vous contestez, sur un point de droit, une imposition établie après un contrôle. À déposer dans les deux mois de la notification du titre de perception.", "art. 707 et 708", "recours-reclamation-remise-gracieuse"),
+ ("remise", "Demande de remise ou de modération (remise gracieuse)", "Vous reconnaissez devoir l'impôt mais votre situation ne vous permet pas de le payer. Un versement partiel préalable est obligatoire.", "art. 706", "recours-reclamation-remise-gracieuse"),
+ ("restitution", "Réclamation en restitution d'un impôt payé à tort", "Vous avez payé trop ou par erreur. À déposer dans les deux ans du paiement.", "art. 692 et 693", "recours-reclamation-remise-gracieuse"),
+ ("quitus", "Demande de quitus fiscal", "Vous avez besoin d'un quitus pour être payé par l'État ou pour un dossier. Droit de timbre de 2 000 FCFA.", "art. 524 et 599", "quitus-fiscal-marches-publics-precompte-tva"),
+]
+
+
+def lettres_page():
+    chemin = "/modeles-de-lettres/"
+    choix = "".join('<label class="choix-lettre"><input type="radio" name="modele" value="%s"%s><span><strong>%s</strong><small>%s (CGI, %s)</small></span></label>' % (k, " checked" if i == 0 else "", e(t), e(d), a) for i, (k, t, d, a, _) in enumerate(LETTRES))
+    form = ('<form class="lettre-form" data-lettre novalidate><fieldset class="champ"><legend>1. Choisissez le courrier</legend>%s</fieldset>'
+            '<fieldset class="champ"><legend>2. Vos informations</legend>'
+            '<div class="champ"><label for="l-nom">Nom et prénom, ou raison sociale</label><input id="l-nom" name="nom" type="text"></div>'
+            '<div class="champ"><label for="l-ninea">NINEA (si vous en avez un)</label><input id="l-ninea" name="ninea" type="text"></div>'
+            '<div class="champ"><label for="l-adresse">Adresse</label><input id="l-adresse" name="adresse" type="text"></div>'
+            '<div class="champ"><label for="l-ville">Ville</label><input id="l-ville" name="ville" type="text" value="Dakar"></div>'
+            '<div class="champ"><label for="l-service">Centre des services fiscaux compétent</label><input id="l-service" name="service" type="text" placeholder="Ex. : Centre des services fiscaux de Dakar Plateau"></div>'
+            '<div class="champ"><label for="l-civ">Formule d\'appel du destinataire</label><select id="l-civ" name="civ"><option value="Monsieur">Monsieur</option><option value="Madame">Madame</option></select></div></fieldset>'
+            '<fieldset class="champ"><legend>3. Le dossier</legend>'
+            '<div class="champ"><label for="l-impot">Impôt ou taxe concerné</label><input id="l-impot" name="impot" type="text" placeholder="Ex. : impôt sur le revenu 2025, TVA de mars 2026"></div>'
+            '<div class="champ"><label for="l-ref">Référence (titre de perception, avis, quittance)</label><input id="l-ref" name="ref" type="text"></div>'
+            '<div class="champ"><label for="l-date">Date de notification ou de paiement</label><input id="l-date" name="date" type="date"></div>'
+            '<div class="champ"><label for="l-montant">Montant concerné (FCFA)</label><input id="l-montant" name="montant" type="number" min="0" inputmode="numeric"></div>'
+            '<div class="champ" data-pour="remise"><label for="l-effort">Versement déjà consenti au comptable (FCFA)</label><input id="l-effort" name="effort" type="number" min="0" inputmode="numeric"></div>'
+            '<div class="champ"><label for="l-motifs">Vos motifs</label><textarea id="l-motifs" name="motifs" rows="5" placeholder="Exposez les faits et, pour un recours, les questions de droit que vous soulevez."></textarea></div>'
+            '<div class="champ"><label for="l-pieces">Pièces jointes</label><textarea id="l-pieces" name="pieces" rows="3" placeholder="Une pièce par ligne"></textarea></div></fieldset>'
+            '<p class="note">Rien n\'est envoyé ni enregistré : la lettre est composée dans votre navigateur.</p></form>') % choix
+    sortie = '<div class="lettre-sortie"><div class="lettre-alerte" aria-live="polite"></div><div class="lettre-papier" id="lettre-texte"></div><div class="lettre-actions"><button type="button" class="bouton" data-copier>%s Copier le texte</button><button type="button" class="bouton bouton-clair" data-imprimer>%s Imprimer ou enregistrer en PDF</button></div></div>' % (ICONES["fleche"], ICONES["livre"])
+    main = bandeau([(chemin, "Modèles de lettres")], "Modèles de lettres au fisc, prêts à remplir", etiquette("4 modèles", "livre") + etiquette("Chaque lettre cite son article", "ok") + etiquette("Rien n'est enregistré", "ok"),
+                   "Recours hiérarchique, remise gracieuse, restitution d'un trop-payé, quitus fiscal : remplissez les champs, la lettre se compose sous vos yeux avec les références du Code général des impôts.")
+    main += '<div class="conteneur page-simple"><div class="lettre-grille">%s%s</div>' % (form, sortie)
+    regles = "".join('<li><strong>%s</strong> : %s <a href="/fiches/%s/">Lire la fiche</a></li>' % (e(t), autoliens(e(d.replace("CGI, ", ""))), f) for _, t, d, _, f in LETTRES)
+    main += '<div class="prose"><h2>Avant d\'envoyer</h2><ul>%s</ul><p>Déposez la lettre contre décharge ou envoyez-la en recommandé, et gardez-en une copie. Pour un dossier important, faites-la relire par un expert-comptable ou un conseil fiscal.</p>%s</div>' % (regles, avertissement())
+    main += kj_aside(chemin) + "</div>"
+    page(chemin, "Modèles de lettres au fisc Sénégal : recours hiérarchique, remise gracieuse, restitution, quitus", "Générateur gratuit de lettres à l'administration fiscale sénégalaise : recours hiérarchique (art. 707), remise ou modération (art. 706), restitution (art. 692), quitus fiscal (art. 599).", main)
+    sm(chemin, "0.8")
+    INDEX.append({"t": "Modèles de lettres au fisc", "u": chemin, "y": "outil", "l": "Générateur", "k": "lettre modele courrier recours hierarchique remise gracieuse moderation restitution reclamation quitus fiscal", "r": "Recours hiérarchique, remise gracieuse, restitution, quitus : lettres prêtes à remplir."})
+
+
+# ----------------------------------------------------------------- jeu
+# (affirmation, est_vrai, explication, fiche)
+JEU = [
+ ("Un salarié qui n'a que son salaire doit déposer une déclaration annuelle de revenus.", False, "Les retenues de l'employeur sont libératoires pour celui qui n'a que des salaires (art. 59).", "declaration-annuelle-revenus-1er-mai"),
+ ("Les intérêts d'un compte d'épargne bancaire supportent une retenue de 8 %.", True, "Le taux de 16 % des revenus de créances est ramené à 8 % pour les comptes de dépôt bancaires (art. 173).", "dividendes-interets-epargne-impot"),
+ ("La TRIMF est un pourcentage du salaire.", False, "C'est un montant forfaitaire par tranche, de 900 à 36 000 FCFA par an (art. 282).", "trimf-taxe-representative-minimum-fiscal"),
+ ("Une pension de retraite bénéficie de l'abattement de 30 % des salaires.", False, "Les pensions ont leur propre abattement de 40 %, au minimum 1 800 000 FCFA ; celui de 30 % ne s'applique pas (art. 164 et 168).", "pension-retraite-impot-sur-le-revenu"),
+ ("Le loyer d'un appartement nu à usage d'habitation est soumis à la TVA.", False, "Les locations d'immeubles nus à usage d'habitation sont exonérées (art. 361).", "exonerations-de-tva-liste"),
+ ("Un transfert de 1 000 000 FCFA par mobile money supporte 5 000 FCFA de taxe.", False, "La taxe de 0,5 % est plafonnée à 2 000 FCFA par transaction (art. 399).", "mobile-money-code-marchand-transferts-impots"),
+ ("Un consultant indépendant peut choisir la CGU s'il gagne moins de 50 millions.", False, "Les activités relevant des bénéfices non commerciaux sont exclues de la CGU (art. 136).", "independant-quel-regime-imposition"),
+ ("Enregistrer les statuts d'une SARL au capital de 1 million coûte 10 000 FCFA de droit fixe.", True, "Droit fixe de 10 000 FCFA jusqu'à 100 millions de capital, sans apport en nature ni libération (art. 471).", "creer-une-societe-droits-d-enregistrement-statuts"),
+ ("La taxe spécifique sur les tabacs est aujourd'hui de 100 %.", True, "La loi n° 2025-17 l'a portée de 70 % à 100 % (art. 434).", "alcool-tabac-taxes-specifiques-2025"),
+ ("Un crédit de TVA non réclamé reste utilisable sans limite de temps.", False, "Un crédit dont la restitution n'est pas demandée dans les deux ans est annulé (art. 391).", "credit-de-tva-remboursement"),
+ ("Le fisc peut fixer un revenu minimum d'après votre villa, votre piscine et vos voitures.", True, "C'est la taxation d'après le train de vie, sauf justifications contraires (art. 169).", "train-de-vie-revenu-minimum-imposable"),
+ ("Une indemnité légale de licenciement est imposable.", False, "Les indemnités de licenciement déterminées conformément au Code du travail sont exonérées (art. 167).", "salaire-retenue-a-la-source-abattement-30"),
+ ("Un fournisseur de l'État doit présenter un quitus fiscal de moins de trois mois pour être payé.", True, "Le comptable public ne peut payer sans ce quitus (art. 654).", "quitus-fiscal-marches-publics-precompte-tva"),
+ ("Une demande de remise gracieuse suspend le paiement de l'impôt.", False, "La demande de remise ou de modération n'est pas suspensive du recouvrement (art. 706).", "recours-reclamation-remise-gracieuse"),
+ ("Le recours hiérarchique après un contrôle se dépose dans les deux mois du titre de perception.", True, "Délai de deux mois à compter de la notification du titre de perception (art. 707).", "recours-reclamation-remise-gracieuse"),
+ ("Sans réponse à un recours hiérarchique au bout de trois mois, la demande est acceptée.", False, "Le silence pendant trois mois vaut rejet implicite (art. 708).", "recours-reclamation-remise-gracieuse"),
+ ("Les boissons alcoolisées produites au Sénégal sont moins taxées que celles importées.", True, "40 % pour la production locale contre 65 % (art. 413, modifié par la loi n° 2025-17).", "alcool-tabac-taxes-specifiques-2025"),
+ ("Le nouveau CGI adopté en Conseil des ministres en décembre 2026 est déjà en vigueur.", False, "C'est un projet de loi : il doit encore être voté, promulgué et publié.", "nouveau-cgi-quand-entre-en-vigueur"),
+ ("Une voiture de fonction de plus de 11 CV ajoute 77 500 FCFA par mois au salaire imposable.", True, "C'est la valeur fixée par l'arrêté n° 012914 du 31 juillet 2013 pris pour l'article 166.", "avantages-en-nature-logement-voiture-salaire"),
+ ("Les pièces comptables doivent être conservées cinq ans.", False, "Le délai de conservation est de dix ans (art. 637).", "declaration-existence-ninea-obligations"),
+ ("Un commerçant à la CGU paie aussi la contribution économique locale.", False, "La CGU en tient lieu, et la CEL vise les régimes du bénéfice réel (art. 134 et 320).", "contribution-economique-locale-cel"),
+ ("Une société paie 200 000 FCFA par an pour une voiture particulière de 14 CV.", True, "Tarif de la taxe spéciale au-delà de 11 CV (art. 551).", "taxe-vehicules-de-societes-tvs"),
+ ("Une assurance automobile supporte une taxe de 14 % sur la prime.", True, "C'est le taux applicable à toutes les assurances qui n'ont pas de taux particulier (art. 542).", "taxe-sur-les-conventions-d-assurances"),
+ ("Les dividendes d'une société sénégalaise sont imposés au barème progressif jusqu'à 43 %.", False, "Ils supportent une retenue de 10 %, libératoire pour le particulier (art. 173 et 203).", "dividendes-interets-epargne-impot"),
+]
+
+
+def jeu_page():
+    chemin = "/jeu-droit-ou-mythe/"
+    data = json.dumps([{"a": a, "v": v, "x": plain(autoliens(e(x))), "f": f} for a, v, x, f in JEU], ensure_ascii=False)
+    main = bandeau([(chemin, "Jeu Droit ou mythe ?")], "Droit ou mythe ? Le jeu des impôts au Sénégal", etiquette("%d affirmations" % len(JEU), "question") + etiquette("12 par partie", "livre") + etiquette("Chaque réponse cite son article", "ok"),
+                   "Douze affirmations tirées au hasard, douze secondes pour chacune. Droit, si c'est ce que dit le Code. Mythe, si c'est une idée reçue. Les réponses rapides rapportent des points bonus.")
+    main += ('<div class="conteneur page-simple"><div class="jeu" data-jeu>'
+             '<div class="jeu-haut"><span class="jeu-num">Prêt ?</span><span class="jeu-score">0 point</span><span class="jeu-serie"></span></div>'
+             '<div class="jeu-chrono"><i></i></div>'
+             '<div class="jeu-carte"><p class="jeu-texte">Cliquez sur « Commencer » pour lancer une partie.</p></div>'
+             '<div class="jeu-boutons"><button type="button" class="bouton jeu-go">Commencer</button><button type="button" class="bouton jeu-droit" hidden>Droit</button><button type="button" class="bouton bouton-clair jeu-mythe" hidden>Mythe</button></div>'
+             '<div class="jeu-expl" aria-live="polite"></div><button type="button" class="bouton bouton-clair jeu-suivant" hidden>Suivant</button>'
+             '<div class="jeu-fin" hidden></div></div>'
+             '<script type="application/json" id="jeu-data">%s</script>' % data.replace("</", "<\\/"))
+    main += '<div class="prose"><h2>Envie d\'aller plus loin ?</h2><p>Le <a href="/quiz/impots-droit-ou-mythe/">quiz « Droit ou mythe ? »</a> reprend dix questions sans chrono, et chaque <a href="/fiches/">fiche</a> détaille les règles citées.</p></div>'
+    main += partage("Droit ou mythe ? Le jeu des impôts au Sénégal", chemin, "jeu") + kj_aside(chemin) + "</div>"
+    page(chemin, "Droit ou mythe ? Le jeu des impôts au Sénégal (CGI)", "Jeu gratuit : douze affirmations sur les impôts au Sénégal, douze secondes pour dire si c'est le droit ou un mythe. Chaque réponse cite l'article du CGI.", main)
+    sm(chemin, "0.6")
+    INDEX.append({"t": "Jeu « Droit ou mythe ? »", "u": chemin, "y": "quiz", "l": "Jeu", "k": "jeu droit mythe idee recue impots quiz chrono", "r": "Douze affirmations, douze secondes chacune."})
+
+
+# ----------------------------------------------------------------- veille
+# (date ISO, date lisible, titre, texte, source, statut, lien interne)
+VEILLE = [
+ ("2026-12-12", "12 décembre 2026", "Création d'une Direction générale des Domaines, du Cadastre et des Affaires foncières", "Un décret du 4 décembre 2026 crée une direction générale distincte pour les domaines, le cadastre et le foncier. Les conséquences pour la contribution foncière et les droits d'enregistrement restent à préciser.", "Senegal7, 12 décembre 2026", "presse", "contribution-fonciere-impot-sur-les-proprietes"),
+ ("2026-12-12", "12 décembre 2026", "La DGID détaille quelques mesures à la radio", "Talla Niang (DGID) évoque sur RFM la retenue de 10 % pour certains revenus des médecins et la formalisation de l'informel, avec tenue d'une comptabilité et obligations déclaratives. Ce sont des déclarations, pas un texte.", "Senego, 12 décembre 2026", "declaration", "professions-liberales-retenue-a-la-source"),
+ ("2026-12-11", "11 décembre 2026", "Le ministère publie « ce qu'il faut retenir » du nouveau CGI", "Un Code unique de cinq livres, des allègements pour les salaires des moins de 30 ans et les petits paiements en espèces, un élargissement de l'assiette au numérique, au mobile money, aux jeux et aux professions libérales. Aucun taux détaillé.", "Note du ministère des Finances, rapportée par Le Soleil", "projet", "nouveau-cgi-ce-qui-change-pour-vous"),
+ ("2026-12-10", "10 décembre 2026", "Adoption du projet de loi portant Code général des impôts", "Le Conseil des ministres adopte le projet. Le texte n'est pas public : il doit être déposé à l'Assemblée nationale, voté, promulgué et publié avant de s'appliquer.", "Communiqué du Conseil des ministres", "officiel", "nouveau-cgi-quand-entre-en-vigueur"),
+ ("2025-10-02", "2 octobre 2025", "Publication des lois n° 2025-17 et 2025-18 au Journal officiel", "Taxe sur les transferts d'argent rétablie à 0,5 % plafonnée à 2 000 FCFA, prélèvement de 0,5 % sur les paiements marchands, taxes sur les jeux, alcool à 65 %, tabac à 100 %, taxe de 10 % sur tous les véhicules importés, timbre de 1 % sur les paiements en espèces, fin de la suspension des droits sur les téléphones importés.", "Journal officiel n° 7853", "jo", "alcool-tabac-taxes-specifiques-2025"),
+ ("2025-09-27", "27 septembre 2025", "Nouveau Code des investissements", "La loi n° 2025-16 réforme le Code des investissements et ses avantages fiscaux.", "Deloitte Société d'Avocats", "l2025", "investissement-avantages-fiscaux"),
+ ("2025-01-06", "6 janvier 2025", "Loi de finances pour 2025", "La loi n° 2025-02 modifie notamment le remboursement des crédits de TVA (quinze jours après approbation), impose un quitus de moins de trente jours pour payer certaines sociétés étrangères et crée la retenue de 10 % sur les honoraires des médecins payés par les cliniques.", "CGI, édition annotée de la DGID, janvier 2025", "cgi", "credit-de-tva-remboursement"),
+]
+
+
+def veille_page():
+    chemin = "/veille-fiscale/"
+    lignes = "".join('<li class="veille-item"><time datetime="%s">%s</time><h2>%s</h2><p>%s</p><p class="note-source">Source : %s <span class="etiquette etiquette-%s">%s</span></p><p><a class="lien-fleche" href="/fiches/%s/">Ce que ça change pour vous %s</a></p></li>' % (
+        iso, d, e(t), autoliens(e(x)), e(src), STATUT_SRC[st][0], STATUT_SRC[st][1], f, ICONES["fleche"]) for iso, d, t, x, src, st, f in VEILLE)
+    main = bandeau([(chemin, "Veille fiscale")], "Veille fiscale : ce qui a bougé dans les impôts au Sénégal", etiquette("Mis à jour le " + MAJ, "cal") + etiquette("Chaque information sourcée", "ok"),
+                   "Les textes, décisions et annonces qui modifient ou vont modifier vos impôts, du plus récent au plus ancien. Nous distinguons ce qui est en vigueur de ce qui est seulement annoncé.")
+    main += '<div class="conteneur page-simple"><ol class="veille">%s</ol>%s%s</div>' % (lignes, alertes("veille"), kj_aside(chemin))
+    page(chemin, "Veille fiscale Sénégal : actualité des impôts, lois de finances, nouveau CGI 2026", "Actualité fiscale du Sénégal sourcée : nouveau Code général des impôts, lois de 2025, décrets. Ce qui est en vigueur et ce qui est annoncé.", main)
+    sm(chemin, "0.8")
+    INDEX.append({"t": "Veille fiscale", "u": chemin, "y": "page", "l": "Actualité", "k": "veille actualite fiscale news loi de finances nouveau cgi", "r": "Les textes et annonces qui changent vos impôts."})
+
+
 # ----------------------------------------------------------------- outils
 def outils_pages():
     racine = "/outils/"
     cartes = "".join('<a class="carte carte-outil" href="%s%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">Calculer</span></a>' % (racine, o["slug"], ICONES.get(o["icone"], ICONES["calc"]), e(o["court"]), e(o["desc"][:150] + "…")) for o in OUTILS)
     main = bandeau([(racine, "Calculateurs")], "Calculateurs d'impôts", etiquette("%d calculateurs gratuits" % len(OUTILS), "ok") + etiquette("Aucune donnée enregistrée", "ok"),
-                   "Impôt sur le salaire, contribution forfaitaire, CGU, TVA, intérêts de retard, droits d'enregistrement, délais de recours : chaque calcul cite l'article qu'il applique.")
+                   "Impôt sur le salaire et sur la pension, avantages en nature, CFCE, CGU, CGF, CEL, TVA, intérêts de retard, droits d'enregistrement, délais de recours : chaque calcul cite l'article qu'il applique.")
     main += '<div class="conteneur page-simple"><div class="cartes">%s</div>%s%s</div>' % (cartes, yoon_aside(racine), alertes("outils"))
-    page(racine, "Calculateurs impôts Sénégal : impôt sur le salaire, CGU, TVA, CFCE, droits d'enregistrement", "Calculateurs gratuits à jour du CGI en vigueur : impôt sur le revenu, CFCE, CGU, TVA, intérêts de retard, droits d'enregistrement, délais de recours.", main)
+    page(racine, "Calculateurs impôts Sénégal : salaire, pension, CGU, CGF, CEL, TVA, CFCE, enregistrement", "Douze calculateurs gratuits à jour du CGI en vigueur : impôt sur le salaire et la pension, avantages en nature, CFCE, CGU, contribution foncière, CEL, TVA, intérêts de retard, droits d'enregistrement, délais de recours.", main)
     sm(racine, "0.8")
     for o in OUTILS:
         chemin = racine + o["slug"] + "/"
@@ -332,13 +663,17 @@ def accueil():
         '<li><a href="/fiches/impot-sur-le-revenu-bareme-parts/">Le barème et mes parts</a></li>'
         '<li><a href="/fiches/timbre-quittances-paiement-especes/">Le timbre de 1 %% sur les paiements en espèces</a></li>'
         '<li><a href="/fiches/revenus-fonciers-loyers-cgf/">Je loue un logement : mes impôts</a></li>'
-        '<li><a href="/outils/calcul-droits-enregistrement-vente-immeuble/">J\'achète un terrain : les droits à payer</a></li></ul></div>'
+        '<li><a href="/outils/calcul-droits-enregistrement-vente-immeuble/">J\'achète un terrain : les droits à payer</a></li>'
+        '<li><a href="/fiches/pension-retraite-impot-sur-le-revenu/">Je suis retraité : l\'impôt sur ma pension</a></li>'
+        '<li><a href="/fiches/diaspora-senegalais-de-l-exterieur-impots/">Je vis à l\'étranger : mes impôts au Sénégal</a></li></ul></div>'
         '<div class="profil profil-rh"><div class="profil-tete"><span class="rond">%s</span><div><h3>Je suis employeur ou entrepreneur</h3><p class="sous">Être en règle et anticiper la réforme</p></div></div><ul>'
         '<li><a href="/fiches/salaires-moins-de-30-ans-contribution-forfaitaire/"><b>CFCE : l\'allègement annoncé pour les moins de 30 ans</b></a></li>'
         '<li><a href="/outils/calcul-cgu-contribution-globale-unique/">Calculer ma CGU</a></li>'
         '<li><a href="/fiches/retenues-a-la-source-prestataires-loyers/">Retenues de 5 %% sur prestataires et loyers</a></li>'
         '<li><a href="/fiches/tva-taux-declaration-facture-electronique/">TVA et facture électronique</a></li>'
-        '<li><a href="/fiches/controle-fiscal-verification-delais/">J\'ai reçu un avis de vérification</a></li></ul></div></div>'
+        '<li><a href="/fiches/controle-fiscal-verification-delais/">J\'ai reçu un avis de vérification</a></li>'
+        '<li><a href="/fiches/independant-quel-regime-imposition/">Quel régime d\'imposition pour moi ?</a></li>'
+        '<li><a href="/modeles-de-lettres/">Écrire au fisc : modèles de lettres</a></li></ul></div></div>'
     ) % (ICONES["famille"], ICONES["employeur"])
     themes = "".join('<a class="carte" href="/themes/%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">%d fiches</span></a>' % (s, ICONES[ic], n, e(i), len([f for f in FICHES if f["theme"] == s])) for s, n, ic, i in THEMES)
     outils = "".join('<a class="carte carte-outil" href="/outils/%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">Calculer</span></a>' % (o["slug"], ICONES.get(o["icone"], ICONES["calc"]), e(o["court"]), e(o["desc"][:110] + "…")) for o in OUTILS[:6])
@@ -366,9 +701,12 @@ def accueil():
         '<section class="section section-teinte"><div class="conteneur"><div class="section-tete"><div><h2>Suivre la réforme</h2><p>Le droit en vigueur, la réforme annoncée, les étapes du vote.</p></div></div>'
         '<div class="cartes cartes-3"><a class="carte" href="/chiffres-cles-cgi/"><span class="rond">%s</span><strong>Les chiffres clés du CGI</strong><span>Taux, seuils et délais en vigueur, article par article.</span><span class="plus">Consulter</span></a>'
         '<a class="carte" href="/suivi-du-projet-de-loi/"><span class="rond">%s</span><strong>Le suivi du projet de loi</strong><span>Assemblée, vote, promulgation, Journal officiel.</span><span class="plus">Suivre</span></a>'
-        '<a class="carte" href="/quiz/"><span class="rond">%s</span><strong>Les quiz</strong><span>Nouveau CGI : vrai ou faux ? Impôts : droit ou mythe ?</span><span class="plus">Jouer</span></a></div></div></section>'
+        '<a class="carte" href="/quiz/"><span class="rond">%s</span><strong>Les quiz</strong><span>Nouveau CGI : vrai ou faux ? Impôts : droit ou mythe ?</span><span class="plus">Jouer</span></a>'
+        '<a class="carte" href="/code-general-des-impots/"><span class="rond">%s</span><strong>Le CGI article par article</strong><span>Le texte intégral en vigueur, à jour de la loi n° 2025-17, avec les textes d\'application.</span><span class="plus">Lire</span></a>'
+        '<a class="carte" href="/modeles-de-lettres/"><span class="rond">%s</span><strong>Les modèles de lettres</strong><span>Recours hiérarchique, remise gracieuse, restitution, quitus : prêts à remplir.</span><span class="plus">Rédiger</span></a>'
+        '<a class="carte" href="/veille-fiscale/"><span class="rond">%s</span><strong>La veille fiscale</strong><span>Lois, décrets, annonces : ce qui a bougé, sourcé et daté.</span><span class="plus">Consulter</span></a></div></div></section>'
         '<div class="conteneur">%s%s</div>'
-    ) % (ICONES["fleche"], mesures, alertes("accueil"), profils, len(OUTILS), ICONES["fleche"], outils, len(FICHES), ICONES["fleche"], themes, ICONES["livre"], ICONES["cloche"], ICONES["question"], yoon_aside("/"), kj_aside("/"))
+    ) % (ICONES["fleche"], mesures, alertes("accueil"), profils, len(OUTILS), ICONES["fleche"], outils, len(FICHES), ICONES["fleche"], themes, ICONES["livre"], ICONES["cloche"], ICONES["question"], ICONES["livre"], ICONES["facture"], ICONES["cal"], yoon_aside("/"), kj_aside("/"))
     jsonld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NOM, "url": DOMAINE + "/", "inLanguage": "fr-SN", "potentialAction": {"@type": "SearchAction", "target": DOMAINE + "/recherche/?q={q}", "query-input": "required name=q"}},
               {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": DOMAINE, "logo": DOMAINE + "/icon-512.png", "founder": {"@type": "Person", "name": "Aurélien Mizeret"}}]
     page(chemin, "Impôts Sénégal : le nouveau Code général des impôts 2026 expliqué, CGI en vigueur", "Le CGI du Sénégal expliqué : impôt sur le revenu, CGU, TVA, CFCE, foncier, contrôle fiscal. Le projet de nouveau CGI 2026, mesure par mesure. Fiches, calculateurs, chiffres clés.", main, jsonld=jsonld)
@@ -386,7 +724,7 @@ def simple(chemin, titre, h1, desc, contenu, fil=None, index=True, prio="0.4"):
 
 def pages_simples():
     simple("/recherche/", "Rechercher : impôts au Sénégal", "Rechercher", "Recherchez une fiche, un calculateur ou un article du Code général des impôts.",
-           '<form class="cherche" action="/recherche/" method="get" role="search" data-recherche="r-page"><label for="q-r-page">Votre question, un mot ou un numéro d\'article</label><div class="cherche-ligne"><input id="q-r-page" name="q" type="search" autocomplete="off" placeholder="Ex. : article 369, CGU, timbre"><button type="submit">Chercher</button></div><ul class="resultats" id="r-page" aria-live="polite"></ul></form>', index=False)
+           '<form class="cherche" action="/recherche/" method="get" role="search" data-recherche="r-page"><label for="q-r-page">Votre question, un mot ou un numéro d\'article</label><div class="cherche-ligne"><input id="q-r-page" name="q" type="search" autocomplete="off" placeholder="Ex. : article 369, CGU, timbre"><button type="submit">Chercher</button></div><ul class="resultats" id="r-page" aria-live="polite"></ul></form><script src="/assets/code-index.js?v=%s"></script>' % V, index=False)
     simple("/poser-une-question/", "Poser une question sur les impôts au Sénégal", "Poser une question sur les impôts", "Posez votre question sur le Code général des impôts ou le nouveau CGI : les plus fréquentes deviennent des fiches.",
            "<p>Une question sur les impôts que nos fiches ne traitent pas encore ? Écrivez-la ci-dessous. Nous lisons chaque question : les plus fréquentes deviennent de nouvelles fiches, sourcées article par article.</p>"
            "<p class=\"note-question\">Nous ne donnons pas de consultation sur un cas personnel et nous ne sommes pas l'administration fiscale. Pour un dossier, adressez-vous à votre centre des services fiscaux, à un expert-comptable ou à un conseil fiscal.</p>"
@@ -416,7 +754,7 @@ def pages_simples():
            "<p>Il est édité par <strong>Aurélien Mizeret</strong>, consultant et formateur, qui accompagne depuis plus de dix ans les professionnels des ressources humaines, en France, en Belgique et en Afrique de l'Ouest. Il dirige aussi <a href=\"%s\" rel=\"noopener\">Keur Jàng</a>, plateforme de formations à distance pour le Sénégal et l'Afrique de l'Ouest, et <a href=\"%s\" rel=\"noopener\">Yoon RH</a>, logiciel RH pensé pour le Code du travail 2026.</p>"
            "<h2>Notre engagement</h2><ul><li>Une information gratuite, accessible sans inscription.</li><li>Chaque règle reliée à son article et à sa source.</li><li>Ce qui s'applique séparé de ce qui est seulement annoncé.</li><li>Une indépendance totale vis-à-vis de l'administration fiscale.</li></ul>" % (e(utm("https://droitdutravailsenegal.com/", "qui", "qui")), e(utm("https://securitesocialesenegal.com/", "qui", "qui")), e(utm("https://keur-jang.com/", "qui", "qui")), e(utm("https://yoonrh.com/", "qui", "qui"))))
     simple("/mises-a-jour/", "Mises à jour du site", "Mises à jour", "Journal des mises à jour de impotssenegal.com.",
-           "<h2>14 décembre 2026</h2><ul><li>Ouverture du site : %d fiches pratiques, %d calculateurs, %d quiz.</li><li>Publication des %d chiffres clés du CGI en vigueur, article par article.</li><li>Synthèse des mesures annoncées du nouveau CGI et page de suivi du projet de loi.</li></ul>" % (len(FICHES), len(OUTILS), len(QUIZ), len(REPERES)))
+           "<h2>14 décembre 2026</h2><ul><li>Ouverture du site : %d fiches pratiques, %d calculateurs, %d quiz.</li><li>Publication du texte intégral du CGI en vigueur (%d articles), à jour de la loi n° 2025-17, avec les textes d'application reproduits par la DGID.</li><li>Publication des %d chiffres clés du CGI en vigueur.</li><li>Modèles de lettres (recours hiérarchique, remise gracieuse, restitution, quitus), jeu « Droit ou mythe ? » et veille fiscale.</li><li>Synthèse des mesures annoncées du nouveau CGI et page de suivi du projet de loi.</li></ul>" % (len(FICHES), len(OUTILS), len(QUIZ), len(ARTS), len(REPERES)))
     simple("/mentions-legales/", "Mentions légales et confidentialité", "Mentions légales et confidentialité", "Mentions légales, données personnelles et cookies de impotssenegal.com.",
            "<h2>Éditeur</h2><p>Aurélien Mizeret, consultant et formateur, Rue du Nord 25 boîte E, 7500 Tournai (Belgique), numéro d'entreprise 1004.769.352. Contact : <a href=\"mailto:hello@aurelienmizeret.com\">hello@aurelienmizeret.com</a>. Directeur de la publication : Aurélien Mizeret.</p>"
            "<h2>Hébergement</h2><p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.</p>"
@@ -447,5 +785,5 @@ def fichiers_racine():
 if __name__ == "__main__":
     for f in FICHES:
         fiche_page(f)
-    theme_pages(); fiches_index(); chiffres_page(); outils_pages(); quiz_pages(); nouveau_cgi_page(); suivi_page(); accueil(); pages_simples(); page_404(); fichiers_racine()
+    theme_pages(); fiches_index(); chiffres_page(); code_pages(); lettres_page(); jeu_page(); veille_page(); outils_pages(); quiz_pages(); nouveau_cgi_page(); suivi_page(); accueil(); pages_simples(); page_404(); fichiers_racine()
     print("fiches", len(FICHES), "outils", len(OUTILS), "quiz", len(QUIZ), "reperes", len(REPERES), "pages", len(SITEMAP))

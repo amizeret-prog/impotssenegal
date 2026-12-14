@@ -90,3 +90,13 @@ Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour 
 - Administration : dématérialisation des actes, diversification des paiements, signature électronique, digitalisation de l'enregistrement.
 - Seneweb (source non précisée) : suppression du prélèvement sur paiements marchands remplacé par une contribution sur le CA des opérateurs ; entreprises numériques non résidentes imposées si « présence significative ».
 - DGID-TN : retenue 10 % sur revenus de médecins exerçant dans plusieurs cliniques ou hors activité principale ; déclaration annuelle maintenue ; paiement mobile money ; transporteurs.
+
+## Phase 2 (14 décembre 2026)
+
+- Texte intégral : `_outils/cgi.json`, extrait de `sources/cgi-dgid-janvier-2025.txt` (PDF DGID, SHA-256 dd900a24…6064dd) par `_outils/extraire_cgi.py`, complété des articles 212 quater, 212 quinquies, 220 ter, 395 à 399 ter, 413, 434, 439 et 516 d'après `sources/jo-7853-loi-2025-17.txt`.
+- Taux 413 et 434 avant la loi n° 2025-17 (50 % / 25 % et 70 %) : édition DGID de janvier 2025, lignes 8114 à 8135 et 8279 du fichier texte.
+- RUTEL (téléphones importés) : loi n° 2025-18, même Journal officiel, article unique.
+- TRIMF : barème de l'article 282 (900 à 36 000 FCFA), corrigé sur le site (l'ancienne fiche indiquait 3 600 comme minimum).
+- CGF : tarif de l'article 78 (1/12, 1,5/12, 2/12, minimum 30 000). Lecture retenue : fraction appliquée à tout le loyer annuel.
+- Avantages en nature : arrêté n° 012914 du 31 juillet 2013 (annotation de l'article 166).
+- Fiches nouvelles : chaque chiffre relu sur l'article cité (contrôle automatisé des montants et taux, puis revue manuelle des écarts : nombres écrits en toutes lettres, anciens taux, renvois à d'autres articles).

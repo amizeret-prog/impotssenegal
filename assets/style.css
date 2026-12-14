@@ -614,3 +614,35 @@ tbody tr:nth-child(even) td{background:#FAFCFB}
 .encart-projet > :last-child{margin-bottom:0}
 .encart-projet-sur{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ambre)}
 .note-source{font-size:.9rem;color:var(--doux);display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.code-intertitre{font-weight:800;color:var(--v800);text-transform:none;margin:1.6rem 0 .2rem;font-size:1rem;border-left:3px solid var(--soleil, #C9A227);padding-left:.6rem}
+details.annot{background:var(--v50);border:1px solid var(--v100);border-radius:var(--r-s);padding:.5rem .8rem;margin:.6rem 0 1rem;font-size:.93rem}
+details.annot summary{cursor:pointer;font-weight:700;color:var(--v800);display:flex;gap:.4rem;align-items:flex-start}
+details.annot summary svg{flex:none;width:1.1rem;height:1.1rem;margin-top:.15rem}
+details.annot p{margin:.5rem 0}
+
+.lettre-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.5rem;align-items:start;margin:1.5rem 0}
+@media(max-width:860px){.lettre-grille{grid-template-columns:1fr}}
+.lettre-form fieldset{border:1px solid var(--trait);border-radius:var(--r-s);padding:.8rem 1rem;margin:0 0 1rem}
+.lettre-form legend{font-weight:800;color:var(--v800);padding:0 .3rem}
+.lettre-form input[type=text],.lettre-form input[type=number],.lettre-form input[type=date],.lettre-form select,.lettre-form textarea{width:100%;font:inherit;padding:.55rem .7rem;border:1px solid var(--trait);border-radius:8px;background:#fff}
+.lettre-form .champ{margin-bottom:.8rem}.lettre-form label{display:block;font-weight:600;margin-bottom:.25rem}
+.choix-lettre{display:flex !important;gap:.6rem;align-items:flex-start;padding:.55rem .4rem;border-radius:8px;cursor:pointer;font-weight:400 !important}
+.choix-lettre:hover{background:var(--v50)}.choix-lettre small{display:block;color:var(--doux);font-size:.88rem}
+.lettre-sortie{position:sticky;top:5.5rem}
+.lettre-papier{background:#fff;border:1px solid var(--trait);box-shadow:0 6px 24px rgba(74,18,32,.08);border-radius:6px;padding:1.6rem 1.8rem;font-family:Georgia,serif;font-size:.96rem;line-height:1.55;max-height:75vh;overflow:auto}
+.lettre-papier .l-dest{margin-left:45%;}.lettre-papier .l-lieu{text-align:right}.lettre-papier .l-sign{margin-top:1.6rem;text-align:right}
+.lettre-papier mark{background:var(--soleil-50,#FFF4D6);color:var(--v800);padding:0 .2rem;border-radius:3px}
+.lettre-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+@media print{body.impression-lettre *{visibility:hidden}body.impression-lettre .lettre-papier,body.impression-lettre .lettre-papier *{visibility:visible}body.impression-lettre .lettre-papier{position:absolute;inset:0;border:0;box-shadow:none;max-height:none;overflow:visible}body.impression-lettre .lettre-papier mark{background:none}}
+.jeu{max-width:680px;margin:1.5rem auto;background:#fff;border:1px solid var(--trait);border-radius:var(--r-s);padding:1.3rem;box-shadow:0 6px 24px rgba(74,18,32,.06)}
+.jeu-haut{display:flex;justify-content:space-between;gap:.6rem;font-weight:700;color:var(--v800);flex-wrap:wrap}
+.jeu-serie{color:#9a6b00}
+.jeu-chrono{height:6px;background:var(--v50);border-radius:3px;margin:.7rem 0 1rem;overflow:hidden}.jeu-chrono i{display:block;height:100%;width:100%;background:var(--v600);transition:width .1s linear}
+.jeu-carte{min-height:7rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:10px;background:var(--v50);font-size:1.18rem;font-weight:700;transition:background .2s}
+.jeu-ok .jeu-carte{background:#E3F4E8}.jeu-ko .jeu-carte{background:#FBE3E6}
+.jeu-boutons{display:flex;gap:.8rem;justify-content:center;margin:1rem 0}.jeu-boutons .bouton{min-width:8rem;justify-content:center}
+.jeu-fin{text-align:center}.jeu-suivant{display:block;margin:.6rem auto 0}
+.veille{list-style:none;padding:0;margin:1.5rem 0;border-left:3px solid var(--v100)}
+.veille-item{padding:0 0 1.4rem 1.2rem;position:relative}.veille-item::before{content:"";position:absolute;left:-.48rem;top:.35rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--v600)}
+.veille-item time{font-weight:800;color:var(--v700);font-size:.9rem}.veille-item h2{font-size:1.15rem;margin:.2rem 0 .4rem}
+.jeu [hidden],.lettre-form [hidden]{display:none !important}

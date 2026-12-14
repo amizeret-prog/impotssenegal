@@ -111,6 +111,12 @@
     });
     return { imp: imp, lignes: lignes };
   }
+  function trimf(an) {
+    var t = [[600000, 900], [1000000, 3600], [2000000, 4800], [7000000, 12000], [12000000, 18000]];
+    for (var i = 0; i < t.length; i++) if (an < t[i][0]) return t[i][1];
+    return 36000;
+  }
+
   var CALCS = {
     ir: function (form) {
       var brut = val(form, "brut"), parts = txt(form, "parts") || "1";
@@ -125,7 +131,8 @@
       var html = "<p class='note'>Impôt sur le revenu retenu chaque mois (estimation)</p><p class='montant'>" + f(net / 12) + "</p>";
       html += "<ul class='detail'><li>Salaire brut annuel : " + f(an) + "</li><li>Abattement de 30 % plafonné : " + f(ab) + (an * 0.30 > 900000 ? " (plafond de 900 000 atteint)" : "") + " (art. 168 et 182)</li><li>Revenu imposable arrondi : " + f(rev) + "</li></ul>";
       if (rows) html += "<div class='table-defile'><table><thead><tr><th>Tranche</th><th>Taux</th><th>Impôt</th></tr></thead><tbody>" + rows + "<tr><td><strong>Impôt brut</strong></td><td></td><td><strong>" + f(b.imp) + "</strong></td></tr></tbody></table></div>";
-      html += "<ul class='detail'><li>Réduction pour " + parts.replace(".", ",") + " part" + (parts !== "1" ? "s" : "") + " : " + f(red) + (rd[0] ? " (" + d(rd[0] * 100) + " %, entre " + f(rd[1]) + " et " + f(rd[2]) + ", art. 174)" : "") + "</li><li><strong>Impôt annuel : " + f(net) + "</strong></li><li>Salaire net d'impôt sur le revenu : environ " + f(brut - net / 12) + " par mois, avant cotisations sociales et taxe du minimum fiscal</li></ul>";
+      var tr = trimf(an);
+      html += "<ul class='detail'><li>Réduction pour " + parts.replace(".", ",") + " part" + (parts !== "1" ? "s" : "") + " : " + f(red) + (rd[0] ? " (" + d(rd[0] * 100) + " %, entre " + f(rd[1]) + " et " + f(rd[2]) + ", art. 174)" : "") + "</li><li><strong>Impôt annuel : " + f(net) + "</strong></li><li>Taxe représentative de l'impôt du minimum fiscal (TRIMF) : " + f(tr) + " par an, soit " + f(tr / 12) + " par mois (montant forfaitaire selon le revenu brut annuel, art. 282)</li><li>Salaire après impôt sur le revenu et TRIMF : environ " + f(brut - net / 12 - tr / 12) + " par mois, avant cotisations sociales</li></ul>";
       html += "<p class='note'>CGI en vigueur (édition DGID de janvier 2025). Le projet de nouveau CGI n'annonce pas de changement du barème.</p>";
       sortie(form, html);
     },
@@ -178,6 +185,72 @@
       }
       sortie(form, html);
     },
+    tvar: function (form) {
+      var col = val(form, "collectee"), ded = val(form, "deductible"), rep = val(form, "report");
+      if (!col && !ded) return sortie(form, "<p class='note'>Indiquez la TVA facturée et la TVA payée sur vos achats.</p>");
+      var solde = col - ded - rep, html;
+      if (solde >= 0) {
+        html = "<p class='note'>TVA à reverser pour le mois</p><p class='montant'>" + f(solde) + "</p>";
+      } else {
+        html = "<p class='note'>Crédit de TVA à reporter</p><p class='montant'>" + f(-solde) + "</p>";
+      }
+      html += "<ul class='detail'><li>TVA collectée sur vos ventes : " + f(col) + "</li><li>TVA déductible sur vos achats du mois : " + f(ded) + " (déduction au titre du mois de réception de la facture, ou dans les deux ans, art. 379)</li>" + (rep ? "<li>Crédit reporté du mois précédent : " + f(rep) + "</li>" : "") + "</ul>";
+      if (solde < 0) html += "<p class='note'>Un crédit peut être remboursé à partir de 500 000 FCFA s'il provient du précompte, d'exonérations ouvrant droit à déduction ou de biens d'investissement, sur demande trimestrielle déposée dans les deux ans (art. 390 et 391).</p>";
+      html += "<p class='note'>Si votre client applique le précompte (art. 372), la TVA qu'il a retenue n'est pas à reverser par vous ; elle reste déductible.</p>";
+      sortie(form, html);
+    },
+    cgf: function (form) {
+      var l = val(form, "loyer"), per = txt(form, "periode");
+      if (!l) return sortie(form, "<p class='note'>Indiquez le loyer brut.</p>");
+      var an = per === "mois" ? l * 12 : l;
+      if (an > 30000000) return sortie(form, "<p class='note'>Au-delà de 30 000 000 FCFA de loyer brut annuel, vous ne relevez pas de la contribution globale foncière (art. 75) : vos loyers sont imposés à l'impôt sur le revenu, après la déduction forfaitaire de 30 % (art. 68).</p>");
+      var fr = an <= 12000000 ? 1 : an <= 18000000 ? 1.5 : 2, imp = Math.max(an * fr / 12, 30000);
+      var html = "<p class='note'>Contribution globale foncière annuelle</p><p class='montant'>" + f(imp) + "</p><ul class='detail'><li>Loyer brut annuel : " + f(an) + "</li><li>Fraction applicable : " + d(fr) + "/12, soit " + (fr === 1 ? "un mois" : fr === 1.5 ? "un mois et demi" : "deux mois") + " de loyer (art. 78)</li>" + (an * fr / 12 < 30000 ? "<li>Porté au minimum de 30 000 FCFA (art. 78)</li>" : "") + "<li>Déclaration avant le 1er février, paiement en trois fois : fin février, fin avril et fin juin (art. 79)</li></ul>";
+      html += "<p class='note'>Notre lecture de l'article 78 : la fraction s'applique à l'ensemble du loyer annuel, selon la tranche où il se situe. Faites confirmer en cas de doute.</p>";
+      sortie(form, html);
+    },
+    cel: function (form) {
+      var loyer = val(form, "loyer"), statut = txt(form, "local"), va = val(form, "va"), ca = val(form, "ca"), faible = txt(form, "secteur") === "faible";
+      if (!loyer && !va && !ca) return sortie(form, "<p class='note'>Indiquez au moins la valeur locative de vos locaux ou votre valeur ajoutée.</p>");
+      var tl = statut === "bilan" ? 0.20 : 0.15, cvl = loyer * tl;
+      var tmin = faible ? 0.00075 : 0.0015, cva = Math.max(va * 0.01, ca * tmin);
+      var html = "<p class='note'>Contribution économique locale de l'année (estimation)</p><p class='montant'>" + f(cvl + cva) + "</p><ul class='detail'>";
+      html += "<li>Valeur locative annuelle : " + f(loyer) + " × " + d(tl * 100) + " % = " + f(cvl) + " (art. 330), déclaration avant le 31 janvier (art. 333)</li>";
+      html += "<li>Valeur ajoutée de l'an dernier : " + f(va) + " × 1 % = " + f(va * 0.01) + " ; minimum " + d(tmin * 100) + " % du chiffre d'affaires = " + f(ca * tmin) + " ; on retient " + f(cva) + " (art. 337)</li>";
+      html += "<li>Contribution sur la valeur ajoutée : déclaration avant le 30 avril, paiement avant le 31 juillet (art. 341 et 342) ; non due l'année de création (art. 338)</li></ul>";
+      sortie(form, html);
+    },
+    pension: function (form) {
+      var m = val(form, "pension"), parts = txt(form, "parts") || "1", src = txt(form, "source");
+      if (!m) return sortie(form, "<p class='note'>Indiquez la pension mensuelle brute.</p>");
+      var an = m * 12, ab = Math.min(an, Math.max(an * 0.40, 1800000)), rev = Math.floor((an - ab) / 1000) * 1000;
+      var b = impotBareme(rev), rd = REDUC[parts] || REDUC["1"];
+      var red = rd[0] ? Math.min(Math.max(b.imp * rd[0], rd[1]), rd[2]) : 0;
+      red = Math.min(red, b.imp);
+      var net = Math.min(Math.max(0, b.imp - red), rev * 0.43), dec = src === "etrangere" ? net * 0.80 : 0, fin = net - dec;
+      var tr = src === "senegal" ? trimf(an) : 0;
+      var html = "<p class='note'>Impôt sur le revenu annuel estimé sur la pension</p><p class='montant'>" + f(fin) + "</p><ul class='detail'><li>Pension annuelle : " + f(an) + "</li><li>Abattement de 40 %, au minimum 1 800 000 FCFA : " + f(ab) + " (art. 164)</li><li>Revenu imposable arrondi : " + f(rev) + "</li><li>Impôt au barème après réduction pour " + parts.replace(".", ",") + " part" + (parts !== "1" ? "s" : "") + " : " + f(net) + " (art. 173 et 174)</li>";
+      if (dec) html += "<li>Décote de 80 % pour pension de source étrangère versée sur un compte en FCFA au Sénégal : " + f(dec) + " (art. 60 et 180)</li>";
+      html += "<li>Soit environ " + f(fin / 12) + " par mois</li>";
+      if (tr) html += "<li>TRIMF retenue par la caisse : " + f(tr) + " par an (art. 275 et 282)</li>";
+      html += "</ul><p class='note'>L'abattement de 30 % des salaires ne s'applique pas aux pensions (art. 168).</p>";
+      sortie(form, html);
+    },
+    avn: function (form) {
+      var zone = txt(form, "zone"), pieces = val(form, "pieces"), veh = txt(form, "vehicule"), gard = val(form, "gardien"), cuis = val(form, "cuisinier"), autres = val(form, "autres"), part = val(form, "retenue");
+      var pp = zone === "dakar" ? 33500 : zone === "region" ? 20000 : 13500, L = [], tot = 0;
+      function ajoute(lib, v) { if (v > 0) { L.push("<li>" + lib + " : " + f(v) + "</li>"); tot += v; } }
+      ajoute("Logement, " + pieces + " pièce" + (pieces > 1 ? "s" : "") + " principale" + (pieces > 1 ? "s" : "") + " × " + f(pp), pieces * pp);
+      ajoute("Gardien ou jardinier", gard * 61700);
+      ajoute("Cuisinier ou maître d'hôtel", cuis * 92500);
+      ajoute("Autres gens de maison", autres * 35600);
+      ["eau", "elec", "tel"].forEach(function (k, i) { var el = form.elements[k]; if (el && el.checked) ajoute(["Eau", "Électricité", "Téléphone"][i], [10500, 30200, 67000][i]); });
+      ajoute("Véhicule de fonction", veh === "petit" ? 26000 : veh === "grand" ? 77500 : 0);
+      if (!tot) return sortie(form, "<p class='note'>Indiquez au moins un avantage.</p>");
+      var base = Math.max(0, tot - part);
+      var html = "<p class='note'>Avantages en nature à ajouter au salaire brut imposable, par mois</p><p class='montant'>" + f(base) + "</p><ul class='detail'>" + L.join("") + (part ? "<li>Moins la participation retenue sur votre salaire : " + f(part) + "</li>" : "") + "<li>Sur l'année : " + f(base * 12) + "</li></ul><p class='note'>Barème de l'arrêté n° 012914 du 31 juillet 2013 (art. 166). Une indemnité en argent remplaçant l'avantage est imposable pour son montant total.</p>";
+      sortie(form, html);
+    },
     delais: function (form) {
       var n = dt(txt(form, "notif")), t = dt(txt(form, "titre"));
       if (!n && !t) return sortie(form, "<p class='note'>Indiquez au moins une date.</p>");
@@ -224,4 +297,116 @@
     });
     maj();
   });
+
+  /* ---------- modèles de lettres ---------- */
+  document.querySelectorAll("form[data-lettre]").forEach(function (form) {
+    var cible = document.getElementById("lettre-texte"), alerte = document.querySelector(".lettre-alerte");
+    function v(n) { var el = form.elements[n]; return el ? String(el.value || "").trim() : ""; }
+    function h(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function trou(t, lib) { return t ? h(t) : "<mark>[" + lib + "]</mark>"; }
+    function mt(n) { return n ? fmt.format(+n).replace(/ | /g, " ") + " FCFA" : ""; }
+    function dfr(s) { var x = dt(s); return x ? fd(x) : ""; }
+    function paras(t) { return t ? t.split(/\n+/).filter(Boolean).map(function (l) { return "<p>" + h(l) + "</p>"; }).join("") : "<p><mark>[vos motifs]</mark></p>"; }
+    function liste(t) { return t ? "<ul>" + t.split(/\n+/).filter(Boolean).map(function (l) { return "<li>" + h(l) + "</li>"; }).join("") + "</ul>" : "<ul><li><mark>[pièces jointes]</mark></li></ul>"; }
+    function rendre() {
+      var m = (form.querySelector("input[name=modele]:checked") || {}).value || "recours";
+      form.querySelectorAll("[data-pour]").forEach(function (el) { el.hidden = el.getAttribute("data-pour") !== m; });
+      var civ = v("civ") || "Monsieur", ville = v("ville"), auj = fd(new Date());
+      var exp = "<p class='l-exp'>" + trou(v("nom"), "nom et prénom ou raison sociale") + (v("ninea") ? "<br>NINEA : " + h(v("ninea")) : "") + "<br>" + trou(v("adresse"), "adresse") + "</p>";
+      var dest, objet, corps, appel, fin = "<p>Je vous prie d'agréer, " + civ + " %s, l'expression de ma haute considération.</p>";
+      var mont = trou(mt(v("montant")), "montant"), ref = trou(v("ref"), "référence"), imp = trou(v("impot"), "impôt concerné"), date = trou(dfr(v("date")), "date");
+      alerte.innerHTML = "";
+      if (m === "recours") {
+        dest = civ + " le Directeur général des Impôts et des Domaines";
+        appel = civ + " le Directeur général";
+        objet = "Recours hiérarchique contre le titre de perception n° " + ref + " (article 707 du Code général des impôts)";
+        corps = "<p>Par la présente, je forme un recours hiérarchique, sur le fondement de l'article 707 du Code général des impôts, contre l'imposition mise à ma charge à la suite d'un contrôle fiscal, au titre de " + imp + ", pour un montant de " + mont + ", notifiée par le titre de perception n° " + ref + " reçu le " + date + ".</p>"
+          + "<p>Ce recours est déposé dans le délai de deux mois prévu par l'article 707. Je n'ai pas accepté les montants réclamés au cours de la procédure de rappel de droits, et je n'ai saisi aucune juridiction.</p>"
+          + "<p>Ma contestation porte sur les questions de droit suivantes :</p>" + paras(v("motifs"))
+          + "<p>Vous trouverez ci-joint la copie des éléments de la procédure contestée et les justificatifs de ma demande :</p>" + liste(v("pieces"))
+          + "<p>Je vous prie de bien vouloir prononcer le dégrèvement des droits et pénalités contestés. Je prends note qu'à défaut de réponse dans un délai de trois mois, ma demande serait réputée rejetée (article 708).</p>";
+        fin = fin.replace("%s", "le Directeur général");
+        var dn = dt(v("date"));
+        if (dn) { var lim = plusMois(dn, 2); alerte.innerHTML = "<p class='note'>Date limite indicative de dépôt : <strong>" + fd(lim, true) + "</strong> (deux mois après la notification, art. 707). " + (lim < new Date() ? "<strong>Ce délai semble dépassé.</strong>" : "") + "</p>"; }
+      } else if (m === "remise") {
+        dest = civ + " le Ministre chargé des Finances<br>sous couvert de " + civ + " le Chef du " + trou(v("service"), "centre des services fiscaux");
+        appel = civ + " le Ministre";
+        objet = "Demande de remise ou de modération de dette fiscale (article 706 du Code général des impôts)";
+        corps = "<p>J'ai l'honneur de solliciter, sur le fondement de l'article 706 du Code général des impôts, la remise ou à défaut la modération de ma dette fiscale d'un montant de " + mont + ", au titre de " + imp + " (référence " + ref + ").</p>"
+          + "<p>Je reconnais le bien-fondé de cette imposition. Ma situation économique et financière ne me permet cependant pas de m'en acquitter, pour les raisons suivantes :</p>" + paras(v("motifs"))
+          + "<p>Conformément à l'article 706, j'ai consenti un effort fiscal auprès du comptable compétent en versant la somme de " + trou(mt(v("effort")), "montant versé") + ", dont la quittance est jointe.</p>"
+          + "<p>Je joins à la présente les justificatifs de ma situation :</p>" + liste(v("pieces"))
+          + "<p>Je sais que cette demande ne suspend pas le recouvrement, et qu'elle ne peut porter sur des impôts que j'aurais collectés ou retenus pour le compte du Trésor.</p>";
+        fin = fin.replace("%s", "le Ministre");
+        alerte.innerHTML = "<p class='note'>Une seule demande est possible pour une même dette, et elle est irrecevable sans versement préalable au comptable (art. 706).</p>";
+      } else if (m === "restitution") {
+        dest = civ + " le Chef du " + trou(v("service"), "centre des services fiscaux");
+        appel = civ + " le Chef de centre";
+        objet = "Réclamation en restitution (articles 692 et 693 du Code général des impôts)";
+        corps = "<p>J'ai l'honneur de vous demander, sur le fondement des articles 692 et 693 du Code général des impôts, la restitution de la somme de " + mont + ", versée le " + date + " au titre de " + imp + " (référence " + ref + ").</p>"
+          + "<p>Cette demande est présentée dans le délai de deux ans à compter du paiement. Elle est motivée par les éléments suivants :</p>" + paras(v("motifs"))
+          + "<p>Je joins les pièces établissant le bien-fondé de ma demande :</p>" + liste(v("pieces"))
+          + "<p>Je vous remercie de bien vouloir procéder au remboursement de cette somme.</p>";
+        fin = fin.replace("%s", "le Chef de centre");
+        var dp = dt(v("date"));
+        if (dp) { var l2 = plusMois(dp, 24); alerte.innerHTML = "<p class='note'>Date limite indicative : <strong>" + fd(l2, true) + "</strong> (deux ans après le paiement, art. 693). " + (l2 < new Date() ? "<strong>Ce délai semble dépassé.</strong>" : "") + "</p>"; }
+      } else {
+        dest = civ + " le Chef du " + trou(v("service"), "centre des services fiscaux");
+        appel = civ + " le Chef de centre";
+        objet = "Demande de délivrance d'un quitus fiscal (article 599 du Code général des impôts)";
+        corps = "<p>J'ai l'honneur de solliciter la délivrance d'un quitus fiscal, conformément à l'article 599 du Code général des impôts.</p>"
+          + "<p>Ce quitus m'est nécessaire pour les raisons suivantes :</p>" + paras(v("motifs"))
+          + "<p>Je joins les pièces justificatives de ma situation fiscale :</p>" + liste(v("pieces"))
+          + "<p>Je m'acquitterai du droit de timbre de 2 000 FCFA prévu par l'article 524 du Code.</p>";
+        fin = fin.replace("%s", "le Chef de centre");
+      }
+      cible.innerHTML = exp + "<p class='l-dest'>" + dest + "</p><p class='l-lieu'>" + (ville ? h(ville) : "<mark>[ville]</mark>") + ", le " + auj + "</p><p><strong>Objet :</strong> " + objet + "</p><p>" + appel + ",</p>" + corps + fin + "<p class='l-sign'>" + trou(v("nom"), "signature") + "</p>";
+    }
+    form.addEventListener("input", rendre);
+    form.addEventListener("change", rendre);
+    rendre();
+    var bc = document.querySelector("[data-copier]"), bi = document.querySelector("[data-imprimer]");
+    if (bc) bc.addEventListener("click", function () {
+      var t = cible.innerText;
+      try { navigator.clipboard.writeText(t).then(function () { bc.textContent = "Texte copié"; }); } catch (e) { bc.textContent = "Sélectionnez le texte pour le copier"; }
+    });
+    if (bi) bi.addEventListener("click", function () { document.body.classList.add("impression-lettre"); window.print(); setTimeout(function () { document.body.classList.remove("impression-lettre"); }, 500); });
+  });
+
+  /* ---------- jeu Droit ou mythe ---------- */
+  document.querySelectorAll("[data-jeu]").forEach(function (jeu) {
+    var src = document.getElementById("jeu-data"); if (!src) return;
+    var TOUT = JSON.parse(src.textContent), N = 12, DUREE = 12000;
+    var q = jeu.querySelector.bind(jeu), carte = q(".jeu-texte"), expl = q(".jeu-expl"), go = q(".jeu-go"), bd = q(".jeu-droit"), bm = q(".jeu-mythe"), suiv = q(".jeu-suivant"), fin = q(".jeu-fin"), rail = q(".jeu-chrono i"), num = q(".jeu-num"), sc = q(".jeu-score"), se = q(".jeu-serie");
+    var tirage, i, score, serie, bons, t0, timer, fini;
+    function melange(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var x = a[k]; a[k] = a[j]; a[j] = x; } return a; }
+    function maj() { sc.textContent = score + " point" + (score > 1 ? "s" : ""); se.textContent = serie > 1 ? "Série de " + serie : ""; }
+    function montrer() {
+      fini = false; expl.innerHTML = ""; suiv.hidden = true; bd.hidden = bm.hidden = false; bd.disabled = bm.disabled = false;
+      num.textContent = "Affirmation " + (i + 1) + " sur " + N; carte.textContent = tirage[i].a; jeu.classList.remove("jeu-ok", "jeu-ko");
+      t0 = Date.now(); clearInterval(timer);
+      timer = setInterval(function () { var r = Math.max(0, 1 - (Date.now() - t0) / DUREE); rail.style.width = (r * 100) + "%"; if (r <= 0) repondre(null); }, 100);
+    }
+    function repondre(choix) {
+      if (fini) return; fini = true; clearInterval(timer);
+      var it = tirage[i], ok = choix === it.v, reste = Math.max(0, DUREE - (Date.now() - t0));
+      if (ok) { serie++; bons++; score += 100 + Math.round(reste / 100) + (serie > 2 ? 20 * (serie - 2) : 0); } else serie = 0;
+      maj(); bd.disabled = bm.disabled = true; jeu.classList.add(ok ? "jeu-ok" : "jeu-ko");
+      expl.innerHTML = "<p><strong>" + (choix === null ? "Temps écoulé. " : ok ? "Bien vu. " : "Raté. ") + "C'est " + (it.v ? "le droit" : "un mythe") + ".</strong> " + it.x + " <a href='/fiches/" + it.f + "/'>Lire la fiche</a></p>";
+      suiv.hidden = false; suiv.textContent = i < N - 1 ? "Suivant" : "Voir mon score"; suiv.focus();
+    }
+    function terminer() {
+      bd.hidden = bm.hidden = true; suiv.hidden = true; expl.innerHTML = ""; rail.style.width = "0";
+      var rec = 0; try { rec = +localStorage.getItem("impots-jeu-record") || 0; if (score > rec) localStorage.setItem("impots-jeu-record", score); } catch (e) {}
+      carte.textContent = bons + " bonnes réponses sur " + N + ".";
+      fin.hidden = false;
+      fin.innerHTML = "<p class='montant'>" + score + " points</p><p>" + (score > rec && rec ? "Nouveau record personnel !" : rec ? "Votre record : " + Math.max(rec, score) + " points." : "") + "</p><p>" + (bons >= 10 ? "Vous connaissez le Code mieux que beaucoup de contribuables." : bons >= 7 ? "Belle base. Les fiches vous aideront à combler les trous." : "Les idées reçues ont la vie dure : les fiches sont là pour ça.") + "</p>";
+      go.hidden = false; go.textContent = "Rejouer";
+    }
+    go.addEventListener("click", function () { tirage = melange(TOUT).slice(0, N); i = 0; score = 0; serie = 0; bons = 0; fin.hidden = true; go.hidden = true; maj(); montrer(); });
+    bd.addEventListener("click", function () { repondre(true); });
+    bm.addEventListener("click", function () { repondre(false); });
+    suiv.addEventListener("click", function () { i++; if (i < N) montrer(); else terminer(); });
+  });
+
 })();

@@ -21,15 +21,15 @@ PARTS = [("1", "1 part"), ("1.5", "1,5 part"), ("2", "2 parts"), ("2.5", "2,5 pa
 
 OUTILS = [
 dict(slug="calcul-impot-sur-le-revenu-salaire", court="Impôt sur le salaire", h1="Calculer l'impôt sur le revenu retenu sur un salaire",
- title="Calcul impôt sur le salaire Sénégal : barème, abattement 30 %, parts (CGI 2026)",
+ title="Calcul impôt sur le salaire Sénégal : barème, abattement 30 %, parts, TRIMF (CGI 2026)",
  desc="Estimez l'impôt sur le revenu retenu sur un salaire au Sénégal : abattement de 30 % plafonné à 900 000 FCFA, barème de 0 % à 43 %, réduction pour charges de famille selon les parts.",
  icone="calc", calc="ir",
  chapo="Indiquez le salaire brut imposable mensuel et votre nombre de parts. Le calcul applique les articles 168, 173 et 174 du Code général des impôts en vigueur.",
  champs=champ("brut", "Salaire brut imposable mensuel (FCFA)", aide="Salaire, primes et avantages imposables, hors remboursements de frais")
   + select("parts", "Nombre de parts", PARTS, "Voir le tableau des parts dans la fiche : 1 pour un célibataire sans enfant, 1,5 pour un couple marié sans enfant, plus une demi-part par enfant"),
- savoir="<p>Le salaire annuel est diminué d'un abattement de 30 %, plafonné à 900 000 FCFA (art. 168 et 182). Le revenu obtenu, arrondi au millier inférieur, est soumis au barème progressif (art. 173). L'impôt est ensuite réduit selon le nombre de parts, dans la limite d'un minimum et d'un maximum (art. 174). La taxe représentative de l'impôt du minimum fiscal (art. 282) n'est pas incluse.</p>",
+ savoir="<p>Le salaire annuel est diminué d'un abattement de 30 %, plafonné à 900 000 FCFA (art. 168 et 182). Le revenu obtenu, arrondi au millier inférieur, est soumis au barème progressif (art. 173). L'impôt est ensuite réduit selon le nombre de parts, dans la limite d'un minimum et d'un maximum (art. 174). Le résultat ajoute la taxe représentative de l'impôt du minimum fiscal, forfaitaire selon le revenu brut annuel (art. 282).</p>",
  fiche="salaire-retenue-a-la-source-abattement-30",
- base="CGI, art. 168, 173, 174 et 182 (édition DGID de janvier 2025). Estimation pour un salaire régulier sur l'année ; elle ne tient pas compte des autres revenus du foyer ni de la taxe représentative de l'impôt du minimum fiscal."),
+ base="CGI, art. 168, 173, 174, 182 et 282 (édition DGID de janvier 2025). Estimation pour un salaire régulier sur l'année ; elle ne tient pas compte des autres revenus du foyer ni des cotisations sociales."),
 
 dict(slug="calcul-cfce-contribution-forfaitaire-employeurs", court="Contribution forfaitaire (CFCE)", h1="Calculer la contribution forfaitaire à la charge des employeurs (CFCE)",
  title="Calcul CFCE Sénégal 3 % : simulation avec l'allègement moins de 30 ans (nouveau CGI)",
@@ -99,6 +99,72 @@ dict(slug="calcul-delais-controle-et-recours", court="Délais de réponse et de 
  savoir="<p>Trente jours pour répondre à la notification de redressement, faute de quoi il est réputé accepté (art. 611). Deux mois pour former un recours hiérarchique à compter du titre de perception (art. 707). Trois mois pour la réponse de l'administration, puis deux mois pour saisir le tribunal (art. 708 et 709). Les délais du CGI sont des délais francs (art. 717) : par prudence, agissez avant la date affichée.</p>",
  fiche="controle-fiscal-verification-delais",
  base="CGI, art. 611, 707, 708, 709 et 717. Dates indicatives : en cas de doute, agissez plus tôt."),
+
+dict(slug="calcul-tva-a-reverser-credit", court="TVA à reverser ou crédit", h1="Calculer la TVA à reverser ce mois-ci, ou votre crédit de TVA",
+ title="Calcul TVA à payer Sénégal : TVA collectée moins TVA déductible, crédit, remboursement (CGI)",
+ desc="Calculez la TVA à reverser au Trésor pour le mois : TVA facturée à vos clients moins TVA déductible sur vos achats et crédit reporté. Avec les règles de déduction et de remboursement du CGI.",
+ icone="calc", calc="tvar",
+ chapo="Indiquez la TVA facturée à vos clients et la TVA payée sur vos achats du mois.",
+ champs=champ("collectee", "TVA facturée sur vos ventes du mois (FCFA)")
+  + champ("deductible", "TVA payée sur vos achats du mois (FCFA)", aide="Factures reçues ce mois-ci, ou TVA acquittée à la douane")
+  + champ("report", "Crédit de TVA reporté du mois précédent (FCFA)", aide="Facultatif"),
+ savoir="<p>La TVA due est la différence entre la TVA facturée et la TVA déductible. La TVA d'une facture se déduit au titre du mois de sa réception, ou plus tard dans un délai de deux ans (art. 379). Un crédit non imputé peut être remboursé sous conditions, à partir de 500 000 FCFA (art. 390 et 391).</p>",
+ fiche="credit-de-tva-remboursement",
+ base="CGI, art. 369, 372, 379, 390 et 391."),
+
+dict(slug="calcul-contribution-globale-fonciere-loyers", court="Contribution globale foncière", h1="Calculer la contribution globale foncière sur vos loyers",
+ title="Calcul CGF Sénégal : impôt sur les loyers, 1/12, 1,5/12 ou 2/12, minimum 30 000 FCFA (CGI art. 78)",
+ desc="Vous louez un logement ou un local au Sénégal : calculez votre contribution globale foncière, égale à un mois, un mois et demi ou deux mois de loyer selon le montant annuel, avec le minimum de 30 000 FCFA.",
+ icone="calc", calc="cgf",
+ chapo="Indiquez le loyer brut perçu, par mois ou par an. Le calcul applique le tarif de l'article 78 du CGI.",
+ champs=champ("loyer", "Loyer brut perçu (FCFA)", aide="Total de vos loyers, tous biens confondus")
+  + select("periode", "Ce montant est", [("mois", "par mois"), ("an", "par an")]),
+ savoir="<p>La contribution globale foncière concerne les propriétaires dont le loyer brut annuel ne dépasse pas 30 millions de FCFA (art. 75). Elle est égale à 1/12 du loyer annuel jusqu'à 12 millions, 1,5/12 de 12 000 001 à 18 millions, 2/12 au-delà, avec un minimum de 30 000 FCFA (art. 78).</p>",
+ fiche="revenus-fonciers-loyers-cgf",
+ base="CGI, art. 75 à 79. Notre lecture : la fraction s'applique à l'ensemble du loyer annuel."),
+
+dict(slug="calcul-contribution-economique-locale-cel", court="Contribution économique locale (CEL)", h1="Calculer la contribution économique locale de votre entreprise",
+ title="Calcul CEL Sénégal : valeur locative 15 % ou 20 %, valeur ajoutée 1 %, minimum 0,15 % (CGI art. 330, 337)",
+ desc="Estimez la contribution économique locale due à la commune : 15 % ou 20 % de la valeur locative de vos locaux, plus 1 % de la valeur ajoutée avec un minimum de 0,15 % du chiffre d'affaires.",
+ icone="calc", calc="cel",
+ chapo="Indiquez la valeur locative annuelle de vos locaux professionnels et, pour la seconde part, votre valeur ajoutée et votre chiffre d'affaires de l'année précédente.",
+ champs=champ("loyer", "Valeur locative annuelle des locaux professionnels (FCFA)", aide="Pour un local loué : le loyer facturé sur l'année, hors partie habitation")
+  + select("local", "Vos locaux sont", [("loue", "loués ou occupés gratuitement (15 %)"), ("bilan", "inscrits à votre bilan (20 %)")])
+  + champ("va", "Valeur ajoutée de l'année précédente (FCFA)", aide="Produits moins charges admises, art. 336")
+  + champ("ca", "Chiffre d'affaires de l'année précédente (FCFA)")
+  + select("secteur", "Secteur", [("normal", "Cas général (minimum 0,15 %)"), ("faible", "Secteur à faible marge ou à prix réglementés (minimum 0,075 %)")]),
+ savoir="<p>La contribution économique locale est due par les entreprises soumises à un régime du bénéfice réel (art. 320). Elle comprend une contribution sur la valeur locative des locaux, de 15 % ou 20 % (art. 330), et une contribution de 1 % sur la valeur ajoutée, au minimum 0,15 % du chiffre d'affaires (art. 337).</p>",
+ fiche="contribution-economique-locale-cel",
+ base="CGI, art. 320 à 342. Estimation : la valeur locative retenue par l'administration peut différer du loyer facturé (art. 329)."),
+
+dict(slug="calcul-impot-pension-retraite", court="Impôt sur une pension de retraite", h1="Calculer l'impôt sur une pension de retraite",
+ title="Calcul impôt pension retraite Sénégal : abattement 40 %, minimum 1,8 million, décote 80 % (CGI)",
+ desc="Estimez l'impôt sur le revenu d'une pension de retraite au Sénégal : abattement de 40 % avec un minimum de 1 800 000 FCFA, barème, parts, décote de 80 % pour les pensions de source étrangère.",
+ icone="calc", calc="pension",
+ chapo="Indiquez la pension mensuelle brute, votre nombre de parts et l'origine de la pension.",
+ champs=champ("pension", "Pension mensuelle brute (FCFA)")
+  + select("parts", "Nombre de parts", PARTS)
+  + select("source", "La pension est versée par", [("senegal", "une caisse établie au Sénégal"), ("etrangere", "une caisse étrangère, sur un compte en FCFA au Sénégal (décote de 80 %)"), ("autre", "une caisse étrangère, sans la condition de compte")]),
+ savoir="<p>Les pensions bénéficient d'un abattement de 40 %, au minimum 1 800 000 FCFA par an (art. 164), au lieu de l'abattement de 30 % des salaires (art. 168). Le barème et la réduction pour charges de famille s'appliquent ensuite. Les pensions de source étrangère versées sur un compte en francs CFA au Sénégal ouvrent droit à une décote de 80 % (art. 60 et 180).</p>",
+ fiche="pension-retraite-impot-sur-le-revenu",
+ base="CGI, art. 60, 164, 168, 173, 174, 180 et 282. Estimation pour un retraité sans autres revenus ; elle ne tient pas compte d'une convention fiscale."),
+
+dict(slug="calcul-avantages-en-nature", court="Avantages en nature", h1="Calculer la valeur imposable de vos avantages en nature",
+ title="Calcul avantages en nature Sénégal : logement, véhicule, domestiques, eau, électricité (arrêté 012914)",
+ desc="Logement de fonction, véhicule, gardien, cuisinier, eau, électricité, téléphone : calculez la valeur mensuelle des avantages en nature à ajouter à votre salaire imposable, selon le barème officiel.",
+ icone="calc", calc="avn",
+ chapo="Indiquez les avantages fournis par votre employeur. Le calcul applique le barème de l'arrêté n° 012914 du 31 juillet 2013.",
+ champs=select("zone", "Logement situé", [("dakar", "dans la région de Dakar (33 500 FCFA par pièce)"), ("region", "dans un chef-lieu de région (20 000 FCFA par pièce)"), ("autre", "dans une autre localité (13 500 FCFA par pièce)")])
+  + champ("pieces", "Nombre de pièces principales du logement", aide="0 si pas de logement de fonction")
+  + select("vehicule", "Véhicule de fonction", [("aucun", "Aucun"), ("petit", "11 CV ou moins (26 000 FCFA)"), ("grand", "plus de 11 CV (77 500 FCFA)")])
+  + champ("gardien", "Nombre de gardiens ou jardiniers")
+  + champ("cuisinier", "Nombre de cuisiniers ou maîtres d'hôtel")
+  + champ("autres", "Autres gens de maison")
+  + '<fieldset class="champ"><legend>Charges payées par l\'employeur</legend><label><input type="checkbox" name="eau"> Eau (10 500 FCFA)</label> <label><input type="checkbox" name="elec"> Électricité (30 200 FCFA)</label> <label><input type="checkbox" name="tel"> Téléphone (67 000 FCFA)</label></fieldset>'
+  + champ("retenue", "Participation retenue chaque mois sur votre salaire (FCFA)", aide="Facultatif : elle vient en déduction"),
+ savoir="<p>Les avantages en nature font partie du salaire imposable (art. 164). Leur valeur mensuelle est fixée par l'arrêté n° 012914 du 31 juillet 2013 pris pour l'article 166. Ce que l'employeur retient sur le salaire en contrepartie vient en déduction.</p>",
+ fiche="avantages-en-nature-logement-voiture-salaire",
+ base="CGI, art. 164 à 166 ; arrêté n° 012914 du 31 juillet 2013, reproduit dans l'édition annotée du CGI de la DGID."),
 ]
 
 
