@@ -183,16 +183,68 @@ TABLES = {
  "173": ("Tranche Taux", "2. (Loi", ["Tranche de revenu imposable", "Taux"], [["0 à 630 000", "0 %"], ["630 001 à 1 500 000", "20 %"], ["1 500 001 à 4 000 000", "30 %"], ["4 000 001 à 8 000 000", "35 %"], ["8 000 001 à 13 500 000", "37 %"], ["13 500 001 à 50 000 000", "40 %"], ["Plus de 50 000 000", "43 %"]]),
  "174a": ("Nombre de parts Taux", "(Loi n° 2022-19", ["Nombre de parts", "Taux", "Minimum", "Maximum"], [["1", "0 %", "0", "0"], ["1,5", "10 %", "100 000", "300 000"], ["2", "15 %", "200 000", "650 000"], ["2,5", "20 %", "300 000", "1 100 000"], ["3", "25 %", "400 000", "1 650 000"], ["3,5", "30 %", "500 000", "2 030 000"], ["4", "35 %", "600 000", "2 490 000"], ["4,5", "40 %", "700 000", "2 755 000"], ["5", "45 %", "800 000", "3 180 000"]]),
  "174b": ("Situation de famille", "Chaque enfant", ["Situation de famille", "Nombre de parts"], [["Célibataire, divorcé ou veuf sans enfant en charge", "1"], ["Marié sans enfant à charge", "1,5"], ["Célibataire ou divorcé ayant 1 enfant en charge", "1,5"], ["Marié ou veuf ayant 1 enfant en charge", "2"], ["Célibataire ou divorcé ayant 2 enfants en charge", "2"], ["Marié ou veuf ayant 2 enfants en charge", "2,5"], ["Célibataire ou divorcé ayant 3 enfants en charge", "2,5"], ["Marié ou veuf ayant 3 enfants en charge", "3"], ["Célibataire ou divorcé ayant 4 enfants en charge", "3"], ["Et ainsi de suite, en augmentant d'une demi-part par enfant à la charge du contribuable", ""]]),
+ "169": ("Revenu forfaitaire Éléments du train de vie", "", ["Éléments du train de vie", "Revenu forfaitaire annuel correspondant"], [
+  ["1. Résidences principales et secondaires, au Sénégal ou hors du Sénégal", "3 fois la valeur locative réelle"],
+  ["Majoration par piscine", "500.000 F"],
+  ["2. Gardiens, cuisinier, jardinier et autres", "400.000 F par personne"],
+  ["3. Voiture de tourisme d'une puissance supérieure à 20 CV", "3.000.000 FCFA par voiture"],
+  ["Voiture d'une puissance comprise entre 20 et 15 CV", "2.500.000 F par voiture"],
+  ["Voiture d'une puissance inférieure à 15 CV", "2.000.000 F par voiture"],
+  ["4. Bateaux de plaisance à voiles, jusqu'à 3 tonneaux", "200.000 F"],
+  ["par tonneau au-dessus de 3, jusqu'à 10", "5.000 F"],
+  ["au-dessus de 10", "100.000 F"],
+  ["5. Bateaux de plaisance à moteur fixe hors-bord, pour les 20 premiers CV", "300.000 F"],
+  ["par cheval-vapeur supplémentaire", "20.000 F"],
+  ["6. Chevaux de course, par cheval pur-sang", "1.500.000 F"],
+  ["par cheval demi-sang", "1.000.000 F"],
+  ["par cheval local", "500.000 F"],
+  ["7. Vergers", "en fonction du revenu cadastral moyen à l'hectare"],
+  ["8. Avions de tourisme", "20.000.000 F"],
+  ["9. Voyages à l'étranger : coût du voyage", "coût réel"],
+  ["Voyages à l'étranger : frais de séjour", "75.000 F par jour"]],
+  ["Toutefois, la base ainsi déterminée est réduite de moitié pour les voitures qui sont affectées à titre principal à usage professionnel, cette réduction étant limitée à un seul véhicule.", "Pour les voyages à l'étranger, le revenu à retenir sera fonction du coût du voyage et de la durée du séjour."]),
+ "468": ("Age de l’usufruitier", "L'usufruit constitué", ["Âge de l'usufruitier", "Valeur de l'usufruit", "Valeur de la nue-propriété"], [
+  ["Moins de 20 ans révolus", "7/10", "3/10"], ["Moins de 30 ans révolus", "6/10", "4/10"], ["Moins de 40 ans révolus", "5/10", "5/10"], ["Moins de 50 ans révolus", "4/10", "6/10"], ["Moins de 60 ans révolus", "3/10", "7/10"], ["Moins de 70 ans révolus", "2/10", "8/10"], ["Plus de 70 ans révolus", "1/10", "9/10"]],
+  ["Pour déterminer la valeur de la nue-propriété, il n’est tenu compte que des usufruits ouverts au jour de la mutation de cette nue-propriété."]),
  "274": ("Catégorie exceptionnelle", None, ["Catégorie", "Tarif"], [["Catégorie exceptionnelle", "24 000 francs"], ["Première catégorie", "8 000 francs"], ["Deuxième catégorie", "4 500 francs"], ["Troisième catégorie", "2 400 francs"], ["Quatrième catégorie", "600 francs"]]),
  "282": ("Tranches de revenus", None, ["Revenu brut annuel", "TRIMF"], [["0 à 599 999", "900"], ["600 000 à 999 999", "3 600"], ["1 000 000 à 1 999 999", "4 800"], ["2 000 000 à 6 999 999", "12 000"], ["7 000 000 à 11 999 999", "18 000"], ["12 000 000 et plus", "36 000"]]),
 }
 RA = {r["id"]: r for r in res}
-for cle, (debut, fin, tete, lignes_t) in TABLES.items():
+for cle, val in TABLES.items():
+    debut, fin, tete, lignes_t = val[:4]
+    apres = val[4] if len(val) > 4 else []
     r = RA[cle.rstrip("ab")]
     b = r["blocs"]
     i = next(k for k, x in enumerate(b) if x[0] == "p" and x[1].startswith(debut))
-    j = next((k for k in range(i + 1, len(b)) if b[k][0] != "p" or (fin and b[k][1].startswith(fin))), len(b)) if fin else i + 1
-    r["blocs"] = b[:i] + [["table", tete, lignes_t]] + b[j:]
+    if fin == "":
+        j = len(b)
+    else:
+        j = next((k for k in range(i + 1, len(b)) if b[k][0] != "p" or (fin and b[k][1].startswith(fin))), len(b)) if fin else i + 1
+    r["blocs"] = b[:i] + [["table", tete, lignes_t]] + [["p", x] for x in apres] + b[j:]
+
+# ---- annexes : sorties des articles qui les hébergent, tableaux reconstitués d'après le PDF (pdfplumber)
+def detacher(hote, debut, ident, label, titre):
+    r = RA[hote]
+    b = r["blocs"]
+    i = next(k for k, x in enumerate(b) if x[0] == "p" and x[1].startswith(debut))
+    ann = {"id": ident, "num": r["num"], "suf": "", "label": label, "titre": titre, "refs": [], "blocs": b[i:], "avant": [], "modif": ""}
+    r["blocs"] = b[:i]
+    res.insert(res.index(r) + 1, ann)
+    RA[ident] = ann
+    return ann
+
+a3 = detacher("350", "ANNEXE III", "annexe-3", "Annexe III", "Provisions constituées par les entreprises de navigation maritime agréées")
+a3["blocs"][0] = ["p", a3["blocs"][0][1].replace("ANNEXE III PROVISIONS CONSTITUEES PAR LES ENTREPRISES DE NAVIGATION MARITIME AGREEES ", "")]
+a2 = detacher("350", "ANNEXE II", "annexe-2", "Annexe II", "Tarif des licences")
+b2 = a2["blocs"]
+b2[0] = ["p", b2[0][1].replace("ANNEXE II TARIF DES LICENCES ", "")]
+k = next(n for n, x in enumerate(b2) if x[0] == "p" and "Classes Commune de Dakar" in x[1])
+avant_t = b2[k][1].split("Classes Commune de Dakar")[0].strip()
+LIC = [["Première classe", "175.000", "130.000", "90.000", "30.000"], ["Deuxième classe", "100.000", "80.000", "50.000", "18.000"], ["Troisième classe", "70.000", "45.000", "35.000", "12.000"], ["Quatrième classe", "50.000", "35.000", "25.000", "9.000"], ["Cinquième classe", "35.000", "25.000", "18.000", "6.000"]]
+reste = b2[k][1].split("6.000", 1)[1].strip() if "6.000" in b2[k][1] else ""
+b2[k:k + 1] = [["p", avant_t], ["table", ["Classe", "Commune de Dakar", "Autres communes de la région de Dakar", "Chefs-lieux de régions autres que Dakar", "Autres localités"], LIC]] + ([["p", reste]] if reste else [])
+a1 = detacher("451", "ANNEXE I", "annexe-1", "Annexe I", "Liste des médicaments, produits pharmaceutiques et matériels spécialisés pour l'activité médicale")
+a1["blocs"] = [["note", "Liste à laquelle renvoie l'article 361, 2 (exonération de TVA). Tableau reconstitué d'après le PDF de la DGID, pages 215 à 219."], ["table", ["Code produit", "Libellé produit"], json.load(open(os.path.join(ICI, "annexe1.json"), encoding="utf-8"))]]
 
 json.dump({"articles": res, "annots": annots, "source": "CGI annoté DGID, mis à jour janvier 2025 (SHA-256 dd900a24…64dd) ; loi n° 2025-17, JO n° 7853 du 2 octobre 2025"}, open(os.path.join(ICI, "cgi.json"), "w"), ensure_ascii=False)
 print("articles", len(res), "titres", sum(1 for r in res if r["titre"]), "modifiés", sum(1 for r in res if r["modif"]))

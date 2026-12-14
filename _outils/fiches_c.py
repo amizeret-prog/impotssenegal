@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Fiches de la phase 2 : chaque règle est lue sur le texte du CGI (édition DGID de janvier 2025)
 et, le cas échéant, sur la loi n° 2025-17 (JO n° 7853 du 2 octobre 2025)."""
-from sources_def import CGI, L2025, MEFP, SENEWEB
+from sources_def import CGI, L2025, MEFP, SENEWEB, LFR26
 from fiches_a import projet
 
 ARR_AN = ("Arrêté n° 012914 du 31 juillet 2013 portant évaluation mensuelle des avantages en nature, reproduit dans l'édition annotée du CGI de la DGID", "officiel")
@@ -231,10 +231,10 @@ dict(
 slug="diaspora-senegalais-de-l-exterieur-impots", theme="particuliers-et-salaries",
 court="Diaspora : envois d'argent, loyers, retour",
 h1="Sénégalais de l'extérieur : vos impôts au Sénégal, de l'envoi d'argent au retour",
-title="Diaspora sénégalaise et impôts : transferts, loyers au pays, retour, pension étrangère (CGI)",
-desc="Vous vivez hors du Sénégal : quels revenus y sont imposables, la taxe sur les transferts d'argent, vos loyers au pays, l'année de votre retour, votre pension étrangère. Les règles du CGI expliquées.",
+title="Diaspora sénégalaise et impôts : fin de la taxe sur les transferts, loyers au pays, retour, pension (CGI)",
+desc="Vous vivez hors du Sénégal : quels revenus y sont imposables, la fin de la taxe sur les transferts d'argent, vos loyers au pays, l'année de votre retour, votre pension étrangère. Les règles du CGI expliquées.",
 arts="CGI, art. 48, 60, 61, 75, 176, 180, 201 et 395 à 399 ter", statut="ok",
-essentiel="Si votre domicile fiscal est hors du Sénégal, seuls vos revenus de source sénégalaise y sont imposables, par exemple les loyers d'un bien situé au Sénégal (art. 48), avec au plus 1,5 part (art. 176). L'année de votre retour, seuls les revenus perçus à partir de votre arrivée sont imposés (art. 61). Les transferts d'argent supportent une taxe de 0,5 % plafonnée à 2 000 FCFA, sauf exonérations (art. 395 à 399).",
+essentiel="Si votre domicile fiscal est hors du Sénégal, seuls vos revenus de source sénégalaise y sont imposables, par exemple les loyers d'un bien situé au Sénégal (art. 48), avec au plus 1,5 part (art. 176). L'année de votre retour, seuls les revenus perçus à partir de votre arrivée sont imposés (art. 61). Depuis la loi de finances rectificative pour 2026, les transferts d'argent ne supportent plus la taxe de 0,5 % créée en 2025.",
 corps="""
 <h2 id="domicile">Où êtes-vous imposé</h2>
 <ul>
@@ -252,19 +252,19 @@ corps="""
 </ul>
 
 <h2 id="transferts">Vous envoyez de l'argent</h2>
-<p>La taxe sur les transferts d'argent rétablie par la loi n° 2025-17 vise les opérations de transfert réalisées par tout moyen, y compris le téléphone mobile et les cartes bancaires (art. 395). Elle est de 0,5 % de la somme transférée, plafonnée à 2 000 FCFA par transaction (art. 399). Les virements bancaires et les transferts de salaires et de bourses sont exonérés (art. 397). La loi ne distingue pas selon que l'envoi vient de l'étranger ou du Sénégal : la taxe est collectée par l'opérateur assujetti (art. 396).</p>
+<p>D'octobre 2025 à novembre 2026, la loi n° 2025-17 taxait chaque transfert d'argent à 0,5 %, plafonné à 2 000 FCFA. La loi de finances rectificative pour 2026, mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026, a abrogé cette taxe (art. 395 à 399 ter). Les opérateurs de monnaie électronique paient à la place une contribution sur leur chiffre d'affaires. Vos envois ne supportent donc plus de taxe prélevée par l'État ; les commissions de l'opérateur restent les siennes.</p>
 
 <h2 id="retour">Vous rentrez au Sénégal</h2>
 <ul>
 <li>L'année de votre installation, vous n'êtes imposé au Sénégal que sur les revenus dont vous avez disposé à partir de votre arrivée (art. 61).</li>
 <li>Si vous vivez de pensions de source étrangère versées sur un compte en francs CFA au Sénégal, l'impôt sur ces pensions bénéficie d'une décote de 80 % (art. 60 et 180).</li>
 </ul>
-""" + projet("<p>Le projet de nouveau CGI n'est pas public. Selon la presse, le prélèvement sur les paiements marchands par mobile money serait remplacé par une contribution des opérateurs. Rien n'a été annoncé, à notre connaissance, sur la taxe sur les transferts d'argent elle-même.</p>"),
+""" + attente("la situation des Sénégalais de l'extérieur"),
 faq=[
-("Mon frère au Sénégal reçoit 100 000 FCFA par Wave ou Orange Money. Combien de taxe ?", "0,5 %, soit 500 FCFA, collectés par l'opérateur (art. 396 et 399), sauf si l'opération entre dans une exonération de l'article 397. Le plafond de 2 000 FCFA joue à partir de 400 000 FCFA envoyés en une fois."),
+("Mon frère au Sénégal reçoit 100 000 FCFA par Wave ou Orange Money. Y a-t-il une taxe ?", "Plus depuis la loi de finances rectificative pour 2026, qui a abrogé la taxe de 0,5 % sur les transferts. Seules les commissions de l'opérateur s'appliquent."),
 ("Je suis non-résident : dois-je déclarer mes loyers ?", "Oui. Vos loyers sont des revenus de source sénégalaise (art. 48). Vous déclarez par l'intermédiaire d'un représentant domicilié au Sénégal (art. 60, 4)."),
 ],
-sources=[CGI("art. 48, 60, 61, 75, 176, 180 et 201"), L2025, SENEWEB],
+sources=[CGI("art. 48, 60, 61, 75, 176, 180 et 201"), LFR26, L2025],
 voir=["mobile-money-code-marchand-transferts-impots", "revenus-fonciers-loyers-cgf", "pension-retraite-impot-sur-le-revenu"],
 ),
 

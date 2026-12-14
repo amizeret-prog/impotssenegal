@@ -646,3 +646,6 @@ details.annot p{margin:.5rem 0}
 .veille-item{padding:0 0 1.4rem 1.2rem;position:relative}.veille-item::before{content:"";position:absolute;left:-.48rem;top:.35rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--v600)}
 .veille-item time{font-weight:800;color:var(--v700);font-size:.9rem}.veille-item h2{font-size:1.15rem;margin:.2rem 0 .4rem}
 .jeu [hidden],.lettre-form [hidden]{display:none !important}
+.freres{margin:1.5rem 0}.freres ul{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.freres a{display:flex;flex-direction:column;gap:.15rem;padding:.75rem .9rem;border:1px solid var(--trait);border-radius:var(--r-s);background:#fff;text-decoration:none;color:inherit;height:100%}
+.freres a:hover{border-color:var(--v600)}.freres strong{color:var(--v800)}.freres span{font-size:.85rem;color:var(--doux)}

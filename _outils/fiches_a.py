@@ -74,8 +74,8 @@ corps="""
 <thead><tr><th>Vous êtes</th><th>Ce qui est annoncé</th><th>Fiche</th></tr></thead>
 <tbody>
 <tr><td>Employeur de jeunes</td><td>Les salaires des travailleurs de moins de 30 ans sortiraient de l'assiette de la contribution forfaitaire à la charge des employeurs (aujourd'hui 3 %)</td><td><a href="/fiches/salaires-moins-de-30-ans-contribution-forfaitaire/">Lire</a></td></tr>
-<tr><td>Particulier ou commerçant payant en espèces</td><td>Dispense de droit de timbre pour les quittances jusqu'à 100 000 FCFA</td><td><a href="/fiches/timbre-quittances-paiement-especes/">Lire</a></td></tr>
-<tr><td>Commerçant payé par mobile money</td><td>Prélèvement sur les paiements marchands supprimé et remplacé par une contribution des opérateurs (presse, à confirmer)</td><td><a href="/fiches/mobile-money-code-marchand-transferts-impots/">Lire</a></td></tr>
+<tr><td>Particulier ou commerçant payant en espèces</td><td>Dispense de droit de timbre pour les quittances jusqu'à 100 000 FCFA, déjà rétablie par la LFR 2026</td><td><a href="/fiches/timbre-quittances-paiement-especes/">Lire</a></td></tr>
+<tr><td>Commerçant payé par mobile money</td><td>Prélèvement sur les paiements marchands supprimé et remplacé par une contribution des opérateurs : c'est fait depuis la LFR 2026</td><td><a href="/fiches/mobile-money-code-marchand-transferts-impots/">Lire</a></td></tr>
 <tr><td>Médecin, avocat, huissier, profession libérale</td><td>Élargissement des retenues à la source sur les honoraires ; déclaration annuelle maintenue</td><td><a href="/fiches/professions-liberales-retenue-a-la-source/">Lire</a></td></tr>
 <tr><td>Acteur de l'informel</td><td>Formalisation encouragée, paiement de l'impôt par téléphone</td><td><a href="/fiches/secteur-informel-nouveau-cgi/">Lire</a></td></tr>
 <tr><td>Entreprise numérique étrangère</td><td>Imposition au Sénégal en cas de présence significative (presse, à confirmer)</td><td><a href="/fiches/economie-numerique-plateformes-etrangeres/">Lire</a></td></tr>

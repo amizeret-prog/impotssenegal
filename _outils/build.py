@@ -2,15 +2,38 @@
 """Construit impotssenegal.com."""
 import json, os, re, html as H
 from gabarit import *  # noqa
-import fiches_a, fiches_b, fiches_c
+import fiches_a, fiches_b, fiches_c, fiches_maj
 from sources_def import STATUT_SRC
 from outils_quiz import OUTILS, QUIZ
 
 FICHES = fiches_a.FICHES + fiches_b.FICHES + fiches_c.FICHES
+_MAJ = {f["slug"]: f for f in fiches_maj.FICHES}
+FICHES = [_MAJ.get(f["slug"], f) for f in FICHES]
 CGI = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cgi.json"), encoding="utf-8"))
 ARTS = CGI["articles"]
 ANNOTS = CGI["annots"]
 ART_ID = {a["id"]: a for a in ARTS}
+
+# ---- loi de finances rectificative pour 2026 (décret n° 2026-2416 du 19 novembre 2026), d'après le projet publié (art. 27 à 31)
+LFR_MENTION = "Loi de finances rectificative pour 2026, mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026"
+LFR_NOTE = "Rédaction résumée d'après le projet de loi de finances rectificative publié sur vie-publique.sn, mis en vigueur dans sa version initiale. Seul le texte officiel fait foi."
+
+
+def _lfr(aid, art_lfr, texte, abroge=False):
+    a = ART_ID[aid]
+    ancien = a["blocs"]
+    a["modif"] = "%s (art. %s)%s" % (LFR_MENTION, art_lfr, " : article abrogé" if abroge else "")
+    a["blocs"] = [["note", texte], ["note", LFR_NOTE], ["ancien", ancien]]
+
+
+for _x in ["395", "396", "397", "398", "399", "399-bis", "399-ter"]:
+    _lfr(_x, 27, "Article abrogé par l'article 27 de la loi de finances rectificative pour 2026, avec l'ensemble de la taxe sur les opérations de transfert d'argent créée par la loi n° 2025-17.", abroge=True)
+ART_ID["220-ter"]["titre"] = "Contribution de solidarité économique des opérateurs de monnaie électronique"
+_lfr("220-ter", 29, "Contribution de solidarité économique des opérateurs de monnaie électronique. Elle est due, au profit du budget de l'État, par tout opérateur de transfert d'argent ou de monnaie électronique pour les transferts et paiements à destination ou en provenance du Sénégal. Sa base est constituée par la valeur ou le revenu dû sur ces services. Son taux est progressif : 8 % jusqu'à 150 000 000 000 FCFA ; 9 % de 150 000 000 001 à 300 000 000 000 FCFA ; 10 % au-delà. Elle n'est pas déductible de l'impôt sur les sociétés. Elle est payée en trois acomptes égaux chacun au quart du montant dû au titre de l'année précédente, dans les quinze premiers jours de juin, de septembre et de décembre, le solde étant acquitté dans les quinze premiers jours de mars. Elle remplace le prélèvement de 0,5 % sur les paiements par code marchand créé par la loi n° 2025-17.")
+_lfr("40", 28, "L'impôt minimum forfaitaire est dû sur le chiffre d'affaires hors taxes réalisé l'année précédant celle de l'imposition, à raison de 0,5 %. Pour les grandes entreprises, le montant dû ne peut être ni inférieur à 1 000 000 FCFA ni supérieur à 10 000 000 FCFA. Pour les moyennes entreprises, ni inférieur à 500 000 FCFA ni supérieur à 5 000 000 FCFA. Pour les contribuables relevant des autres services fiscaux, ni inférieur à 250 000 FCFA ni supérieur à 5 000 000 FCFA.")
+_a516 = ART_ID["516"]
+_a516["modif"] = LFR_MENTION + " (art. 30) : timbre des quittances"
+_a516["blocs"] = [["note", "Timbre des quittances, dans la rédaction de l'article 30 de la loi de finances rectificative pour 2026 : le droit de timbre est dispensé pour les sommes de 0 à 100 000 FCFA ; il est fixé à 1 % du montant total du paiement lorsque les sommes sont supérieures à 100 000 FCFA. Les reçus de dépôts d'espèces dans les banques et établissements assimilés sont frappés d'un droit de timbre de 200 FCFA, à l'exception des imprimés utilisés par les systèmes financiers décentralisés. Le paragraphe correspondant reproduit plus bas, issu de la loi n° 2025-17, est remplacé."], ["note", LFR_NOTE]] + _a516["blocs"]
 RACINE_CODE = "/code-general-des-impots/"
 
 
@@ -100,6 +123,8 @@ PAGE_DE = {a["id"]: p["slug"] for p in PAGES_CODE for a in p["arts"]}
 
 
 def lib(a):
+    if a.get("label"):
+        return a["label"]
     return "%d%s" % (a["num"], (" " + a["suf"]) if a["suf"] else "")
 
 
@@ -146,7 +171,7 @@ REPERES = [
  (126, "Petites entreprises", "Réel normal", "Au-delà de 100 millions ; activités immobilières sans seuil", "regimes-imposition-entreprises-reel"),
  (633, "Petites entreprises", "Déclaration d'existence", "Dans les 20 jours du début d'activité", "regimes-imposition-entreprises-reel"),
  (36, "Sociétés", "Impôt sur les sociétés", "30 % du bénéfice imposable", "impot-sur-les-societes-imf-acomptes"),
- (40, "Sociétés", "Impôt minimum forfaitaire", "0,5 % du chiffre d'affaires HT, plafonné à 5 millions", "impot-sur-les-societes-imf-acomptes"),
+ (40, "Sociétés", "Impôt minimum forfaitaire", "0,5 % du chiffre d'affaires HT ; depuis la LFR 2026, de 1 à 10 millions (grandes entreprises), 500 000 à 5 millions (moyennes), 250 000 à 5 millions (autres)", "impot-sur-les-societes-imf-acomptes"),
  (16, "Sociétés", "Report des déficits", "Jusqu'au 3e exercice suivant", "impot-sur-les-societes-imf-acomptes"),
  (214, "Sociétés", "Acomptes et solde", "15 premiers jours de février, 30 avril, solde au 15 juin", "impot-sur-les-societes-imf-acomptes"),
  (252, "Sociétés", "Crédit d'impôt pour investissement", "40 % (création) ou 30 % (extension), dans la limite de 50 % du bénéfice, 70 % hors Dakar", "investissement-avantages-fiscaux"),
@@ -156,11 +181,13 @@ REPERES = [
  (472, "Enregistrement", "Ventes et mutations", "5 % immeubles ; 3 % meubles ; 2 % ligne directe ; 1 % logement social ; 10 % donations", "droits-enregistrement-vente-immeuble"),
  (464, "Enregistrement", "Délais", "Acte notarié d'immeuble : 10 jours ; succession : 1 an", "droits-enregistrement-vente-immeuble"),
  (468, "Enregistrement", "Abattement sur succession", "200 millions de FCFA", "succession-donation-droits"),
- (516, "Enregistrement", "Timbre des quittances", "1 % ; seuil de 100 000 FCFA supprimé par la loi n° 2025-17", "timbre-quittances-paiement-especes"),
+ (516, "Enregistrement", "Timbre des quittances", "Dispense jusqu'à 100 000 FCFA, 1 % du total au-delà (LFR 2026)", "timbre-quittances-paiement-especes"),
+ (220, "Retenues à la source", "Contribution des opérateurs de monnaie électronique (art. 220 ter)", "8 %, 9 % puis 10 % du chiffre d'affaires (LFR 2026) ; taxe de 0,5 % sur les transferts abrogée", "mobile-money-code-marchand-transferts-impots"),
  (294, "Foncier", "Contribution foncière des propriétés bâties", "5 % de la valeur locative", "contribution-fonciere-impot-sur-les-proprietes"),
  (285, "Foncier", "Exonération de la résidence principale", "Valeur locative jusqu'à 1 500 000 FCFA", "contribution-fonciere-impot-sur-les-proprietes"),
  (556, "Foncier", "Plus-value immobilière", "15 % (terrain non bâti) ou 10 %", "plus-value-immobiliere"),
- (551, "Véhicules", "Taxe annuelle sur les véhicules", "50 000, 100 000 ou 200 000 FCFA selon la puissance", "vehicules-vignette-taxe-importation"),
+ (551, "Véhicules", "Taxe spéciale sur les voitures des sociétés", "50 000, 100 000 ou 200 000 FCFA selon la puissance", "taxe-vehicules-de-societes-tvs"),
+ (549, "Véhicules", "Taxe annuelle sur les véhicules", "Perçue sur le carburant : 1 000 FCFA par hectolitre (art. 444)", "vehicules-vignette-taxe-importation"),
  (589, "Contrôle et recours", "Durée de la vérification", "12 mois ; 4 mois sous 1 milliard de chiffre d'affaires", "controle-fiscal-verification-delais"),
  (611, "Contrôle et recours", "Réponse au redressement", "30 jours ; le silence vaut acceptation", "controle-fiscal-verification-delais"),
  (627, "Contrôle et recours", "Délai de reprise", "4 ans ; 10 ans en cas d'activité occulte (art. 629)", "controle-fiscal-verification-delais"),
@@ -205,6 +232,49 @@ def refs_fiche(f):
     return {x for x in out if x in PAGE_DE}
 
 
+# ----------------------------------------------------------------- liens vers les sites frères, par fiche ou outil
+DD, SS, KJ, YO = "https://droitdutravailsenegal.com", "https://securitesocialesenegal.com", "https://keur-jang.com", "https://yoonrh.com"
+FRERES = {
+ "salaire-retenue-a-la-source-abattement-30": [(DD + "/fiches/calcul-salaire-brut-net/", "Du salaire brut au salaire net", "Droit du travail Sénégal"), (DD + "/outils/simulateur-salaire-net/", "Simulateur de salaire net et coût employeur", "Droit du travail Sénégal"), (SS + "/fiches/taux-cotisations-sociales-ipres-css-ipm/", "Taux des cotisations IPRES, CSS, IPM", "Sécurité sociale Sénégal")],
+ "trimf-taxe-representative-minimum-fiscal": [(DD + "/fiches/bulletin-paie-paiement-salaire/", "Le bulletin de paie et le paiement du salaire", "Droit du travail Sénégal"), (DD + "/fiches/calcul-salaire-brut-net/", "Du salaire brut au salaire net", "Droit du travail Sénégal")],
+ "impot-sur-le-revenu-bareme-parts": [(DD + "/outils/simulateur-salaire-net/", "Simulateur de salaire net", "Droit du travail Sénégal"), (SS + "/fiches/allocations-familiales-enfants-age/", "Allocations familiales : enfants et âge", "Sécurité sociale Sénégal")],
+ "avantages-en-nature-logement-voiture-salaire": [(SS + "/fiches/assiette-cotisations-salaire-soumis/", "Les avantages en nature dans l'assiette des cotisations", "Sécurité sociale Sénégal"), (DD + "/fiches/primes-indemnites-panier-anciennete/", "Primes et indemnités", "Droit du travail Sénégal")],
+ "pension-retraite-impot-sur-le-revenu": [(SS + "/fiches/retraite-ipres-age-delai-de-stage/", "Retraite IPRES : âge et délai de stage", "Sécurité sociale Sénégal"), (SS + "/outils/droit-pension-retraite/", "Calculer son droit à pension", "Sécurité sociale Sénégal"), (DD + "/fiches/depart-retraite-indemnite/", "Départ à la retraite : l'indemnité", "Droit du travail Sénégal")],
+ "employeur-obligations-declaration-annuelle-salaires": [(DD + "/fiches/obligations-employeur-declarations/", "Toutes les obligations de l'employeur, mois par mois", "Droit du travail Sénégal"), (SS + "/fiches/declaration-nominative-paiement-cotisations/", "Déclaration nominative et paiement des cotisations", "Sécurité sociale Sénégal"), (SS + "/fiches/immatriculation-employeur-affiliation-salaries/", "Immatriculation de l'employeur", "Sécurité sociale Sénégal")],
+ "salaires-moins-de-30-ans-contribution-forfaitaire": [(DD + "/fiches/contrat-de-travail-cdi-cdd-formalites/", "Contrat de travail : CDI, CDD, formalités", "Droit du travail Sénégal"), (SS + "/fiches/taux-cotisations-sociales-ipres-css-ipm/", "Taux des cotisations sociales", "Sécurité sociale Sénégal"), (DD + "/fiches/contrat-de-stage/", "Le contrat de stage", "Droit du travail Sénégal")],
+ "diaspora-senegalais-de-l-exterieur-impots": [(SS + "/fiches/senegalais-exterieur-etrangers-securite-sociale/", "Sénégalais de l'extérieur et sécurité sociale", "Sécurité sociale Sénégal"), (SS + "/fiches/remboursement-cotisations-retraite/", "Remboursement des cotisations retraite", "Sécurité sociale Sénégal")],
+ "independant-quel-regime-imposition": [(SS + "/fiches/travailleurs-independants-securite-sociale/", "Indépendants et sécurité sociale", "Sécurité sociale Sénégal"), (KJ + "/formations/creer-son-site-web-avec-ia", "Formation : créer son site web avec l'IA", "Keur Jàng")],
+ "professions-liberales-bnc-declaration-controlee": [(SS + "/fiches/travailleurs-independants-securite-sociale/", "Indépendants et sécurité sociale", "Sécurité sociale Sénégal")],
+ "contribution-globale-unique-cgu": [(SS + "/fiches/tres-petites-entreprises-mecanismes-simplifies/", "Très petites entreprises : mécanismes simplifiés", "Sécurité sociale Sénégal"), (SS + "/fiches/travailleurs-independants-securite-sociale/", "Indépendants et sécurité sociale", "Sécurité sociale Sénégal")],
+ "declaration-existence-ninea-obligations": [(SS + "/fiches/immatriculation-employeur-affiliation-salaries/", "Immatriculation de l'employeur à la sécurité sociale", "Sécurité sociale Sénégal"), (DD + "/fiches/embauche-travailleur-etranger/", "Embaucher un travailleur étranger", "Droit du travail Sénégal")],
+ "creer-une-societe-droits-d-enregistrement-statuts": [(SS + "/fiches/immatriculation-employeur-affiliation-salaries/", "Immatriculer l'entreprise à la sécurité sociale", "Sécurité sociale Sénégal"), (DD + "/fiches/contrat-de-travail-cdi-cdd-formalites/", "Embaucher : contrat et formalités", "Droit du travail Sénégal")],
+ "penalites-interets-de-retard": [(SS + "/fiches/majorations-retard-penalites-cotisations/", "Majorations de retard sur les cotisations", "Sécurité sociale Sénégal"), (SS + "/outils/calcul-majorations-de-retard/", "Calculer les majorations de cotisations", "Sécurité sociale Sénégal")],
+ "controle-fiscal-verification-delais": [(SS + "/fiches/controles-sanctions-fraude/", "Contrôles et sanctions en sécurité sociale", "Sécurité sociale Sénégal"), (SS + "/fiches/taxation-office-contestation/", "Taxation d'office et contestation", "Sécurité sociale Sénégal")],
+ "recours-reclamation-remise-gracieuse": [(SS + "/fiches/mise-en-demeure-contrainte-opposition/", "Mise en demeure, contrainte, opposition", "Sécurité sociale Sénégal"), (DD + "/fiches/conciliation-inspection-tribunal-du-travail/", "Conciliation et tribunal du travail", "Droit du travail Sénégal")],
+ "succession-donation-droits": [(DD + "/fiches/deces-salarie-droits-heritiers/", "Décès d'un salarié : droits des héritiers", "Droit du travail Sénégal"), (SS + "/fiches/pension-de-reversion-veuve-veuf/", "Pension de réversion", "Sécurité sociale Sénégal")],
+ "dividendes-interets-epargne-impot": [(KJ + "/formations/piloter-ia-organisation", "Formation : piloter l'IA dans son organisation", "Keur Jàng")],
+ "taxe-vehicules-de-societes-tvs": [(DD + "/fiches/indemnite-transport/", "L'indemnité de transport", "Droit du travail Sénégal")],
+ "economie-numerique-plateformes-etrangeres": [(KJ + "/formations/reseaux-sociaux-linkedin", "Formation : réseaux sociaux et LinkedIn", "Keur Jàng"), (KJ + "/formations/demarrer-avec-ia-generative", "Formation : démarrer avec l'IA générative", "Keur Jàng")],
+ "secteur-informel-nouveau-cgi": [(SS + "/fiches/travailleurs-independants-securite-sociale/", "Indépendants et sécurité sociale", "Sécurité sociale Sénégal"), (SS + "/fiches/tres-petites-entreprises-mecanismes-simplifies/", "Très petites entreprises", "Sécurité sociale Sénégal")],
+ "nouveau-cgi-ce-qui-change-pour-vous": [(DD + "/nouveau-code-du-travail-2026/", "Le nouveau Code du travail 2026", "Droit du travail Sénégal"), (SS + "/nouveau-code-securite-sociale-2026/", "Le nouveau Code de la sécurité sociale 2026", "Sécurité sociale Sénégal"), (KJ + "/certification-code-du-travail-2026", "Certification Code du travail 2026", "Keur Jàng")],
+}
+FRERES_OUTILS = {
+ "calcul-impot-sur-le-revenu-salaire": [(DD + "/outils/simulateur-salaire-net/", "Salaire net et coût employeur complet", "Droit du travail Sénégal"), (SS + "/outils/calcul-cotisations-sociales/", "Calcul des cotisations sociales", "Sécurité sociale Sénégal")],
+ "calcul-cfce-contribution-forfaitaire-employeurs": [(SS + "/outils/calcul-cotisations-sociales/", "Calcul des cotisations sociales", "Sécurité sociale Sénégal"), (DD + "/outils/simulateur-salaire-net/", "Coût employeur d'un salaire", "Droit du travail Sénégal")],
+ "calcul-impot-pension-retraite": [(SS + "/outils/droit-pension-retraite/", "Droit à pension de retraite", "Sécurité sociale Sénégal"), (DD + "/outils/calcul-indemnite-retraite/", "Indemnité de départ à la retraite", "Droit du travail Sénégal")],
+ "calcul-avantages-en-nature": [(SS + "/fiches/assiette-cotisations-salaire-soumis/", "Avantages en nature et cotisations", "Sécurité sociale Sénégal")],
+ "calcul-interets-de-retard-impots": [(SS + "/outils/calcul-majorations-de-retard/", "Majorations de retard sur les cotisations", "Sécurité sociale Sénégal")],
+ "calcul-delais-controle-et-recours": [(DD + "/outils/lettres-disciplinaires/", "Générateur de lettres disciplinaires", "Droit du travail Sénégal")],
+}
+
+
+def freres_bloc(liste, chemin):
+    if not liste:
+        return ""
+    li = "".join('<li><a href="%s" rel="noopener"><strong>%s</strong><span>%s</span></a></li>' % (e(utm(u, "contenu", chemin)), e(t), e(site)) for u, t, site in liste)
+    return '<section class="freres"><h2>Sur nos sites frères</h2><ul>%s</ul></section>' % li
+
+
 # ----------------------------------------------------------------- fiches
 def carte_fiche(f):
     return '<a href="/fiches/%s/"><small>%s</small>%s</a>' % (f["slug"], THEME_NOM[f["theme"]], e(f["court"]))
@@ -241,6 +311,7 @@ def fiche_page(f):
     main += alertes(depuis) + "\n"
     main += '<section><h2 id="sources">Sources</h2><ul class="sources">%s</ul></section>\n' % sources
     main += '<section><h2>Voir aussi</h2><div class="voir">%s</div></section>\n' % voir
+    main += freres_bloc(FRERES.get(f["slug"]), chemin) + "\n"
     main += partage(f["h1"], chemin, depuis) + "\n" + avertissement() + "\n</article>\n"
     main += '<aside class="cote"><div class="cote-colle"><nav class="sommaire" aria-label="Sommaire"><b>Dans cette fiche</b><ol>%s</ol></nav>%s' % (sommaire, mini)
     main += '<div class="yoon-cote"><p class="yoon-sur">%sYoon RH</p><strong>Un registre du personnel exact avant chaque déclaration</strong><p class="yoon-cote-prix">30 jours d\'essai complet, sans carte</p><a class="yoon-btn" href="%s" rel="noopener">Créer mon espace %s</a></div>' % (YOON_LOGO, e(utm("https://yoonrh.com/gestion?espace=reel", "yoon-cote", chemin)), ICONES["fleche"])
@@ -350,6 +421,8 @@ def bloc_html(b):
     if b[0] == "table":
         return '<div class="table-defile"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
             "".join("<th>%s</th>" % e(h) for h in b[1]), "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % e(c) for c in r) for r in b[2]))
+    if b[0] == "ancien":
+        return '<details class="annot"><summary>%s Rédaction antérieure, pour mémoire</summary>%s</details>' % (ICONES["livre"], "".join(bloc_html(x) for x in b[1]))
     if b[0] == "annot":
         t = ANNOTS[b[1]]
         ls = [l.strip() for l in t.split("\n") if l.strip()]
@@ -368,13 +441,14 @@ def bloc_html(b):
 
 
 def article_html(a):
-    titre = "Article premier" if (a["num"], a["suf"]) == (1, "") else "Article " + lib(a)
+    titre = a["label"] if a.get("label") else ("Article premier" if (a["num"], a["suf"]) == (1, "") else "Article " + lib(a))
     sous = "".join('<p class="code-intertitre">%s</p>' % e(h) for h in a["avant"] if not niveau(h))
     meta = ""
     if a["refs"]:
         meta += '<p class="note-source">Rédaction issue de : %s</p>' % e(" ; ".join(a["refs"]))
     if a["modif"]:
-        meta += '<p class="note-source"><span class="etiquette etiquette-ok">%s</span> Texte du Journal officiel n° 7853 du 2 octobre 2025.</p>' % e(a["modif"])
+        src_mod = "Voir la page de veille fiscale." if "rectificative" in a["modif"] else "Texte du Journal officiel n° 7853 du 2 octobre 2025."
+        meta += '<p class="note-source"><span class="etiquette etiquette-ok">%s</span> %s</p>' % (e(a["modif"]), src_mod)
     lie = sorted([f for f in FICHES if a["id"] in REFS[f["slug"]]], key=lambda f: f["slug"])
     fiches = ('<p class="art-fiches">Expliqué dans : %s</p>' % ", ".join('<a href="/fiches/%s/">%s</a>' % (f["slug"], e(f["court"])) for f in lie[:4])) if lie else ""
     return '%s<section class="article-code" id="article-%s"><h3><a href="#article-%s">%s</a> <span>%s</span></h3>%s%s%s</section>' % (
@@ -418,7 +492,7 @@ def code_pages():
         sm(chemin, "0.6")
         for a in p["arts"]:
             texte = plain(" ".join(b[1] for b in a["blocs"] if b[0] == "p"))
-            code_idx.append({"t": "Article %s%s" % (lib(a), (" : " + a["titre"]) if a["titre"] else ""), "u": "%s#article-%s" % (chemin, a["id"]), "y": "article", "n": a["num"], "l": "CGI, " + p["nom"], "k": a["titre"] + " " + p["nom"], "r": texte[:400]})
+            code_idx.append({"t": ("%s %s%s" % ("" if a.get("label") else "Article", lib(a), (" : " + a["titre"]) if a["titre"] else "")).strip(), "u": "%s#article-%s" % (chemin, a["id"]), "y": "article", "n": a["num"], "l": "CGI, " + p["nom"], "k": a["titre"] + " " + p["nom"], "r": texte[:400]})
     with open(os.path.join(SORTIE, "assets", "code-index.js"), "w", encoding="utf-8") as fh:
         fh.write("window.SSN_CODE=" + json.dumps(code_idx, ensure_ascii=False, separators=(",", ":")) + ";")
 
@@ -472,7 +546,9 @@ JEU = [
  ("La TRIMF est un pourcentage du salaire.", False, "C'est un montant forfaitaire par tranche, de 900 à 36 000 FCFA par an (art. 282).", "trimf-taxe-representative-minimum-fiscal"),
  ("Une pension de retraite bénéficie de l'abattement de 30 % des salaires.", False, "Les pensions ont leur propre abattement de 40 %, au minimum 1 800 000 FCFA ; celui de 30 % ne s'applique pas (art. 164 et 168).", "pension-retraite-impot-sur-le-revenu"),
  ("Le loyer d'un appartement nu à usage d'habitation est soumis à la TVA.", False, "Les locations d'immeubles nus à usage d'habitation sont exonérées (art. 361).", "exonerations-de-tva-liste"),
- ("Un transfert de 1 000 000 FCFA par mobile money supporte 5 000 FCFA de taxe.", False, "La taxe de 0,5 % est plafonnée à 2 000 FCFA par transaction (art. 399).", "mobile-money-code-marchand-transferts-impots"),
+ ("La taxe de 0,5 % sur les transferts mobile money a été supprimée.", True, "La loi de finances rectificative pour 2026, mise en vigueur par décret le 19 novembre 2026, a abrogé les articles 395 à 399 ter.", "mobile-money-code-marchand-transferts-impots"),
+ ("Un particulier doit acheter chaque année une vignette pour sa voiture.", False, "La taxe annuelle sur les véhicules est représentée par 1 000 FCFA par hectolitre inclus dans la taxe sur les carburants (art. 444 et 549).", "vehicules-vignette-taxe-importation"),
+ ("Un paiement en espèces de 80 000 FCFA avec quittance est dispensé de timbre.", True, "La LFR 2026 a rétabli la dispense jusqu'à 100 000 FCFA (art. 516).", "timbre-quittances-paiement-especes"),
  ("Un consultant indépendant peut choisir la CGU s'il gagne moins de 50 millions.", False, "Les activités relevant des bénéfices non commerciaux sont exclues de la CGU (art. 136).", "independant-quel-regime-imposition"),
  ("Enregistrer les statuts d'une SARL au capital de 1 million coûte 10 000 FCFA de droit fixe.", True, "Droit fixe de 10 000 FCFA jusqu'à 100 millions de capital, sans apport en nature ni libération (art. 471).", "creer-une-societe-droits-d-enregistrement-statuts"),
  ("La taxe spécifique sur les tabacs est aujourd'hui de 100 %.", True, "La loi n° 2025-17 l'a portée de 70 % à 100 % (art. 434).", "alcool-tabac-taxes-specifiques-2025"),
@@ -517,6 +593,10 @@ def jeu_page():
 # ----------------------------------------------------------------- veille
 # (date ISO, date lisible, titre, texte, source, statut, lien interne)
 VEILLE = [
+ ("2026-11-25", "25 novembre 2026", "L'Assemblée nationale adopte une résolution sur le décret de mise en vigueur de la LFR 2026", "Après le rejet du projet le 3 novembre, les députés adoptent une résolution relative au décret du 19 novembre.", "Senego, 8 décembre 2026", "presse", "mobile-money-code-marchand-transferts-impots"),
+ ("2026-11-19", "19 novembre 2026", "La LFR 2026 mise en vigueur par décret : fin de la taxe sur les transferts", "Le décret n° 2026-2416 met en vigueur la loi de finances rectificative pour 2026 dans sa version initiale. Elle abroge la taxe de 0,5 % sur les transferts d'argent, remplace le prélèvement sur le code marchand par une contribution des opérateurs de 8 à 10 % de leur chiffre d'affaires, encadre l'impôt minimum forfaitaire entre un minimum et un plafond selon la taille de l'entreprise et rétablit la dispense de timbre des quittances jusqu'à 100 000 FCFA.", "Projet de LFR 2026 (vie-publique.sn) ; Senego", "lfr", "mobile-money-code-marchand-transferts-impots"),
+ ("2026-11-03", "3 novembre 2026", "Les députés rejettent le projet de loi de finances rectificative pour 2026", "Le projet déposé le 18 septembre 2026 est rejeté en séance plénière.", "Senego, 8 décembre 2026", "presse", "impot-sur-les-societes-imf-acomptes"),
+ ("2026-01-08", "8 janvier 2026", "Loi de finances pour 2026 publiée au Journal officiel", "La loi de finances pour 2026 (JO n° 7873, numéro spécial) reprend dans ses prévisions les mesures de la loi n° 2025-17. Nous n'y avons pas trouvé de nouvelle modification du CGI ; elle institue un droit de sortie sur les noix de cajou, perçu comme en matière de douane.", "Journal officiel n° 7873 du 8 janvier 2026", "jo", "alcool-tabac-taxes-specifiques-2025"),
  ("2026-12-12", "12 décembre 2026", "Création d'une Direction générale des Domaines, du Cadastre et des Affaires foncières", "Un décret du 4 décembre 2026 crée une direction générale distincte pour les domaines, le cadastre et le foncier. Les conséquences pour la contribution foncière et les droits d'enregistrement restent à préciser.", "Senegal7, 12 décembre 2026", "presse", "contribution-fonciere-impot-sur-les-proprietes"),
  ("2026-12-12", "12 décembre 2026", "La DGID détaille quelques mesures à la radio", "Talla Niang (DGID) évoque sur RFM la retenue de 10 % pour certains revenus des médecins et la formalisation de l'informel, avec tenue d'une comptabilité et obligations déclaratives. Ce sont des déclarations, pas un texte.", "Senego, 12 décembre 2026", "declaration", "professions-liberales-retenue-a-la-source"),
  ("2026-12-11", "11 décembre 2026", "Le ministère publie « ce qu'il faut retenir » du nouveau CGI", "Un Code unique de cinq livres, des allègements pour les salaires des moins de 30 ans et les petits paiements en espèces, un élargissement de l'assiette au numérique, au mobile money, aux jeux et aux professions libérales. Aucun taux détaillé.", "Note du ministère des Finances, rapportée par Le Soleil", "projet", "nouveau-cgi-ce-qui-change-pour-vous"),
@@ -559,6 +639,7 @@ def outils_pages():
         main += '<div class="conteneur page-simple">' + form
         main += (yoon_aside(chemin) if o["calc"] in ("ir", "cfce") else kj_aside(chemin))
         main += '<div class="prose"><h2>Ce qu\'il faut savoir</h2>%s<p><a class="lien-fleche" href="/fiches/%s/">Lire la fiche complète : %s %s</a></p><p class="avertissement">Base juridique : %s Estimation indicative, à jour au %s.</p></div>' % (autoliens(o["savoir"]), fiche["slug"], e(fiche["court"]), ICONES["fleche"], autoliens(e(o["base"])), MAJ)
+        main += freres_bloc(FRERES_OUTILS.get(o["slug"]), chemin)
         main += "<h2>Les autres calculateurs</h2><div class=\"cartes\">%s</div></div>" % autres
         jsonld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": o["h1"], "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "XOF"}, "description": o["desc"]}, fil_jsonld(fil)]
         page(chemin, o["title"], o["desc"], main, jsonld=jsonld)
@@ -593,9 +674,9 @@ def quiz_pages():
 MESURES = [
  ("Un Code unique, cinq livres", "Les dispositions fiscales de onze textes réunies dans un seul Code de cinq livres, dont un livre V consacré aux taxes parafiscales et aux régimes spécifiques. Toute disposition fiscale prise hors du Code serait nulle.", "Note du ministère des Finances", "nouveau-cgi-ce-qui-change-pour-vous"),
  ("Les salaires des moins de 30 ans hors de la CFCE", "Les rémunérations des travailleurs de moins de 30 ans seraient exclues de l'assiette de la contribution forfaitaire à la charge des employeurs, aujourd'hui de 3 %.", "Note du ministère des Finances", "salaires-moins-de-30-ans-contribution-forfaitaire"),
- ("Retour de la dispense de timbre jusqu'à 100 000 FCFA", "Les quittances jusqu'à 100 000 FCFA seraient dispensées de droit de timbre, alors que la loi n° 2025-17 avait étendu le 1 % à tous les paiements en espèces.", "Note du ministère des Finances", "timbre-quittances-paiement-especes"),
+ ("Retour de la dispense de timbre jusqu'à 100 000 FCFA", "Annoncée pour le nouveau Code, la dispense pour les quittances jusqu'à 100 000 FCFA est déjà rétablie par la loi de finances rectificative pour 2026, mise en vigueur par décret le 19 novembre 2026.", "Note du ministère des Finances ; LFR 2026", "timbre-quittances-paiement-especes"),
  ("Économie numérique et plateformes étrangères", "L'économie numérique et le commerce en ligne entrent dans l'élargissement de l'assiette ; selon la presse, les entreprises numériques non résidentes seraient imposées en cas de présence significative.", "Note du ministère des Finances ; Seneweb", "economie-numerique-plateformes-etrangeres"),
- ("Mobile money", "La monnaie électronique est visée ; selon la presse, le prélèvement sur les paiements marchands serait remplacé par une contribution sur le chiffre d'affaires des opérateurs. Paiement des impôts par mobile money facilité.", "Note du ministère des Finances ; Seneweb ; DGID", "mobile-money-code-marchand-transferts-impots"),
+ ("Mobile money", "La monnaie électronique est visée par la note du ministère. La LFR 2026 a déjà supprimé la taxe de 0,5 % sur les transferts et le code marchand et créé une contribution des opérateurs de 8 à 10 % de leur chiffre d'affaires. Paiement des impôts par mobile money facilité.", "Note du ministère des Finances ; LFR 2026", "mobile-money-code-marchand-transferts-impots"),
  ("Professions libérales et réglementées", "Davantage de retenues à la source ; selon la DGID, 10 % pour certains revenus des médecins exerçant dans plusieurs cliniques, avec déclaration annuelle maintenue.", "Note du ministère des Finances ; DGID", "professions-liberales-retenue-a-la-source"),
  ("Informel, agriculture, élevage", "Formalisation de l'informel, contribution globale agricole, neutralité de la TVA sur les aliments du bétail.", "Note du ministère des Finances ; DGID", "secteur-informel-nouveau-cgi"),
  ("Jeux, lutte, droits d'auteur", "Jeux de hasard y compris en ligne, lutte professionnelle, droits d'auteur et droits voisins dans l'assiette.", "Note du ministère des Finances", "jeux-de-hasard-lutte-droits-d-auteur"),
@@ -742,7 +823,7 @@ def pages_simples():
     simple("/methode-et-sources/", "Méthode et sources : comment nous vérifions chaque règle", "Méthode et sources", "Comment impotssenegal.com vérifie chaque règle fiscale : CGI en vigueur, loi n° 2025-17, note du ministère sur le nouveau CGI, niveaux de vérification.",
            "<p>Chaque règle publiée sur ce site renvoie à sa source. Nous distinguons toujours ce qui s'applique aujourd'hui de ce qui est seulement annoncé.</p>"
            "<h2>Nos sources</h2><ul><li><strong>Le Code général des impôts en vigueur</strong> : loi n° 2012-31 du 31 décembre 2012, dans l'édition annotée publiée par la DGID et mise à jour en janvier 2025. Nous en avons relevé les taux, seuils et délais article par article.</li>"
-           "<li><strong>La loi n° 2025-17 du 27 septembre 2025</strong> (JO n° 7853 du 2 octobre 2025), qui a modifié le CGI après cette édition : taxe sur les transferts d'argent, jeux de hasard, timbre, véhicules. Nous la connaissons par le tableau de la DGID et des analyses concordantes de cabinets ; elle est signalée comme telle.</li>"
+           "<li><strong>La loi n° 2025-17 du 27 septembre 2025</strong> (JO n° 7853 du 2 octobre 2025), qui a modifié le CGI après cette édition : taxe sur les transferts d'argent, jeux de hasard, timbre, alcool, tabac, véhicules. Nous avons lu son texte au Journal officiel.</li><li><strong>La loi de finances rectificative pour 2026</strong>, rejetée par l'Assemblée nationale puis mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026 : suppression de la taxe sur les transferts, contribution des opérateurs de monnaie électronique, impôt minimum forfaitaire, timbre des quittances. Nous avons lu le projet publié sur vie-publique.sn (articles 27 à 31).</li><li><strong>La loi de finances pour 2026</strong> (loi n° 2025-19 du 22 décembre 2025, JO n° 7873 du 8 janvier 2026) : nous n'y avons pas trouvé de modification du CGI ; elle crée un droit de sortie sur les noix de cajou, perçu comme en matière de douane.</li>"
            "<li><strong>Le projet de nouveau CGI</strong> : communiqué du Conseil des ministres du 10 décembre 2026 et note du ministère des Finances « Nouveau Code général des impôts (CGI) : ce qu'il faut retenir ». Le texte du projet n'est pas encore public.</li>"
            "<li><strong>Les déclarations de responsables</strong> de l'administration fiscale rapportées par la presse, toujours signalées comme telles.</li></ul>"
            "<h2>Les niveaux de vérification</h2><ul class=\"sources\"><li><span>Règle relevée dans le CGI en vigueur</span><span class=\"etiquette etiquette-ok\">CGI en vigueur, article relevé</span></li><li><span>Règle d'une loi publiée lue à travers des sources concordantes</span><span class=\"etiquette etiquette-attente\">Loi publiée, sources concordantes</span></li><li><span>Mesure annoncée, pas encore votée</span><span class=\"etiquette etiquette-attente\">Projet : pas encore en vigueur</span></li><li><span>Information de presse sans source officielle</span><span class=\"etiquette etiquette-attente\">Presse, à confirmer</span></li></ul>"
@@ -754,7 +835,7 @@ def pages_simples():
            "<p>Il est édité par <strong>Aurélien Mizeret</strong>, consultant et formateur, qui accompagne depuis plus de dix ans les professionnels des ressources humaines, en France, en Belgique et en Afrique de l'Ouest. Il dirige aussi <a href=\"%s\" rel=\"noopener\">Keur Jàng</a>, plateforme de formations à distance pour le Sénégal et l'Afrique de l'Ouest, et <a href=\"%s\" rel=\"noopener\">Yoon RH</a>, logiciel RH pensé pour le Code du travail 2026.</p>"
            "<h2>Notre engagement</h2><ul><li>Une information gratuite, accessible sans inscription.</li><li>Chaque règle reliée à son article et à sa source.</li><li>Ce qui s'applique séparé de ce qui est seulement annoncé.</li><li>Une indépendance totale vis-à-vis de l'administration fiscale.</li></ul>" % (e(utm("https://droitdutravailsenegal.com/", "qui", "qui")), e(utm("https://securitesocialesenegal.com/", "qui", "qui")), e(utm("https://keur-jang.com/", "qui", "qui")), e(utm("https://yoonrh.com/", "qui", "qui"))))
     simple("/mises-a-jour/", "Mises à jour du site", "Mises à jour", "Journal des mises à jour de impotssenegal.com.",
-           "<h2>14 décembre 2026</h2><ul><li>Ouverture du site : %d fiches pratiques, %d calculateurs, %d quiz.</li><li>Publication du texte intégral du CGI en vigueur (%d articles), à jour de la loi n° 2025-17, avec les textes d'application reproduits par la DGID.</li><li>Publication des %d chiffres clés du CGI en vigueur.</li><li>Modèles de lettres (recours hiérarchique, remise gracieuse, restitution, quitus), jeu « Droit ou mythe ? » et veille fiscale.</li><li>Synthèse des mesures annoncées du nouveau CGI et page de suivi du projet de loi.</li></ul>" % (len(FICHES), len(OUTILS), len(QUIZ), len(ARTS), len(REPERES)))
+           "<h2>14 décembre 2026</h2><ul><li>Ouverture du site : %d fiches pratiques, %d calculateurs, %d quiz.</li><li>Publication du texte intégral du CGI en vigueur (%d articles), à jour de la loi n° 2025-17, avec les textes d'application reproduits par la DGID.</li><li>Publication des %d chiffres clés du CGI en vigueur.</li><li>Modèles de lettres (recours hiérarchique, remise gracieuse, restitution, quitus), jeu « Droit ou mythe ? » et veille fiscale.</li><li>Synthèse des mesures annoncées du nouveau CGI et page de suivi du projet de loi.</li><li>Prise en compte de la loi de finances rectificative pour 2026 (décret du 19 novembre 2026) : fin de la taxe sur les transferts d'argent et du prélèvement code marchand, contribution des opérateurs de monnaie électronique, impôt minimum forfaitaire, dispense de timbre jusqu'à 100 000 FCFA.</li><li>Tableaux du Code reconstitués d'après le PDF de la DGID (train de vie, usufruit, licences, liste des médicaments exonérés) ; fiche véhicules corrigée : la taxe annuelle sur les véhicules est perçue sur le carburant.</li><li>Liens vers les sites frères : droit du travail, sécurité sociale, Keur Jàng et Yoon RH.</li></ul>" % (len(FICHES), len(OUTILS), len(QUIZ), len(ARTS), len(REPERES)))
     simple("/mentions-legales/", "Mentions légales et confidentialité", "Mentions légales et confidentialité", "Mentions légales, données personnelles et cookies de impotssenegal.com.",
            "<h2>Éditeur</h2><p>Aurélien Mizeret, consultant et formateur, Rue du Nord 25 boîte E, 7500 Tournai (Belgique), numéro d'entreprise 1004.769.352. Contact : <a href=\"mailto:hello@aurelienmizeret.com\">hello@aurelienmizeret.com</a>. Directeur de la publication : Aurélien Mizeret.</p>"
            "<h2>Hébergement</h2><p>Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.</p>"

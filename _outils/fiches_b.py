@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Fiches : petites entreprises, entreprises et TVA, immobilier, contrôle et recours."""
-from sources_def import CGI, L2025, MEFP, TN, CI2025
+from sources_def import LFR26, CGI, L2025, MEFP, TN, CI2025
 DGCAF = ("Senegal7, 12 décembre 2026 : décret du 4 décembre 2026 portant création de la Direction générale des Domaines, du Cadastre et des Affaires foncières", "presse")
 from fiches_a import projet
 
@@ -97,10 +97,10 @@ dict(
 slug="impot-sur-les-societes-imf-acomptes", theme="entreprises-et-tva",
 court="IS, minimum forfaitaire et acomptes",
 h1="Impôt sur les sociétés : taux de 30 %, impôt minimum forfaitaire et acomptes",
-title="Impôt sur les sociétés Sénégal : 30 %, IMF 0,5 %, acomptes février et avril, solde 15 juin",
-desc="L'impôt sur les sociétés au Sénégal : 30 % du bénéfice, impôt minimum forfaitaire de 0,5 % du chiffre d'affaires plafonné à 5 millions, acomptes et solde, report des déficits sur trois exercices.",
+title="Impôt sur les sociétés Sénégal : 30 %, IMF 0,5 % avec minimum et plafond (LFR 2026), acomptes, solde 15 juin",
+desc="L'impôt sur les sociétés au Sénégal : 30 % du bénéfice, impôt minimum forfaitaire de 0,5 % du chiffre d'affaires avec un minimum et un plafond selon la taille (LFR 2026), acomptes et solde, report des déficits sur trois exercices.",
 arts="CGI, art. 16, 36, 39, 40 et 214", statut="ok",
-essentiel="Le bénéfice des sociétés est imposé à 30 % (art. 36). Même en perte, la société paie un impôt minimum forfaitaire de 0,5 % du chiffre d'affaires hors taxes de l'année précédente, plafonné à 5 millions de FCFA, dont les entreprises nouvelles hors grandes entreprises sont exonérées trois ans (art. 39 et 40). L'impôt se paie en deux acomptes d'un tiers, en février et au plus tard le 30 avril, puis le solde au plus tard le 15 juin (art. 214).",
+essentiel="Le bénéfice des sociétés est imposé à 30 % (art. 36). Même en perte, la société paie un impôt minimum forfaitaire de 0,5 % du chiffre d'affaires hors taxes de l'année précédente, compris depuis la LFR 2026 entre un minimum et un plafond qui dépendent de sa taille (de 250 000 à 10 000 000 FCFA), dont les entreprises nouvelles hors grandes entreprises sont exonérées trois ans (art. 39 et 40). L'impôt se paie en deux acomptes d'un tiers, en février et au plus tard le 30 avril, puis le solde au plus tard le 15 juin (art. 214).",
 corps="""
 <h2 id="taux">Le taux et le bénéfice</h2>
 <ul>
@@ -111,7 +111,8 @@ corps="""
 
 <h2 id="imf">L'impôt minimum forfaitaire (IMF)</h2>
 <ul>
-<li><strong>0,5 %</strong> du chiffre d'affaires hors taxes de l'année précédente, plafonné à <strong>5 000 000 FCFA</strong> (art. 40).</li>
+<li><strong>0,5 %</strong> du chiffre d'affaires hors taxes de l'année précédente (art. 40).</li>
+<li>Depuis la loi de finances rectificative pour 2026 (mise en vigueur par décret le 19 novembre 2026), le montant est encadré selon le service fiscal dont relève l'entreprise : entre <strong>1 000 000 et 10 000 000 FCFA</strong> pour les grandes entreprises, entre <strong>500 000 et 5 000 000 FCFA</strong> pour les moyennes entreprises, entre <strong>250 000 et 5 000 000 FCFA</strong> pour les autres services fiscaux (art. 40, réécrit par l'article 28 de la LFR 2026). Auparavant, l'IMF était seulement plafonné à 5 000 000 FCFA, sans minimum.</li>
 <li>Les entreprises nouvelles qui ne relèvent pas du service des grandes entreprises en sont exonérées pendant trois ans (art. 39).</li>
 </ul>
 
@@ -132,10 +133,10 @@ corps="""
 """ + projet("<p>La note du ministère des Finances n'annonce pas de changement du taux de l'impôt sur les sociétés. Elle annonce des avantages pour les secteurs stratégiques et l'industrie pharmaceutique, un crédit d'impôt recherche et développement et un régime de recyclage d'actifs. Voir la <a href=\"/fiches/investissement-avantages-fiscaux/\">fiche investissement</a>.</p>"),
 faq=[
 ("Quel est le taux de l'impôt sur les sociétés au Sénégal ?", "30 % du bénéfice imposable (CGI, art. 36)."),
-("Une société en perte paie-t-elle un impôt ?", "Oui, l'impôt minimum forfaitaire : 0,5 % du chiffre d'affaires hors taxes de l'année précédente, plafonné à 5 millions de FCFA (art. 40), sauf exonération de trois ans pour les entreprises nouvelles hors grandes entreprises (art. 39)."),
+("Une société en perte paie-t-elle un impôt ?", "Oui, l'impôt minimum forfaitaire : 0,5 % du chiffre d'affaires hors taxes de l'année précédente, avec depuis la LFR 2026 un minimum de 250 000 à 1 000 000 FCFA et un plafond de 5 000 000 ou 10 000 000 FCFA selon la taille de l'entreprise (art. 40), sauf exonération de trois ans pour les entreprises nouvelles hors grandes entreprises (art. 39)."),
 ("Quand payer le solde de l'impôt sur les sociétés ?", "Au plus tard le 15 juin (art. 214)."),
 ],
-sources=[CGI("art. 7, 16, 36, 39, 40, 173, 203 et 214"), MEFP],
+sources=[CGI("art. 7, 16, 36, 39, 40, 173, 203 et 214"), LFR26, MEFP],
 voir=["tva-taux-declaration-facture-electronique", "investissement-avantages-fiscaux", "penalites-interets-de-retard"],
 ),
 

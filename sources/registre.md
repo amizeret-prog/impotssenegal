@@ -100,3 +100,10 @@ Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour 
 - CGF : tarif de l'article 78 (1/12, 1,5/12, 2/12, minimum 30 000). Lecture retenue : fraction appliquée à tout le loyer annuel.
 - Avantages en nature : arrêté n° 012914 du 31 juillet 2013 (annotation de l'article 166).
 - Fiches nouvelles : chaque chiffre relu sur l'article cité (contrôle automatisé des montants et taux, puis revue manuelle des écarts : nombres écrits en toutes lettres, anciens taux, renvois à d'autres articles).
+
+## Mise à jour du 14 décembre 2026 (après-midi)
+
+- LFR 2026 : projet de loi de finances rectificative pour 2026, vie-publique.sn (document 14075), art. 27 (abrogation des art. 395 à 399 ter), 28 (art. 40, IMF : 0,5 % ; 1 à 10 M grandes entreprises, 0,5 à 5 M moyennes, 0,25 à 5 M autres), 29 (art. 220 ter, contribution de solidarité économique des opérateurs : 8 % / 9 % / 10 %, seuils 150 et 300 milliards), 30 (art. 516, timbre des quittances : dispense de 0 à 100 000, 1 % du total au-delà, 200 FCFA pour les dépôts). Statut : rejet par l'Assemblée le 3 novembre 2026, décret n° 2026-2416 du 19 novembre 2026 (Senego, 8 décembre 2026). Texte lu via WebFetch (citations courtes) ; PDF demandé à l'utilisateur pour archive.
+- LFI 2026 : JO n° 7873 du 8 janvier 2026 (numéro spécial) ; aucune modification du CGI relevée dans la partie lue.
+- Tableaux reconstitués avec pdfplumber sur le PDF DGID : art. 169 (p. 80), art. 468 (p. 229), annexe II (p. 155), annexe I (p. 215 à 219, 145 lignes, `_outils/annexe1.json`).
+- Correction : la taxe annuelle sur les véhicules (art. 549) est représentée par 1 000 FCFA par hectolitre de la taxe sur les produits pétroliers (art. 444) ; le barème 50 000 / 100 000 / 200 000 est celui de la taxe spéciale sur les voitures des sociétés (art. 551).

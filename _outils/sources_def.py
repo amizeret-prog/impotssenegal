@@ -7,11 +7,14 @@ MEFP = ("Note du ministère des Finances « Nouveau Code général des impôts (
 CM = ("Communiqué du Conseil des ministres du 10 décembre 2026 : adoption du projet de loi portant Code général des impôts", "officiel")
 TN = ("Déclarations de Talla Niang (DGID) sur RFM, rapportées par Senego le 12 décembre 2026", "declaration")
 SENEWEB = ("Seneweb, « Ce que change le nouveau Code des impôts… », 12 décembre 2026 (mesures présentées sans source précise)", "presse")
+LFR26 = ("Loi de finances rectificative pour 2026 : projet déposé le 18 septembre 2026 (texte publié sur vie-publique.sn, art. 27 à 31), rejeté par l'Assemblée nationale le 3 novembre 2026 et mis en vigueur dans sa version initiale par le décret n° 2026-2416 du 19 novembre 2026", "lfr")
+SENEGO_LFR = ("Senego, 8 décembre 2026 : rejet de la LFR 2026 le 3 novembre, décret n° 2026-2416 du 19 novembre, résolution de l'Assemblée du 25 novembre", "presse")
 CI2025 = ("Loi n° 2025-16 du 27 septembre 2025 portant Code des investissements, d'après Deloitte Société d'Avocats", "l2025")
 
 STATUT_SRC = {
     "cgi": ("ok", "CGI en vigueur, article relevé"),
     "officiel": ("ok", "Source officielle"),
+    "lfr": ("ok", "En vigueur par décret ; texte du projet lu"),
     "jo": ("ok", "Texte publié au Journal officiel, lu"),
     "l2025": ("attente", "Loi publiée, lue à travers des sources concordantes"),
     "projet": ("attente", "Projet : pas encore en vigueur"),
