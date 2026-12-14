@@ -1,10 +1,17 @@
 # -*- coding: utf-8 -*-
 """Fiches : réforme 2026, particuliers et salariés, employeurs."""
-from sources_def import CGI, L2025, MEFP, CM, TN, SENEWEB
+from sources_def import CGI, L2025, MEFP, CM, TN, SENEWEB, LFR26, SENEGO_LFR
 
 
 def projet(html):
     return '<div class="encart-projet"><p class="encart-projet-sur">Projet de nouveau CGI · pas encore en vigueur</p>%s</div>' % html
+
+
+STATUT_LFR = ("<p>L'Assemblée nationale a rejeté le projet de loi de finances rectificative pour 2026 le 3 novembre 2026. "
+              "Le président de la République l'a mis en vigueur dans sa version initiale par le décret n° 2026-2416 du 19 novembre 2026, "
+              "et l'Assemblée a adopté le 25 novembre une résolution relative à ce décret. Le texte que nous avons lu est celui du projet déposé : "
+              "il ne fixe pas de date d'application propre à chaque mesure fiscale, et nous n'avons pas lu le décret lui-même, dont la portée nous est connue par la presse. "
+              "Nous suivons ce dossier sur la <a href=\"/veille-fiscale/\">page de veille</a>.</p>")
 
 
 FICHES = [
@@ -36,7 +43,7 @@ corps="""
 <p>Pour donner un ordre de grandeur, le Code du travail de 2026 a été adopté par l'Assemblée le 18 août 2026, promulgué le 3 septembre et publié au Journal officiel le 17 septembre. Chaque texte suit toutefois son propre calendrier : nous ne pouvons pas prédire celui du CGI.</p>
 
 <h2 id="en-attendant">Ce qui s'applique en attendant</h2>
-<p>Tant que la nouvelle loi n'est pas publiée, le Code général des impôts issu de la loi n° 2012-31 du 31 décembre 2012 reste la référence, avec ses modifications successives, dont la loi n° 2025-17 du 27 septembre 2025 (taxe sur les transferts d'argent, jeux de hasard, timbre). Toutes les fiches de ce site présentent d'abord ce droit en vigueur, puis, dans un encadré distinct, ce que le projet annonce. Une loi de finances ou une autre loi peut toutefois modifier certains taux ou délais avant l'entrée en vigueur du nouveau Code : chaque fiche porte sa date de mise à jour.</p>
+<p>Tant que la nouvelle loi n'est pas publiée, le Code général des impôts issu de la loi n° 2012-31 du 31 décembre 2012 reste la référence, avec ses modifications successives, dont la loi n° 2025-17 du 27 septembre 2025 (jeux de hasard, timbre, taxe sur les transferts d'argent, cette dernière abrogée depuis par la loi de finances rectificative pour 2026) et cette loi de finances rectificative, mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026. Toutes les fiches de ce site présentent d'abord ce droit en vigueur, puis, dans un encadré distinct, ce que le projet annonce. Une loi de finances ou une autre loi peut toutefois modifier certains taux ou délais avant l'entrée en vigueur du nouveau Code : chaque fiche porte sa date de mise à jour.</p>
 
 <h2 id="ce-que-nous-ferons">Ce que ce site fera à chaque étape</h2>
 <ul>
@@ -197,47 +204,58 @@ voir=["retenues-a-la-source-prestataires-loyers", "impot-sur-le-revenu-bareme-pa
 
 dict(
 slug="mobile-money-code-marchand-transferts-impots", theme="reforme-2026",
-court="Mobile money et code marchand",
-h1="Mobile money : taxe sur les transferts, prélèvement code marchand et nouveau CGI",
-title="Taxe mobile money Sénégal : transferts 0,5 %, code marchand, nouveau CGI 2026",
-desc="Taxe sur les transferts d'argent de 0,5 % plafonnée à 2 000 FCFA, prélèvement de 0,5 % sur les paiements reçus par code marchand : ce que la loi de 2025 impose, et ce que le nouveau CGI changerait.",
-arts="CGI, art. 220 ter et 395 à 399 ter (loi n° 2025-17) ; projet de nouveau CGI", statut="projet",
-essentiel="Depuis la loi n° 2025-17 publiée le 2 octobre 2025, les transferts d'argent supportent une taxe de 0,5 % plafonnée à 2 000 FCFA par transaction, avec de nombreuses exonérations (retraits ne dépassant pas 20 000 FCFA en vingt-quatre heures, salaires, virements bancaires). Les commerçants payés par code marchand subissent un prélèvement de 0,5 %. Le nouveau CGI supprimerait ce prélèvement sur les paiements marchands et le remplacerait par une contribution assise sur le chiffre d'affaires des opérateurs, selon la presse.",
+court="Mobile money : la taxe de 0,5 % supprimée",
+h1="Mobile money : la taxe de 0,5 % sur les transferts et le prélèvement code marchand sont supprimés",
+title="Taxe mobile money Sénégal supprimée : fin des 0,5 %, contribution des opérateurs de 8 à 10 % (LFR 2026)",
+desc="La loi de finances rectificative 2026 abroge la taxe de 0,5 % sur les transferts d'argent et remplace le prélèvement de 0,5 % sur les paiements par code marchand par une contribution de 8 à 10 % du chiffre d'affaires des opérateurs. Historique et réserves.",
+arts="LFR 2026, art. 27 et 29 ; CGI, art. 220 ter et 395 à 399 ter", statut="ok",
+essentiel="La loi de finances rectificative pour 2026 (LFR 2026), mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026, abroge les articles 395 à 399 ter du CGI, c'est-à-dire la taxe de 0,5 % sur les transferts d'argent (art. 27). Elle réécrit l'article 220 ter : le prélèvement de 0,5 % sur les paiements par code marchand n'y figure plus, et une contribution de solidarité économique des opérateurs de monnaie électronique le remplace, à 8 %, 9 % puis 10 % de leur chiffre d'affaires, non déductible de l'impôt sur les sociétés (art. 29). L'usager n'est plus taxé directement sur chaque opération. Le texte lu ne fixe pas de date d'application propre à ces articles : la date exacte à partir de laquelle la taxe cesse de s'appliquer est à confirmer auprès de la DGID.",
 corps="""
-<h2 id="tta">La taxe sur les transferts d'argent (TTA)</h2>
-<p>Créée par la loi n° 2025-17, la TTA s'applique aux transferts électroniques, mobiles, postaux et bancaires et aux paiements par carte (CGI, art. 395 à 399 ter, dans leur rédaction issue de cette loi) :</p>
+<h2 id="ce-qui-change">Ce qui change pour vous</h2>
 <ul>
-<li><strong>Taux</strong> : 0,5 % de la somme transférée, plafonné à <strong>2 000 FCFA</strong> par transaction.</li>
-<li><strong>Exonérations</strong> : dépôts d'espèces, retraits d'espèces ne dépassant pas 20 000 FCFA en vingt-quatre heures, virements bancaires, transferts de salaires et de bourses, virements et transferts effectués par l'État et les collectivités territoriales ou pour leur compte, transferts de fonds au sein du réseau de distribution et de leurs partenaires (art. 397, issu de la loi n° 2025-17).</li>
-<li><strong>Base</strong> : la somme transférée ; la commission payée à l'envoi ou au retrait n'en fait pas partie (art. 398).</li>
-<li><strong>Collecte</strong> : par l'opérateur, sur chaque opération. La taxe est exigible le mois qui suit l'opération et se reverse selon les mêmes règles que la TVA (art. 399 bis et 399 ter).</li>
+<li><strong>Transferts d'argent</strong> : la taxe de 0,5 % plafonnée à 2 000 FCFA par transaction, créée par la loi n° 2025-17, est abrogée. Les articles 395, 396, 397, 398, 399, 399 bis et 399 ter du CGI disparaissent (LFR 2026, art. 27).</li>
+<li><strong>Paiements par code marchand</strong> : l'article 220 ter est réécrit (LFR 2026, art. 29). Le prélèvement de 0,5 % sur les sommes reçues par les commerçants ne figure plus dans la nouvelle rédaction, qui institue à la place une contribution à la charge des opérateurs.</li>
+<li><strong>Frais de service</strong> : la suppression de la taxe ne baisse pas automatiquement les commissions des opérateurs. Le texte ne dit rien sur la répercussion de la contribution sur les tarifs.</li>
 </ul>
-<p>Exemple : un envoi de 100 000 FCFA supporte 500 FCFA de taxe ; un envoi de 1 000 000 FCFA supporte 2 000 FCFA, pas 5 000, grâce au plafond.</p>
 
-<h2 id="code-marchand">Le prélèvement sur les paiements par code marchand</h2>
-<p>Les commerçants qui encaissent leurs ventes par un code marchand auprès d'un opérateur de transfert d'argent subissent un prélèvement de <strong>0,5 %</strong> sur les paiements reçus, retenu par l'opérateur et reversé dans les quinze premiers jours du mois suivant (art. 220 ter, issu de la loi n° 2025-17).</p>
-
-<h2 id="ce-que-le-projet-annonce">Ce que le projet annonce</h2>
-""" + projet("""<ul>
-<li>La monnaie électronique figure parmi les secteurs dont l'imposition doit être revue (note du ministère des Finances).</li>
-<li>Selon Seneweb, le prélèvement sur les paiements marchands serait supprimé et remplacé par une contribution sur le chiffre d'affaires des opérateurs. Aucun taux n'est donné et l'article ne cite pas sa source : à confirmer sur le texte.</li>
-<li>Le paiement des impôts par mobile money serait facilité.</li>
-</ul>
-<p>Le projet ne mentionne pas, dans ce qui est publié, de changement de la taxe sur les transferts d'argent elle-même.</p>""") + """
-
-<h2 id="ce-qu-il-faut-faire">Pour un commerçant, en pratique</h2>
+<h2 id="historique">L'historique en trois temps</h2>
 <ul>
-<li>Le prélèvement de 0,5 % est retenu par l'opérateur : vous n'avez pas de déclaration à faire (CGI, art. 220 ter), mais il réduit la marge sur chaque vente encaissée par code marchand. La loi ne précise pas s'il peut s'imputer sur votre impôt sur le revenu ou sur les sociétés ; si vous êtes à la CGU, il est définitivement acquis au Trésor (art. 137). Demandez à la DGID ou à votre conseil s'il est imputable dans votre cas.</li>
-<li>Gardez les relevés de l'opérateur : ils montrent les sommes prélevées.</li>
+<li><strong>Avant octobre 2025</strong> : pas de taxe sur les transferts d'argent ni de prélèvement sur les paiements par code marchand.</li>
+<li><strong>Depuis la loi n° 2025-17 (Journal officiel du 2 octobre 2025)</strong> : taxe de 0,5 % sur chaque transfert, plafonnée à 2 000 FCFA, avec des exonérations (dépôts d'espèces, retraits ne dépassant pas 20 000 FCFA en vingt-quatre heures, virements bancaires, transferts de salaires et de bourses), et prélèvement de 0,5 % sur les paiements reçus par code marchand (art. 395 à 399 ter et 220 ter, dans leur rédaction de 2025).</li>
+<li><strong>LFR 2026, mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026</strong> : abrogation de la taxe sur les transferts (art. 27) et contribution des opérateurs à la place du prélèvement code marchand (art. 29).</li>
 </ul>
-""",
+<p>Le texte abrogé reste consultable dans <a href="/code-general-des-impots/livre-2-titre-1-chapitre-2-taxe-sur-les-transferts-d-argent/">notre CGI article par article</a>, avec la mention de son abrogation.</p>
+
+<h2 id="contribution">La contribution de solidarité économique des opérateurs (art. 220 ter)</h2>
+<ul>
+<li><strong>Qui paie</strong> : tout opérateur de transfert d'argent ou de monnaie électronique qui effectue des opérations de transfert ou de paiement en monnaie électronique à partir ou à destination du Sénégal.</li>
+<li><strong>Base</strong> : la valeur ou le revenu dû sur toute prestation liée à l'activité de transfert d'argent ou de paiement en monnaie électronique. Le texte présente la contribution comme assise sur le chiffre d'affaires de l'opérateur.</li>
+<li><strong>Barème progressif par tranches</strong> : 8 % jusqu'à 150 000 000 000 FCFA, 9 % de 150 000 000 001 à 300 000 000 000 FCFA, 10 % au-delà. Le texte parle d'un barème progressif tenant compte de ces tranches, ce qui suggère un taux marginal par tranche, sans le préciser davantage.</li>
+<li><strong>Déduction</strong> : la contribution n'est pas déductible de l'impôt sur les sociétés.</li>
+<li><strong>Paiement</strong> : trois acomptes, chacun égal au quart du montant global dû au titre des opérations de l'année précédente, dans les quinze premiers jours de juin, de septembre et de décembre, puis le solde dans les quinze premiers jours de mars, sur la base des opérations du dernier exercice clos.</li>
+<li><strong>Contrôle et contentieux</strong> : mêmes conditions et mêmes garanties qu'en matière de taxes indirectes.</li>
+</ul>
+
+<h2 id="pour-un-commercant">Pour un commerçant payé par code marchand</h2>
+<p>La nouvelle rédaction de l'article 220 ter ne prévoit plus de retenue de 0,5 % sur les paiements que vous recevez : l'assujetti est l'opérateur. Vérifiez sur vos relevés à partir de quelle date l'opérateur a cessé de prélever, puisque le texte lu ne la fixe pas. Si un prélèvement a été opéré après l'entrée en application de l'abrogation, demandez des explications à l'opérateur et, au besoin, à la DGID. Les commissions commerciales de l'opérateur ne sont pas concernées par cette suppression.</p>
+
+<h2 id="statut">Le statut du texte et ce que nous ne savons pas</h2>
+""" + STATUT_LFR + """
+<ul>
+<li><strong>Date d'effet</strong> : les articles 27 et 29 que nous avons lus ne contiennent pas de date d'application. Nous ne pouvons donc pas affirmer que la taxe a cessé de s'appliquer le 19 novembre 2026 plutôt qu'à une autre date.</li>
+<li><strong>Portée du décret</strong> : le décret n° 2026-2416 n'a pas été lu par nous. Qu'il mette en vigueur le texte dans sa version initiale, avec les articles 27 et 29 inclus, nous est connu par la presse (Senego).</li>
+<li><strong>Première échéance de la contribution</strong> : le texte indique les dates des acomptes et du solde, mais pas comment s'applique le premier exercice, puisque les acomptes se calculent sur les opérations de l'année précédente.</li>
+</ul>
+""" + projet("<p>La note du ministère des Finances sur le nouveau Code général des impôts cite aussi la monnaie électronique et le paiement des impôts par mobile money. Le texte du nouveau Code n'est pas public : nous ne savons pas s'il reprendra tel quel le régime de la LFR 2026.</p>"),
 faq=[
-("Quel est le montant maximum de la taxe sur un transfert ?", "2 000 FCFA par transaction : la taxe est de 0,5 % du montant, plafonnée à 2 000 FCFA (loi n° 2025-17)."),
-("Les retraits sont-ils taxés ?", "Les retraits d'espèces ne dépassant pas 20 000 FCFA en vingt-quatre heures sont exonérés, de même que les dépôts d'espèces, les virements bancaires et les transferts de salaires et de bourses."),
-("Le prélèvement code marchand va-t-il disparaître ?", "C'est ce qu'annonce la presse au sujet du nouveau CGI, qui le remplacerait par une contribution des opérateurs. Tant que le nouveau Code n'est pas publié et en vigueur, le prélèvement de 0,5 % reste dû."),
+("La taxe de 0,5 % sur les transferts par Wave ou Orange Money existe-t-elle encore ?", "Non, selon la LFR 2026, dont l'article 27 abroge les articles 395 à 399 ter du CGI, et que le décret n° 2026-2416 du 19 novembre 2026 met en vigueur. La date précise à partir de laquelle la taxe n'est plus prélevée ne figure pas dans le texte lu : vérifiez auprès de la DGID ou de votre opérateur."),
+("Le prélèvement de 0,5 % sur les paiements par code marchand existe-t-il encore ?", "La nouvelle rédaction de l'article 220 ter, issue de l'article 29 de la LFR 2026, ne le reprend pas : elle institue une contribution à la charge des opérateurs de monnaie électronique."),
+("Qui paie à la place, et combien ?", "Les opérateurs de transfert d'argent ou de monnaie électronique, par une contribution progressive de 8 % jusqu'à 150 milliards de FCFA, 9 % de 150 à 300 milliards et 10 % au-delà, assise sur leur chiffre d'affaires et non déductible de l'impôt sur les sociétés (art. 220 ter)."),
+("Qu'est-ce qui s'appliquait avant ?", "D'octobre 2025 à novembre 2026, la loi n° 2025-17 taxait chaque transfert à 0,5 %, plafonné à 2 000 FCFA, et prélevait 0,5 % sur les paiements par code marchand."),
+("Mes frais de transfert vont-ils baisser ?", "Pas forcément : la taxe supprimée est distincte des commissions des opérateurs, qui fixent leurs tarifs. Le texte ne dit pas si la contribution sera répercutée."),
 ],
-sources=[L2025, MEFP, SENEWEB, TN],
-voir=["secteur-informel-nouveau-cgi", "timbre-quittances-paiement-especes", "nouveau-cgi-ce-qui-change-pour-vous"],
+sources=[LFR26, SENEGO_LFR, L2025, MEFP],
+voir=["timbre-quittances-paiement-especes", "diaspora-senegalais-de-l-exterieur-impots", "nouveau-cgi-ce-qui-change-pour-vous"],
 ),
 
 dict(
@@ -483,7 +501,7 @@ corps="""
 """ + projet("<p>La note du ministère des Finances annonce la <strong>dispense de droit de timbre pour les quittances jusqu'à 100 000 FCFA</strong>, au titre des mesures en faveur des populations. Ce serait un retour au seuil supprimé en 2025. Le traitement des paiements au-delà de 100 000 FCFA n'est pas précisé.</p>") + """
 
 <h2 id="eviter">Comment éviter le timbre</h2>
-<p>Le droit porte sur les paiements en espèces. Un règlement par virement, chèque ou mobile money n'est pas un paiement en espèces, mais d'autres taxes peuvent alors s'appliquer, comme la taxe sur les transferts d'argent de 0,5 % plafonnée à 2 000 FCFA.</p>
+<p>Le droit porte sur les paiements en espèces. Un règlement par virement, chèque ou mobile money n'est pas un paiement en espèces, mais d'autres impôts peuvent alors s'appliquer. La taxe de 0,5 % sur les transferts d'argent, créée en 2025, a été abrogée par la loi de finances rectificative pour 2026 (art. 27).</p>
 """,
 faq=[
 ("Le timbre s'applique-t-il aux petits paiements en espèces ?", "Oui, depuis la loi n° 2025-17 : le seuil de 100 000 FCFA a été supprimé et le taux de 1 % s'applique au montant total du paiement en espèces, sauf pour des achats de produits limitativement énumérés par arrêté."),

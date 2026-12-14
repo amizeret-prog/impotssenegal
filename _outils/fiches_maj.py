@@ -2,48 +2,60 @@
 """Mises à jour du 14 décembre 2026 : loi de finances rectificative pour 2026 (décret n° 2026-2416
 du 19 novembre 2026) et correction de la fiche véhicules. Chaque fiche ici remplace celle de même slug."""
 from sources_def import CGI, L2025, MEFP, LFR26, SENEGO_LFR
-from fiches_a import projet
-
-STATUT_LFR = ("<p>L'Assemblée nationale a rejeté le projet de loi de finances rectificative pour 2026 le 3 novembre 2026. "
-              "Le président de la République l'a mis en vigueur dans sa version initiale par le décret n° 2026-2416 du 19 novembre 2026, "
-              "et l'Assemblée a adopté le 25 novembre une résolution relative à ce décret. Le texte que nous avons lu ne fixe pas de date "
-              "d'application propre à chaque mesure fiscale. Nous suivons ce dossier sur la <a href=\"/veille-fiscale/\">page de veille</a>.</p>")
+from fiches_a import projet, STATUT_LFR
 
 FICHES = [
 dict(
 slug="mobile-money-code-marchand-transferts-impots", theme="reforme-2026",
 court="Mobile money : la taxe de 0,5 % supprimée",
-h1="Mobile money : la taxe de 0,5 % sur les transferts et le code marchand est supprimée",
+h1="Mobile money : la taxe de 0,5 % sur les transferts et le prélèvement code marchand sont supprimés",
 title="Taxe mobile money Sénégal supprimée : fin des 0,5 %, contribution des opérateurs de 8 à 10 % (LFR 2026)",
-desc="La loi de finances rectificative 2026 supprime la taxe de 0,5 % sur les transferts d'argent et le prélèvement sur les paiements par code marchand, remplacés par une contribution de 8 à 10 % du chiffre d'affaires des opérateurs.",
+desc="La loi de finances rectificative 2026 abroge la taxe de 0,5 % sur les transferts d'argent et remplace le prélèvement de 0,5 % sur les paiements par code marchand par une contribution de 8 à 10 % du chiffre d'affaires des opérateurs. Historique et réserves.",
 arts="LFR 2026, art. 27 et 29 ; CGI, art. 220 ter et 395 à 399 ter", statut="ok",
-essentiel="La loi de finances rectificative pour 2026, mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026, abroge la taxe sur les transferts d'argent (CGI, art. 395 à 399 ter) et remplace le prélèvement de 0,5 % sur les paiements par code marchand par une contribution de solidarité économique à la charge des opérateurs de monnaie électronique : 8 %, 9 % puis 10 % de leur chiffre d'affaires, non déductible de l'impôt sur les sociétés (nouvel art. 220 ter). L'usager n'est plus taxé directement sur chaque opération.",
+essentiel="La loi de finances rectificative pour 2026 (LFR 2026), mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026, abroge les articles 395 à 399 ter du CGI, c'est-à-dire la taxe de 0,5 % sur les transferts d'argent (art. 27). Elle réécrit l'article 220 ter : le prélèvement de 0,5 % sur les paiements par code marchand n'y figure plus, et une contribution de solidarité économique des opérateurs de monnaie électronique le remplace, à 8 %, 9 % puis 10 % de leur chiffre d'affaires, non déductible de l'impôt sur les sociétés (art. 29). L'usager n'est plus taxé directement sur chaque opération. Le texte lu ne fixe pas de date d'application propre à ces articles : la date exacte à partir de laquelle la taxe cesse de s'appliquer est à confirmer auprès de la DGID.",
 corps="""
 <h2 id="ce-qui-change">Ce qui change pour vous</h2>
 <ul>
-<li><strong>Transferts d'argent</strong> : la taxe de 0,5 % plafonnée à 2 000 FCFA, créée par la loi n° 2025-17, disparaît. Les articles 395 à 399 ter du CGI sont abrogés (LFR 2026, art. 27).</li>
-<li><strong>Paiements par code marchand</strong> : le prélèvement de 0,5 % sur les sommes reçues par les commerçants disparaît aussi. L'article 220 ter est réécrit pour créer une contribution des opérateurs (LFR 2026, art. 29).</li>
-<li><strong>Frais de service</strong> : la suppression de la taxe ne baisse pas automatiquement les commissions des opérateurs, qui fixent leurs propres tarifs.</li>
+<li><strong>Transferts d'argent</strong> : la taxe de 0,5 % plafonnée à 2 000 FCFA par transaction, créée par la loi n° 2025-17, est abrogée. Les articles 395, 396, 397, 398, 399, 399 bis et 399 ter du CGI disparaissent (LFR 2026, art. 27).</li>
+<li><strong>Paiements par code marchand</strong> : l'article 220 ter est réécrit (LFR 2026, art. 29). Le prélèvement de 0,5 % sur les sommes reçues par les commerçants ne figure plus dans la nouvelle rédaction, qui institue à la place une contribution à la charge des opérateurs.</li>
+<li><strong>Frais de service</strong> : la suppression de la taxe ne baisse pas automatiquement les commissions des opérateurs. Le texte ne dit rien sur la répercussion de la contribution sur les tarifs.</li>
 </ul>
 
-<h2 id="contribution">La contribution de solidarité économique des opérateurs</h2>
+<h2 id="historique">L'historique en trois temps</h2>
 <ul>
-<li>Qui paie : tout opérateur de transfert d'argent ou de monnaie électronique qui réalise des transferts ou des paiements à destination ou en provenance du Sénégal.</li>
-<li>Base : la valeur ou le revenu dû sur les services concernés, soit le chiffre d'affaires de l'opérateur sur ces services.</li>
-<li>Taux progressifs : <strong>8 %</strong> jusqu'à 150 milliards de FCFA, <strong>9 %</strong> de 150 à 300 milliards, <strong>10 %</strong> au-delà.</li>
-<li>Elle n'est pas déductible de l'impôt sur les sociétés.</li>
-<li>Paiement : trois acomptes, chacun égal au quart du montant de l'année précédente, dans les quinze premiers jours de juin, de septembre et de décembre, puis le solde dans les quinze premiers jours de mars.</li>
+<li><strong>Avant octobre 2025</strong> : pas de taxe sur les transferts d'argent ni de prélèvement sur les paiements par code marchand.</li>
+<li><strong>Depuis la loi n° 2025-17 (Journal officiel du 2 octobre 2025)</strong> : taxe de 0,5 % sur chaque transfert, plafonnée à 2 000 FCFA, avec des exonérations (dépôts d'espèces, retraits ne dépassant pas 20 000 FCFA en vingt-quatre heures, virements bancaires, transferts de salaires et de bourses), et prélèvement de 0,5 % sur les paiements reçus par code marchand (art. 395 à 399 ter et 220 ter, dans leur rédaction de 2025).</li>
+<li><strong>LFR 2026, mise en vigueur par le décret n° 2026-2416 du 19 novembre 2026</strong> : abrogation de la taxe sur les transferts (art. 27) et contribution des opérateurs à la place du prélèvement code marchand (art. 29).</li>
+</ul>
+<p>Le texte abrogé reste consultable dans <a href="/code-general-des-impots/livre-2-titre-1-chapitre-2-taxe-sur-les-transferts-d-argent/">notre CGI article par article</a>, avec la mention de son abrogation.</p>
+
+<h2 id="contribution">La contribution de solidarité économique des opérateurs (art. 220 ter)</h2>
+<ul>
+<li><strong>Qui paie</strong> : tout opérateur de transfert d'argent ou de monnaie électronique qui effectue des opérations de transfert ou de paiement en monnaie électronique à partir ou à destination du Sénégal.</li>
+<li><strong>Base</strong> : la valeur ou le revenu dû sur toute prestation liée à l'activité de transfert d'argent ou de paiement en monnaie électronique. Le texte présente la contribution comme assise sur le chiffre d'affaires de l'opérateur.</li>
+<li><strong>Barème progressif par tranches</strong> : 8 % jusqu'à 150 000 000 000 FCFA, 9 % de 150 000 000 001 à 300 000 000 000 FCFA, 10 % au-delà. Le texte parle d'un barème progressif tenant compte de ces tranches, ce qui suggère un taux marginal par tranche, sans le préciser davantage.</li>
+<li><strong>Déduction</strong> : la contribution n'est pas déductible de l'impôt sur les sociétés.</li>
+<li><strong>Paiement</strong> : trois acomptes, chacun égal au quart du montant global dû au titre des opérations de l'année précédente, dans les quinze premiers jours de juin, de septembre et de décembre, puis le solde dans les quinze premiers jours de mars, sur la base des opérations du dernier exercice clos.</li>
+<li><strong>Contrôle et contentieux</strong> : mêmes conditions et mêmes garanties qu'en matière de taxes indirectes.</li>
 </ul>
 
-<h2 id="statut">Le statut du texte</h2>
+<h2 id="pour-un-commercant">Pour un commerçant payé par code marchand</h2>
+<p>La nouvelle rédaction de l'article 220 ter ne prévoit plus de retenue de 0,5 % sur les paiements que vous recevez : l'assujetti est l'opérateur. Vérifiez sur vos relevés à partir de quelle date l'opérateur a cessé de prélever, puisque le texte lu ne la fixe pas. Si un prélèvement a été opéré après l'entrée en application de l'abrogation, demandez des explications à l'opérateur et, au besoin, à la DGID. Les commissions commerciales de l'opérateur ne sont pas concernées par cette suppression.</p>
+
+<h2 id="statut">Le statut du texte et ce que nous ne savons pas</h2>
 """ + STATUT_LFR + """
-<h2 id="avant">Ce qui s'appliquait avant</h2>
-<p>D'octobre 2025 à la LFR 2026, la loi n° 2025-17 taxait chaque transfert à 0,5 %, plafonné à 2 000 FCFA, avec des exonérations (dépôts, retraits jusqu'à 20 000 FCFA par jour, virements bancaires, salaires et bourses), et prélevait 0,5 % sur les paiements reçus par code marchand. Le texte abrogé reste consultable dans <a href="/code-general-des-impots/livre-2-titre-1-chapitre-2-taxe-sur-les-transferts-d-argent/">notre CGI article par article</a>.</p>
+<ul>
+<li><strong>Date d'effet</strong> : les articles 27 et 29 que nous avons lus ne contiennent pas de date d'application. Nous ne pouvons donc pas affirmer que la taxe a cessé de s'appliquer le 19 novembre 2026 plutôt qu'à une autre date.</li>
+<li><strong>Portée du décret</strong> : le décret n° 2026-2416 n'a pas été lu par nous. Qu'il mette en vigueur le texte dans sa version initiale, avec les articles 27 et 29 inclus, nous est connu par la presse (Senego).</li>
+<li><strong>Première échéance de la contribution</strong> : le texte indique les dates des acomptes et du solde, mais pas comment s'applique le premier exercice, puisque les acomptes se calculent sur les opérations de l'année précédente.</li>
+</ul>
 """ + projet("<p>La note du ministère des Finances sur le nouveau Code général des impôts cite aussi la monnaie électronique et le paiement des impôts par mobile money. Le texte du nouveau Code n'est pas public : nous ne savons pas s'il reprendra tel quel le régime de la LFR 2026.</p>"),
 faq=[
-("La taxe de 0,5 % sur les transferts par Wave ou Orange Money existe-t-elle encore ?", "Non. La loi de finances rectificative pour 2026, mise en vigueur par décret le 19 novembre 2026, abroge la taxe sur les transferts d'argent et le prélèvement sur les paiements marchands."),
-("Qui paie à la place ?", "Les opérateurs de monnaie électronique, par une contribution de 8 % à 10 % de leur chiffre d'affaires, non déductible de l'impôt sur les sociétés (nouvel article 220 ter)."),
-("Mes frais de transfert vont-ils baisser ?", "Pas forcément : la taxe supprimée est distincte des commissions des opérateurs, qui fixent leurs tarifs."),
+("La taxe de 0,5 % sur les transferts par Wave ou Orange Money existe-t-elle encore ?", "Non, selon la LFR 2026, dont l'article 27 abroge les articles 395 à 399 ter du CGI, et que le décret n° 2026-2416 du 19 novembre 2026 met en vigueur. La date précise à partir de laquelle la taxe n'est plus prélevée ne figure pas dans le texte lu : vérifiez auprès de la DGID ou de votre opérateur."),
+("Le prélèvement de 0,5 % sur les paiements par code marchand existe-t-il encore ?", "La nouvelle rédaction de l'article 220 ter, issue de l'article 29 de la LFR 2026, ne le reprend pas : elle institue une contribution à la charge des opérateurs de monnaie électronique."),
+("Qui paie à la place, et combien ?", "Les opérateurs de transfert d'argent ou de monnaie électronique, par une contribution progressive de 8 % jusqu'à 150 milliards de FCFA, 9 % de 150 à 300 milliards et 10 % au-delà, assise sur leur chiffre d'affaires et non déductible de l'impôt sur les sociétés (art. 220 ter)."),
+("Qu'est-ce qui s'appliquait avant ?", "D'octobre 2025 à novembre 2026, la loi n° 2025-17 taxait chaque transfert à 0,5 %, plafonné à 2 000 FCFA, et prélevait 0,5 % sur les paiements par code marchand."),
+("Mes frais de transfert vont-ils baisser ?", "Pas forcément : la taxe supprimée est distincte des commissions des opérateurs, qui fixent leurs tarifs. Le texte ne dit pas si la contribution sera répercutée."),
 ],
 sources=[LFR26, SENEGO_LFR, L2025, MEFP],
 voir=["timbre-quittances-paiement-especes", "diaspora-senegalais-de-l-exterieur-impots", "nouveau-cgi-ce-qui-change-pour-vous"],
