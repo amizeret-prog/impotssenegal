@@ -6,6 +6,7 @@ from gabarit import WA_GROUPE
 import fiches_a, fiches_b, fiches_c, fiches_maj
 from sources_def import STATUT_SRC
 from outils_quiz import OUTILS, QUIZ
+import annuaire
 
 FICHES = fiches_a.FICHES + fiches_b.FICHES + fiches_c.FICHES
 _MAJ = {f["slug"]: f for f in fiches_maj.FICHES}
@@ -342,6 +343,8 @@ def fiche_page(f):
     if f["theme"] == "employeurs":
         main += yoon_bande(chemin) + "\n"
     main += corps + "\n" + outil_bloc + "\n"
+    if f["slug"] in annuaire.FICHES_LIEES:
+        main += annuaire.lien_fiche() + "\n"
     main += (yoon_aside(chemin) if employeur else kj_aside(chemin)) + "\n"
     if f["theme"] in ("employeurs", "reforme-2026"):
         main += studio_aside(chemin) + "\n"
@@ -794,7 +797,7 @@ def accueil():
         '<li><a href="/fiches/tva-taux-declaration-facture-electronique/">TVA et facture électronique</a></li>'
         '<li><a href="/fiches/controle-fiscal-verification-delais/">J\'ai reçu un avis de vérification</a></li>'
         '<li><a href="/fiches/independant-quel-regime-imposition/">Quel régime d\'imposition pour moi ?</a></li>'
-        '<li><a href="/modeles-de-lettres/">Écrire au fisc : modèles de lettres</a></li></ul></div></div>'
+        '<li><a href="/modeles-de-lettres/">Écrire au fisc : modèles de lettres</a></li><li><a href="/annuaire-centres-des-impots/">Trouver mon centre des impôts</a></li></ul></div></div>'
     ) % (ICONES["famille"], ICONES["employeur"])
     themes = "".join('<a class="carte" href="/themes/%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">%d fiches</span></a>' % (s, ICONES[ic], n, e(i), len([f for f in FICHES if f["theme"] == s])) for s, n, ic, i in THEMES)
     outils = "".join('<a class="carte carte-outil" href="/outils/%s/"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">Calculer</span></a>' % (o["slug"], ICONES.get(o["icone"], ICONES["calc"]), e(o["court"]), e(o["desc"][:110] + "…")) for o in OUTILS[:6])
@@ -825,9 +828,10 @@ def accueil():
         '<a class="carte" href="/quiz/"><span class="rond">%s</span><strong>Les quiz</strong><span>Nouveau CGI : vrai ou faux ? Impôts : droit ou mythe ?</span><span class="plus">Jouer</span></a>'
         '<a class="carte" href="/code-general-des-impots/"><span class="rond">%s</span><strong>Le CGI article par article</strong><span>Le texte intégral en vigueur, à jour de la loi n° 2025-17, avec les textes d\'application.</span><span class="plus">Lire</span></a>'
         '<a class="carte" href="/modeles-de-lettres/"><span class="rond">%s</span><strong>Les modèles de lettres</strong><span>Recours hiérarchique, remise gracieuse, restitution, quitus : prêts à remplir.</span><span class="plus">Rédiger</span></a>'
-        '<a class="carte" href="/veille-fiscale/"><span class="rond">%s</span><strong>La veille fiscale</strong><span>Lois, décrets, annonces : ce qui a bougé, sourcé et daté.</span><span class="plus">Consulter</span></a></div></div></section>'
+        '<a class="carte" href="/veille-fiscale/"><span class="rond">%s</span><strong>La veille fiscale</strong><span>Lois, décrets, annonces : ce qui a bougé, sourcé et daté.</span><span class="plus">Consulter</span></a>'
+        '<a class="carte" href="/annuaire-centres-des-impots/"><span class="rond">%s</span><strong>L\'annuaire des centres des impôts</strong><span>Les adresses des 28 centres de la DGID, par région, vérifiées sur dgid.sn.</span><span class="plus">Trouver</span></a></div></div></section>'
         '<div class="conteneur">%s%s</div>'
-    ) % (ICONES["fleche"], mesures, alertes("accueil"), profils, len(OUTILS), ICONES["fleche"], outils, len(FICHES), ICONES["fleche"], themes, ICONES["livre"], ICONES["cloche"], ICONES["question"], ICONES["livre"], ICONES["facture"], ICONES["cal"], yoon_aside("/"), kj_aside("/"))
+    ) % (ICONES["fleche"], mesures, alertes("accueil"), profils, len(OUTILS), ICONES["fleche"], outils, len(FICHES), ICONES["fleche"], themes, ICONES["livre"], ICONES["cloche"], ICONES["question"], ICONES["livre"], ICONES["facture"], ICONES["cal"], ICONES["maison"], yoon_aside("/"), kj_aside("/"))
     jsonld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NOM, "url": DOMAINE + "/", "inLanguage": "fr-SN", "potentialAction": {"@type": "SearchAction", "target": DOMAINE + "/recherche/?q={q}", "query-input": "required name=q"}},
               {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": DOMAINE, "logo": DOMAINE + "/icon-512.png", "founder": {"@type": "Person", "name": "Aurélien Mizeret"}}]
     page(chemin, "Impôts Sénégal : le nouveau Code général des impôts 2026 expliqué, CGI en vigueur", "Le CGI du Sénégal expliqué : impôt sur le revenu, CGU, TVA, CFCE, foncier, contrôle fiscal. Le projet de nouveau CGI 2026, mesure par mesure. Fiches, calculateurs, chiffres clés.", main, jsonld=jsonld)
@@ -906,5 +910,5 @@ def fichiers_racine():
 if __name__ == "__main__":
     for f in FICHES:
         fiche_page(f)
-    theme_pages(); fiches_index(); chiffres_page(); code_pages(); lettres_page(); jeu_page(); veille_page(); outils_pages(); quiz_pages(); nouveau_cgi_page(); suivi_page(); accueil(); pages_simples(); page_404(); fichiers_racine()
+    theme_pages(); fiches_index(); chiffres_page(); code_pages(); lettres_page(); jeu_page(); veille_page(); outils_pages(); quiz_pages(); nouveau_cgi_page(); suivi_page(); accueil(); pages_simples(); annuaire.page_annuaire(sm); page_404(); fichiers_racine()
     print("fiches", len(FICHES), "outils", len(OUTILS), "quiz", len(QUIZ), "reperes", len(REPERES), "pages", len(SITEMAP))

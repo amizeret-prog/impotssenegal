@@ -100,6 +100,7 @@ NAV = [
     ("/outils/", "Calculateurs"),
     ("/quiz/", "Quiz"),
     ("/chiffres-cles-cgi/", "Chiffres clés"),
+    ("/annuaire-centres-des-impots/", "Annuaire"),
 ]
 
 
@@ -141,7 +142,7 @@ def pied(chemin):
         "<p>Information fiscale gratuite sur le Sénégal : le Code général des impôts en vigueur et le projet de nouveau CGI, publiée par <a href=\"/qui-sommes-nous/\">Aurélien Mizeret</a>. Pour un cas précis, adressez-vous à votre centre des services fiscaux, à un expert-comptable ou à un conseil fiscal.</p>\n"
         '<div class="pied-actions"><a class="bouton bouton-wa" href="' + WA_GROUPE + '" rel="noopener" target="_blank">%s Groupe WhatsApp des alertes</a><a class="bouton bouton-soleil" href="/poser-une-question/">%s Poser une question</a></div></div>\n'
         "<div><h2>Thèmes</h2><ul>%s</ul></div>\n"
-        '<div><h2>Outils</h2><ul><li><a href="/outils/">Calculateurs</a></li><li><a href="/quiz/">Quiz</a></li><li><a href="/nouveau-code-general-des-impots-2026/">Nouveau CGI 2026</a></li><li><a href="/suivi-du-projet-de-loi/">Suivi du projet de loi</a></li><li><a href="/chiffres-cles-cgi/">Chiffres clés du CGI en vigueur</a></li><li><a href="/code-general-des-impots/">Le CGI article par article</a></li><li><a href="/modeles-de-lettres/">Modèles de lettres</a></li><li><a href="/jeu-droit-ou-mythe/">Jeu « Droit ou mythe ? »</a></li><li><a href="/veille-fiscale/">Veille fiscale</a></li><li><a href="/fiches/">Toutes les fiches</a></li></ul></div>\n'
+        '<div><h2>Outils</h2><ul><li><a href="/outils/">Calculateurs</a></li><li><a href="/quiz/">Quiz</a></li><li><a href="/nouveau-code-general-des-impots-2026/">Nouveau CGI 2026</a></li><li><a href="/suivi-du-projet-de-loi/">Suivi du projet de loi</a></li><li><a href="/chiffres-cles-cgi/">Chiffres clés du CGI en vigueur</a></li><li><a href="/code-general-des-impots/">Le CGI article par article</a></li><li><a href="/modeles-de-lettres/">Modèles de lettres</a></li><li><a href="/jeu-droit-ou-mythe/">Jeu « Droit ou mythe ? »</a></li><li><a href="/veille-fiscale/">Veille fiscale</a></li><li><a href="/annuaire-centres-des-impots/">Annuaire des centres des impôts</a></li><li><a href="/fiches/">Toutes les fiches</a></li></ul></div>\n'
         "<div><h2>La même équipe</h2><ul><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li>%s</li><li><a href=\"/qui-sommes-nous/\">Qui sommes-nous</a></li><li><a href=\"/methode-et-sources/\">Méthode et sources</a></li><li><a href=\"/mises-a-jour/\">Mises à jour</a></li><li><a href=\"/mentions-legales/\">Mentions légales</a></li></ul></div>\n"
         '</div><div class="pied-bas"><div class="conteneur">Éditeur et directeur de la publication : Aurélien Mizeret, consultant et formateur (Tournai, Belgique), avec un relais à Dakar. Contact : <a href="mailto:hello@aurelienmizeret.com">hello@aurelienmizeret.com</a>. Dernière mise à jour : %s. Mesure d\'audience Google Analytics, uniquement avec votre accord. <a href="#" data-cookies>Gérer les cookies</a>. Site indépendant : il n\'est ni la DGID, ni le ministère des Finances.</div></div></footer>\n'
         '<div class="barre-mobile"><a class="bouton bouton-soleil" href="/outils/">%s Calculateurs</a></div>\n'
