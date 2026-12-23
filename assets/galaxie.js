@@ -170,7 +170,7 @@
         ' <a href="https://yoonrh.com/gestion?espace=reel&' + q + '" rel="noopener" target="_blank">Ouvrir mon espace Yoon RH</a></span>';
     }
     return SITE === "droitdutravailsenegal"
-      ? '<span class="gx-suite"><strong>Envie d\'en faire votre métier ?</strong> La certification Code du travail 2026 de Keur Jàng atteste votre maîtrise du nouveau Code, en ligne et à votre rythme (75 000 FCFA). <a href="https://keur-jang.com/certification-code-du-travail-2026.html?' + q + '" rel="noopener" target="_blank">Voir la certification</a></span>'
+      ? '<span class="gx-suite"><strong>Envie d\'en faire votre métier ?</strong> La certification Code du travail 2026 de Keur Jàng attestera votre maîtrise du nouveau Code, en ligne et à votre rythme. Elle ouvre prochainement. <a href="https://keur-jang.com/certification-code-du-travail-2026.html?' + q + '" rel="noopener" target="_blank">Être prévenu de la date</a></span>'
       : '<span class="gx-suite"><strong>Pour aller plus loin :</strong> les formations à distance de Keur Jàng, dès 15 000 FCFA, en FCFA et en direct. <a href="https://keur-jang.com/?' + q + '" rel="noopener" target="_blank">Voir les formations</a></span>';
   }
   function aujourdhui() { return new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); }
