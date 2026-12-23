@@ -158,7 +158,7 @@
   }
   /* Après chaque contact capté : l'offre qui correspond au profil déclaré (employeur : Yoon RH ; salarié : Keur Jàng). */
   var SRC = { droitdutravailsenegal: "ddts", securitesociale: "ssn", impots: "imp", "keur-jang": "keurjang", yoonrh: "yoon" };
-  function prixYoon(n) { n = Math.max(10, Math.ceil(n)); return 10000 + (Math.min(n, 100) - 10) * 1000 + Math.max(0, n - 100) * 800; }
+  function prixYoon(n) { n = Math.max(10, Math.ceil(n)); return 15000 + (Math.min(n, 100) - 10) * 1500 + Math.max(0, n - 100) * 1200; }
   function milliers(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
   function suite(v, outil) {
     if (SITE === "yoonrh") return "";
