@@ -120,7 +120,7 @@
     document.body.appendChild(bandeau);
     window.addEventListener("scroll", replacer, { passive: true });
     window.addEventListener("resize", replacer);
-    setTimeout(replacer, 600);
+    [50, 300, 800, 1600, 3000, 6000].forEach(function (d) { setTimeout(placer, d); }); /* la barre peut arriver après le bandeau */
   }
 
   /* Hauteur de la barre fixe du bas, s'il y en a une, pour ne jamais la recouvrir. */
