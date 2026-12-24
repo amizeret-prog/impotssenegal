@@ -75,7 +75,11 @@
 
   /* ---- Bandeau ---- */
   var bandeau = null;
-  function fermer() { if (bandeau) { bandeau.remove(); bandeau = null; } }
+  function fermer() { if (!bandeau) return;
+    bandeau.remove();
+    bandeau = null;
+    window.removeEventListener("scroll", replacer);
+    window.removeEventListener("resize", replacer); }
   function ouvrir() {
     if (!GA_ID || bandeau) return;
     if (!document.getElementById("mesure-style")) {
@@ -88,7 +92,12 @@
         ".mesure-bandeau p{margin:0 0 12px}.mesure-bandeau a{color:inherit;text-decoration:underline}" +
         ".mesure-actions{display:flex;gap:10px;flex-wrap:wrap}" +
         ".mesure-actions button{flex:1 1 140px;min-height:44px;border-radius:10px;font-size:.95rem;font-weight:700;font-family:inherit;cursor:pointer;" +
-        "background:" + COULEURS.bouton + ";color:" + COULEURS.texteBouton + ";border:2px solid " + COULEURS.bouton + "}";
+        "background:" + COULEURS.bouton + ";color:" + COULEURS.texteBouton + ";border:2px solid " + COULEURS.bouton + "}" +
+        /* Téléphone : une seule ligne, posée au-dessus de la barre d'action du site. */
+        ".mesure-bandeau .mesure-court{display:none}" +
+        "@media (max-width:700px){.mesure-bandeau{left:8px;right:8px;bottom:calc(8px + var(--mesure-bas,0px));display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;font-size:.8rem;line-height:1.25;border-radius:12px}" +
+        ".mesure-bandeau .mesure-long{display:none}.mesure-bandeau .mesure-court{display:block;flex:1 1 auto;min-width:0;margin:0}" +
+        ".mesure-actions{flex:0 0 auto;flex-wrap:nowrap;gap:6px}.mesure-actions button{flex:0 0 auto;width:78px;min-height:40px;padding:0;font-size:.82rem}}";
       document.head.appendChild(st);
     }
     bandeau = document.createElement("div");
@@ -96,9 +105,10 @@
     bandeau.setAttribute("role", "dialog");
     bandeau.setAttribute("aria-label", "Mesure d'audience");
     bandeau.innerHTML =
-      "<p>Nous aimerions mesurer l'audience du site avec Google Analytics, qui dépose des cookies. " +
+      "<p class='mesure-long'>Nous aimerions mesurer l'audience du site avec Google Analytics, qui dépose des cookies. " +
       "Cela nous dit quelles pages sont utiles, sans publicité. Vous pouvez refuser : le site fonctionne de la même façon. " +
       "<a href='" + PAGE_CONFIDENTIALITE + "'>En savoir plus</a></p>" +
+      "<p class='mesure-court'>Cookies de mesure Google. <a href='" + PAGE_CONFIDENTIALITE + "'>Détails</a></p>" +
       "<div class='mesure-actions'><button type='button' data-choix='non'>Refuser</button>" +
       "<button type='button' data-choix='oui'>Accepter</button></div>";
     bandeau.addEventListener("click", function (ev) {
@@ -106,7 +116,34 @@
       if (!b) return;
       if (b.getAttribute("data-choix") === "oui") accepter(); else refuser();
     });
+    placer();
     document.body.appendChild(bandeau);
+    window.addEventListener("scroll", replacer, { passive: true });
+    window.addEventListener("resize", replacer);
+    setTimeout(replacer, 600);
+  }
+
+  /* Hauteur de la barre fixe du bas, s'il y en a une, pour ne jamais la recouvrir. */
+  var attente = null;
+  function placer() {
+    if (!bandeau) return;
+    var bas = 0;
+    [0.25, 0.92].forEach(function (x) {
+      (document.elementsFromPoint ? document.elementsFromPoint(window.innerWidth * x, window.innerHeight - 24) : []).forEach(function (el) {
+        for (var n = el; n && n !== document.body; n = n.parentElement) {
+          if (n === bandeau) return;
+          if (getComputedStyle(n).position !== "fixed") continue;
+          var r = n.getBoundingClientRect();
+          if (r.height < 140) bas = Math.max(bas, window.innerHeight - r.top);
+          return;
+        }
+      });
+    });
+    bandeau.style.setProperty("--mesure-bas", Math.round(bas) + "px");
+  }
+  function replacer() {
+    if (attente || !bandeau) return;
+    attente = setTimeout(function () { attente = null; placer(); }, 150);
   }
 
   /* ---- Événements ---- */
