@@ -1,6 +1,6 @@
 # Registre des sources de impotssenegal.com
 
-Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour le 14 décembre 2026.
+Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour le 26 décembre 2026.
 
 ## Niveaux de source
 - **CGI** : Code général des impôts, loi n° 2012-31 du 31 décembre 2012, édition « CGI annoté, mis à jour janvier 2025 » publiée par la DGID (https://www.dgid.sn/storage/docs/CGI-2025.pdf). Lu par extraits (environnement sans téléchargement direct) ; chiffres relevés article par article.
@@ -113,3 +113,16 @@ Chaque chiffre publié sur le site doit figurer ici avec sa source. Mis à jour 
 
 - Fichier : projet de loi de finances rectificative pour 2026, 122 pages, SHA-256 82988e6f7c3c14cfef5aa46f9310649ea455c01e05a53506956e68d53345a673. Extrait texte des articles 27 à 41 : `sources/plfr-2026-art-27-a-41.txt` (pages 38 à 43).
 - Les résumés des articles 40, 220 ter, 395 à 399 ter et 516 sont remplacés par le texte exact ; l'article 537 (publicité foncière) est ajouté ; fiches nouvelles sur l'article 32 (logements sociaux) et les articles 33 à 39 (marquage fiscal).
+
+## Projet de loi n° 45/2026 (lu le 26 décembre 2026)
+
+- Source : https://www.vie-publique.sn/documents/14621/projet-loi-45-2026-code-general-impots-senegal ; PDF de 338 pages, 3 092 581 octets, SHA-256 e22b54d72844769db2e66d57f3ce5e53802d77bbe018bd1fae48c561a4551369. 850 articles.
+- Statut : projet, pas en vigueur. Commission prévue le 26 décembre, plénière le 28 décembre 2026 (SenePlus, vie-publique.sn, Osiris).
+- Remplace, dans les fiches, la note MEFP, les déclarations DGID-TN et les informations de Seneweb.
+- Articles lus et cités : 9, 35, 36, 43, 45 à 47, 55, 59, 66, 67, 71 à 80, 129, 132 à 150, 154 à 158, 163 à 168, 170, 172, 173, 177 à 180, 184, 191, 197, 206, 207, 209, 220 à 232, 234, 243, 244, 269 à 280, 291 à 296, 310 à 324, 332, 344, 361, 368, 388, 394, 403, 406, 424 à 434, 446 à 448, 453, 476, 481, 482, 489, 497, 498, 514, 518, 521, 522, 568 à 580, 588, 593, 600 à 610, 627, 640, 663 à 666, 682, 685, 689, 693, 696, 706, 713, 719, 730, 731, 733, 739, 763, 764, 771 à 780, 812, 837, 839 à 850.
+- Contrôle : chaque taux, montant et délai cité a été recherché automatiquement dans le texte de l'article cité.
+- Non retrouvés dans le projet : contribution globale foncière, taxe sur les voitures particulières des sociétés, marquage fiscal, taxe de 0,5 % sur les transferts. Formulé « nous n'avons pas retrouvé ».
+- Date d'application : article 850 (Titre premier du Livre I, revenus à compter du 1er janvier 2027). Rien de propre aux autres impôts dans les dispositions finales.
+- Écart relevé : l'exposé des motifs taxe à 7 % les véhicules de « dix ans ou plus », l'article 603 ceux de « plus de 10 ans ». Le site suit l'article.
+- Rendement de 216,4 milliards de FCFA : presse seulement (Senego, 26 décembre 2026).
+- Loi de finances pour 2027 : projet lu en partie (100 000 premiers caractères), mis en vigueur par le décret n° 2026-2809 du 14 décembre 2026 (Le Soleil). Article 19 : prorogation du statut d'entreprise franche d'exportation ; p. 10 : marquage fiscal en 2027.

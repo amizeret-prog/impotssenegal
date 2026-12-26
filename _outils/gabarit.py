@@ -6,10 +6,10 @@ DOMAINE = "https://impotssenegal.com"
 WA_GROUPE = "https://chat.whatsapp.com/ELXidrSUxG1DkA7SbmtqsB"
 NOM = "Impôts Sénégal"
 SOUS = "Le nouveau CGI expliqué"
-MAJ = "14 décembre 2026"
-MAJ_ISO = "2026-12-14"
+MAJ = "26 décembre 2026"
+MAJ_ISO = "2026-12-26"
 SORTIE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "2026-12-14a"
+V = "2026-12-26a"
 SRC = "impotssenegal"
 
 def e(s):
@@ -111,8 +111,8 @@ def entete(chemin):
     nav += '<a class="btn-kj" href="%s" rel="noopener">%s Formations Keur Jàng</a>' % (e(utm("https://keur-jang.com/", "menu", chemin)), ICONES["chapeau"])
     return (
         '<a class="saut" href="#contenu">Aller au contenu</a>\n'
-        '<div class="annonce"><div class="conteneur"><span>Projet de nouveau Code général des impôts adopté en Conseil des ministres le 10 décembre 2026. Il doit encore être voté par l\'Assemblée nationale.</span>'
-        '<a class="annonce-yoon" href="/nouveau-code-general-des-impots-2026/">Ce qui est annoncé, mesure par mesure</a></div></div>\n'
+        '<div class="annonce"><div class="conteneur"><span>Nouveau Code général des impôts : examen prévu à l\'Assemblée nationale le 28 décembre 2026. Il n\'est pas encore en vigueur.</span>'
+        '<a class="annonce-yoon" href="/nouveau-code-general-des-impots-2026/">Ce que prévoit le texte, mesure par mesure</a></div></div>\n'
         '<header class="entete"><div class="conteneur">\n'
         '<a class="marque" href="/"><span class="marque-signe" aria-hidden="true">F</span><span>%s<small>%s</small></span></a>\n'
         '<nav id="nav" class="nav" aria-label="Navigation principale">%s</nav>\n'
@@ -123,7 +123,7 @@ def entete(chemin):
 
 
 THEMES = [
-    ("reforme-2026", "Le nouveau CGI 2026", "nouveau", "Ce que le projet de loi annonce, pour qui, et ce qui reste à confirmer quand le texte sera publié."),
+    ("reforme-2026", "Le nouveau CGI 2026", "nouveau", "Ce que prévoit le projet de loi n° 45/2026, pour qui, avec ses articles, et ce qui s'applique en attendant."),
     ("particuliers-et-salaries", "Particuliers et salariés", "famille", "Impôt sur le revenu, retenue sur salaire, loyers perçus, timbre, transferts d'argent, véhicules."),
     ("employeurs", "Employeurs", "employeur", "Retenue à la source sur les salaires, contribution forfaitaire de 3 %, retenues sur prestataires et loyers."),
     ("petites-entreprises-et-independants", "Petites entreprises et indépendants", "boutique", "Contribution globale unique, choix du régime, déclaration d'existence, professions libérales."),
@@ -182,7 +182,7 @@ def yoon_aside(chemin):
     return (
         '<aside class="yoon" id="yoon-rh" aria-label="Yoon RH"><div class="yoon-texte"><p class="yoon-sur">%sYoon RH · SIRH à IA intégrée, pensé pour le Sénégal</p>'
         "<p class=\"yoon-titre\">Vos salariés, leurs contrats et leurs dates, au même endroit.</p>"
-        "<p class=\"yoon-sous\">Retenue sur salaire, contribution forfaitaire et, si le projet de nouveau CGI est adopté, l'allègement annoncé pour les moins de 30 ans : tout part d'un registre du personnel exact. Yoon RH le tient à jour.</p>"
+        "<p class=\"yoon-sous\">Retenue sur salaire, contribution forfaitaire et, si le projet de nouveau CGI est adopté, l'allègement prévu pour les 30 ans au plus : tout part d'un registre du personnel exact. Yoon RH le tient à jour.</p>"
         "<ul class=\"yoon-points\"><li>Xam xam, l'IA de Yoon RH, rédige annonce, grille d'entretien et onboarding à partir d'une phrase</li><li>Contrat et date d'embauche dans chaque dossier</li><li>Absences et congés validés, soldes à jour</li><li>Registre du personnel tenu à l'écran</li></ul>"
         '<div class="yoon-actions"><a class="yoon-btn" href="%s" rel="noopener">Essayer 30 jours gratuitement %s</a><a class="yoon-lien" href="%s" rel="noopener">Faire le diagnostic de conformité gratuit %s</a></div>'
         "<p class=\"yoon-mention\">Essai complet de 30 jours, sans carte ni engagement. Ensuite, gratuit jusqu'à 5 salariés, ou offre complète à 1 500 FCFA par salarié et par mois (15 000 FCFA minimum), Xam xam compris.</p></div></aside>"
@@ -211,10 +211,10 @@ def kj_aside(chemin):
     ) % (ICONES["chapeau"], e(utm("https://keur-jang.com/", "contenu", chemin)), ICONES["fleche"])
 
 
-def alertes(depuis, titre="Le nouveau CGI arrive à l'Assemblée : soyez prévenu le jour même."):
+def alertes(depuis, titre="Le nouveau CGI est à l'Assemblée : soyez prévenu du vote."):
     return (
         '<aside class="alertes" aria-label="Alertes et questions"><div><p class="alertes-sur">%s Restez à jour</p><p class="alertes-titre">%s</p>'
-        "<p class=\"alertes-sous\">Dépôt du projet de loi, vote, promulgation, Journal officiel : chaque étape changera ce site. Rejoignez le groupe WhatsApp des alertes ou inscrivez-vous. Une question que ce site ne traite pas ? Posez-la : les plus fréquentes deviennent de nouvelles fiches.</p></div>"
+        "<p class=\"alertes-sous\">Vote, promulgation, Journal officiel : chaque étape changera ce site. Rejoignez le groupe WhatsApp des alertes ou inscrivez-vous. Une question que ce site ne traite pas ? Posez-la : les plus fréquentes deviennent de nouvelles fiches.</p></div>"
         '<div class="alertes-actions"><a class="bouton bouton-wa" href="%s" rel="noopener" target="_blank">%s Rejoindre le groupe WhatsApp</a><a class="bouton bouton-clair" href="/suivi-du-projet-de-loi/#alertes">%s Alertes par e-mail</a><a class="bouton bouton-clair" href="/poser-une-question/?depuis=%s">%s Poser une question</a></div></aside>'
     ) % (ICONES["cloche"], titre, WA_GROUPE, ICONES["wa"], ICONES["cloche"], e(depuis), ICONES["question"])
 

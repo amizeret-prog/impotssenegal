@@ -649,3 +649,18 @@ details.annot p{margin:.5rem 0}
 .freres{margin:1.5rem 0}.freres ul{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .freres a{display:flex;flex-direction:column;gap:.15rem;padding:.75rem .9rem;border:1px solid var(--trait);border-radius:var(--r-s);background:#fff;text-decoration:none;color:inherit;height:100%}
 .freres a:hover{border-color:var(--v600)}.freres strong{color:var(--v800)}.freres span{font-size:.85rem;color:var(--doux)}
+
+/* Tableaux du projet de loi : tout doit tenir sur un écran de téléphone */
+@media(max-width:700px){
+.encart-projet .table-defile table{min-width:0}
+.encart-projet .table-defile th,.encart-projet .table-defile td{padding:.55rem .6rem;font-size:.92rem}
+.encart-projet .table-defile td + td{min-width:5.6rem}
+.table-cartes{border:0;overflow:visible}
+.table-cartes table{min-width:0;display:block}
+.table-cartes thead{display:none}
+.table-cartes tbody,.table-cartes tr,.table-cartes td{display:block}
+.table-cartes tr{border:1px solid var(--trait);border-radius:12px;padding:.8rem 1rem;margin-bottom:.8rem;background:#fff}
+.table-cartes td,.table-cartes tr:nth-child(even) td{border:0;padding:.15rem 0;background:none}
+.table-cartes td:first-child{font-weight:700;font-size:1.05rem}
+.table-cartes td[data-l]::before{content:attr(data-l) " : ";font-weight:600}
+}

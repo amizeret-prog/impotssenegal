@@ -11,6 +11,10 @@ LFR26 = ("Loi de finances rectificative pour 2026 : texte du projet déposé le 
 SENEGO_LFR = ("Senego, 8 décembre 2026 : rejet de la LFR 2026 le 3 novembre, décret n° 2026-2416 du 19 novembre, résolution de l'Assemblée du 25 novembre", "presse")
 CI2025 = ("Loi n° 2025-16 du 27 septembre 2025 portant Code des investissements, d'après Deloitte Société d'Avocats", "l2025")
 
+PL45 = ("Projet de loi n° 45/2026 portant Code général des impôts, PDF de 338 pages et 850 articles publié sur vie-publique.sn le 21 décembre 2026 (articles cités lus)", "projet")
+CAL45 = ("Calendrier de l'Assemblée nationale : commission le 26 décembre, séance plénière le 28 décembre 2026, d'après SenePlus et vie-publique.sn, décembre 2026", "presse")
+SENEGO_PJ = ("Senego, 26 décembre 2026 : rendement attendu de 216,4 milliards de FCFA par an", "presse")
+
 STATUT_SRC = {
     "cgi": ("ok", "CGI en vigueur, article relevé"),
     "officiel": ("ok", "Source officielle"),
