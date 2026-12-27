@@ -8,7 +8,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
     Strict-Transport-Security = "max-age=31536000"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), interest-cohort=()"
 
 [[headers]]
   for = "/assets/*"
@@ -29,6 +29,34 @@
   for = "/traffic-advice.json"
   [headers.values]
     Content-Type = "application/trafficadvice+json"
+
+[[headers]]
+  for = "/carnet/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/carnet/"
+
+[[headers]]
+  for = "/carnet/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/carnet/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/carnet/app.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/carnet/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
 
 [[redirects]]
   from = "/.well-known/traffic-advice"

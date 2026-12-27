@@ -330,6 +330,15 @@ def carte_fiche(f):
     return '<a href="/fiches/%s/"><small>%s</small>%s</a>' % (f["slug"], THEME_NOM[f["theme"]], e(f["court"]))
 
 
+# Fiches où le lecteur est un indépendant ou un petit commerçant : Sama Kaye à la place de Yoon RH.
+KAYE_FICHES = {
+    "contribution-globale-unique-cgu", "independant-quel-regime-imposition", "declaration-existence-ninea-obligations",
+    "regimes-imposition-entreprises-reel", "secteur-informel-nouveau-cgi", "retenues-a-la-source-prestataires-loyers",
+    "professions-liberales-bnc-declaration-controlee", "professions-liberales-retenue-a-la-source", "mobile-money-code-marchand-transferts-impots",
+    "tva-taux-declaration-facture-electronique", "contribution-economique-locale-cel", "timbre-quittances-paiement-especes",
+}
+
+
 def fiche_page(f):
     chemin = "/fiches/%s/" % f["slug"]
     corps = autoliens(f["corps"].replace("%(maj)s", MAJ))
@@ -356,7 +365,7 @@ def fiche_page(f):
     main += corps + "\n" + outil_bloc + "\n"
     if f["slug"] in annuaire.FICHES_LIEES:
         main += annuaire.lien_fiche() + "\n"
-    main += (yoon_aside(chemin) if employeur else kj_aside(chemin)) + "\n"
+    main += (kaye_aside(chemin) if f["slug"] in KAYE_FICHES else yoon_aside(chemin) if employeur else kj_aside(chemin)) + "\n"
     if f["theme"] in ("employeurs", "reforme-2026"):
         main += studio_aside(chemin) + "\n"
     main += '<section class="faq"><h2 id="faq">Questions fréquentes</h2>%s</section>\n' % faq
@@ -366,7 +375,10 @@ def fiche_page(f):
     main += freres_bloc(FRERES.get(f["slug"]), chemin) + "\n"
     main += partage(f["h1"], chemin, depuis) + "\n" + avertissement() + "\n</article>\n"
     main += '<aside class="cote"><div class="cote-colle"><nav class="sommaire" aria-label="Sommaire"><b>Dans cette fiche</b><ol>%s</ol></nav>%s' % (sommaire, mini)
-    main += '<div class="yoon-cote"><p class="yoon-sur">%sYoon RH</p><strong>Un registre du personnel exact avant chaque déclaration</strong><p class="yoon-cote-prix">30 jours d\'essai complet, sans carte</p><a class="yoon-btn" href="%s" rel="noopener">Créer mon espace %s</a></div>' % (YOON_LOGO, e(utm("https://yoonrh.com/gestion?espace=reel", "yoon-cote", chemin)), ICONES["fleche"])
+    if f["slug"] in KAYE_FICHES:
+        main += kaye_cote(chemin)
+    else:
+        main += '<div class="yoon-cote"><p class="yoon-sur">%sYoon RH</p><strong>Un registre du personnel exact avant chaque déclaration</strong><p class="yoon-cote-prix">30 jours d\'essai complet, sans carte</p><a class="yoon-btn" href="%s" rel="noopener">Créer mon espace %s</a></div>' % (YOON_LOGO, e(utm("https://yoonrh.com/gestion?espace=reel", "yoon-cote", chemin)), ICONES["fleche"])
     main += "</div></aside>\n</div>"
     jsonld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": f["h1"], "description": f["desc"], "dateModified": MAJ_ISO, "datePublished": PUBLIE_ISO,
@@ -693,7 +705,7 @@ def outils_pages():
         fiche = PAR_SLUG[o["fiche"]]
         main = bandeau(fil, e(o["h1"]), etiquette("Gratuit, aucune donnée enregistrée", "ok"), e(o["chapo"]))
         main += '<div class="conteneur page-simple">' + form
-        main += (yoon_aside(chemin) if o["calc"] in ("ir", "cfce") else kj_aside(chemin))
+        main += (yoon_aside(chemin) if o["calc"] in ("ir", "cfce") else kaye_aside(chemin, "Votre CGU calculée chaque jour, à partir de votre carnet de caisse.") if o["slug"] == "calcul-cgu-contribution-globale-unique" else kj_aside(chemin))
         main += '<div class="prose"><h2>Ce qu\'il faut savoir</h2>%s<p><a class="lien-fleche" href="/fiches/%s/">Lire la fiche complète : %s %s</a></p><p class="avertissement">Base juridique : %s Estimation indicative, à jour au %s.</p></div>' % (autoliens(o["savoir"]), fiche["slug"], e(fiche["court"]), ICONES["fleche"], autoliens(e(o["base"])), MAJ)
         main += freres_bloc(FRERES_OUTILS.get(o["slug"]), chemin)
         main += "<h2>Les autres calculateurs</h2><div class=\"cartes\">%s</div></div>" % autres
@@ -824,6 +836,7 @@ def accueil():
         '<section class="section"><div class="conteneur"><div class="section-tete"><div><h2>Le nouveau CGI en six mesures</h2><p>Relevées dans le projet de loi n° 45/2026, pas encore en vigueur.</p></div><a class="lien-fleche" href="/nouveau-code-general-des-impots-2026/">Toutes les mesures %s</a></div><div class="prose"><ul>%s</ul></div></div></section>'
         '<div class="accueil-alertes"><div class="conteneur">%s<div data-gx-alertes data-titre="Soyez prévenu à chaque étape du nouveau Code général des impôts"></div></div></div>'
         '<section class="section"><div class="conteneur"><div class="section-tete"><div><h2>Par où commencer ?</h2><p>Choisissez votre situation.</p></div></div>%s</div></section>'
+        '<div class="conteneur">%s</div>'
         '<section class="section section-teinte"><div class="conteneur"><div class="section-tete"><div><h2>Calculer en deux minutes</h2><p>%d calculateurs gratuits. Aucune donnée n\'est enregistrée.</p></div><a class="lien-fleche" href="/outils/">Tous les calculateurs %s</a></div><div class="cartes cartes-3">%s</div></div></section>'
         '<section class="section"><div class="conteneur"><div class="section-tete"><div><h2>Les sept grands thèmes</h2><p>%d fiches pratiques, chaque règle reliée à son article.</p></div><a class="lien-fleche" href="/fiches/">Toutes les fiches %s</a></div><div class="cartes cartes-3">%s</div></div></section>'
         '<section class="section section-teinte"><div class="conteneur"><div class="section-tete"><div><h2>Suivre la réforme</h2><p>Le droit en vigueur, le projet de loi, les étapes du vote.</p></div></div>'
@@ -835,7 +848,7 @@ def accueil():
         '<a class="carte" href="/veille-fiscale/"><span class="rond">%s</span><strong>La veille fiscale</strong><span>Lois, décrets, annonces : ce qui a bougé, sourcé et daté.</span><span class="plus">Consulter</span></a>'
         '<a class="carte" href="/annuaire-centres-des-impots/"><span class="rond">%s</span><strong>L\'annuaire des centres des impôts</strong><span>Les adresses des 28 centres de la DGID, par région, vérifiées sur dgid.sn.</span><span class="plus">Trouver</span></a></div></div></section>'
         '<div class="conteneur">%s%s</div>'
-    ) % (ICONES["fleche"], mesures, alertes("accueil"), profils, len(OUTILS), ICONES["fleche"], outils, len(FICHES), ICONES["fleche"], themes, ICONES["livre"], ICONES["cloche"], ICONES["question"], ICONES["livre"], ICONES["facture"], ICONES["cal"], ICONES["maison"], yoon_aside("/"), kj_aside("/"))
+    ) % (ICONES["fleche"], mesures, alertes("accueil"), profils, kaye_aside("/", "Commerçant, artisan, prestataire : votre caisse et votre CGU dans votre téléphone."), len(OUTILS), ICONES["fleche"], outils, len(FICHES), ICONES["fleche"], themes, ICONES["livre"], ICONES["cloche"], ICONES["question"], ICONES["livre"], ICONES["facture"], ICONES["cal"], ICONES["maison"], yoon_aside("/"), kj_aside("/"))
     jsonld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NOM, "url": DOMAINE + "/", "inLanguage": "fr-SN", "potentialAction": {"@type": "SearchAction", "target": DOMAINE + "/recherche/?q={q}", "query-input": "required name=q"}},
               {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": DOMAINE, "logo": DOMAINE + "/icon-512.png", "founder": {"@type": "Person", "name": "Aurélien Mizeret"}}]
     page(chemin, "Impôts Sénégal : le nouveau Code général des impôts 2026 expliqué, CGI en vigueur", "Le CGI du Sénégal expliqué : impôt sur le revenu, CGU, TVA, CFCE, foncier, contrôle fiscal. Le projet de nouveau CGI 2026, mesure par mesure. Fiches, calculateurs, chiffres clés.", main, jsonld=jsonld)

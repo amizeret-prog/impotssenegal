@@ -1,0 +1,36 @@
+{
+ "name": "Sama Kaye, le carnet de l'indépendant",
+ "short_name": "Sama Kaye",
+ "description": "Caisse, tickets, factures et CGU pour les indépendants au Sénégal. En français et en wolof.",
+ "lang": "fr-SN",
+ "start_url": "/carnet/?src=icone",
+ "scope": "/carnet/",
+ "id": "/carnet/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#4A1220",
+ "theme_color": "#4A1220",
+ "categories": [
+  "finance",
+  "business",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "/carnet/icones/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/carnet/icones/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/carnet/icones/icone-masque-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
