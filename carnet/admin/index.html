@@ -22,8 +22,17 @@ textarea{width:100%;min-height:90px;border:1.5px solid #C9D3DD;border-radius:10p
 .mono{font-variant-numeric:tabular-nums}td input{min-height:36px;font-size:14px;width:170px}.num{font-weight:800;color:var(--encre);white-space:nowrap}.dim{color:var(--doux);font-size:13px}
 tr.surligne td{background:#FFF7DC}
 main{max-width:1240px}
+main>*{min-width:0}
+.ligne label input{width:100%}td.mono{white-space:nowrap}
+.vues{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--surf);padding:10px 0;border-bottom:1px solid var(--trait)}
+.vues button{background:#fff;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--trait);min-height:42px}.vues button[aria-pressed=true]{background:var(--b9);color:#fff;box-shadow:none}
+.vues #actu{margin-left:auto}.pastille{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--or);color:var(--encre);font-size:13px;line-height:22px;text-align:center;margin-left:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px}.chips button{min-height:32px;font-size:13.5px;padding:0 12px;background:var(--surf);color:var(--encre);border-radius:16px}.chips button[aria-pressed=true]{background:var(--encre);color:#fff}
+.vide{padding:16px;border-radius:12px;background:var(--surf);color:var(--doux);font-size:14.5px}.vide b{color:var(--encre)}
+.fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}.fiche{border:1px solid var(--trait);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start;font-size:14.5px}.fiche h3{margin:0;font-size:16px;color:var(--encre)}.fiche .pied{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.intro{margin:-4px 0 12px}.kpi-alerte b{color:#8A5A0B}
 </style></head><body>
-<header><h1>Sama Kaye · registre des paiements</h1><p>Les paiements Orange Money arrivent tous sur le 78 991 47 76. Chaque demande porte un numéro SK-0001, SK-0002… pour s'y retrouver.</p></header>
+<header><h1>Sama Kaye · administration</h1><p>Tout ce qui se paie sur les trois sites arrive sur le 78 991 47 76 : abonnements Pro, documents, fiches cabinets et licences de groupe. Chaque demande porte un numéro SK-0001, SK-0002…, dans un seul registre.</p></header>
 <main id="m"><div class="carte"><p>Chargement…</p></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
@@ -39,7 +48,7 @@ const tel = t => /^\+/.test(t || '') ? t : String(t || '').replace(/(\d{2})(\d{3
 const normTel = t => { let d = String(t || '').replace(/\D/g, ''); if (/^(00)?221[37]\d{8}$/.test(d)) d = d.slice(-9); return d; };
 const LIB = { demande: 'Demandé, pas payé', en_attente: 'À vérifier', active: 'Activé', refuse: 'Refusé' };
 const ONG = [['en_attente', 'À vérifier'], ['demande', 'Demandes non payées'], ['active', 'Activés'], ['refuse', 'Refusés'], ['tout', 'Tout le registre']];
-let D = null, filtre = 'en_attente', cherche = '', surligne = null;
+let D = null, filtre = 'tout', cherche = '', surligne = null, vue = 'accueil', genre = 'tous';
 // Connexion avec un compte du carnet marqué administrateur : on reprend le jeton de l'appli si elle est ouverte sur ce navigateur.
 const jetonCarnet = { get() { try { return localStorage.getItem('sama-kaye-admin-jeton') || (JSON.parse(localStorage.getItem('sama-kaye-v1') || '{}').jeton) || ''; } catch (e) { return ''; } }, set(v) { try { v ? localStorage.setItem('sama-kaye-admin-jeton', v) : localStorage.removeItem('sama-kaye-admin-jeton'); } catch (e) {} } };
 let modeYoon = false;
@@ -62,19 +71,23 @@ const typeProduit = o => ((D.produits || []).find(x => x.id === o) || {}).type |
 const VLIB = { travail: 'Droit du travail, RH', secu: 'Sécurité sociale', fiscal: 'Fiscalité', compta: 'Comptabilité', paie: 'Paie', formation: 'Formation' };
 function detailVitrine(p) { const d = p.donnees || {}; return `<details><summary class="dim" style="cursor:pointer">Voir la fiche</summary><div class="xs" style="max-width:320px"><b>${esc(d.nom)}</b>, ${esc(d.ville)}<br>${(d.specialites || []).map(x => esc(VLIB[x] || x)).join(', ')}<br>${esc(d.description || '')}<br>${esc(d.tel || '')} ${esc(d.whatsapp || '')} ${esc(d.email || '')} ${esc(d.site || '')}</div></details>`; }
 function detailGroupe(p) { const d = p.donnees || {}; return `<details><summary class="dim" style="cursor:pointer">Voir le groupement</summary><div class="xs" style="max-width:320px"><b>${esc(d.groupement)}</b> (${esc(d.type || '')}), ${esc(d.ville)}<br>Responsable : ${esc(d.responsable)}<br>${d.membres ? 'Membres : ' + esc(d.membres) + '<br>' : ''}${esc(d.message || '')}</div></details>`; }
-const client = p => ({ nom: p.client_nom || p.carnet_comptes?.nom || '', tel: p.client_tel || p.carnet_comptes?.tel || '' });
+const genreDe = p => p.offre === 'an' ? 'pro' : ({ pdf: 'doc', vitrine: 'cabinet', groupe: 'groupe' })[typeProduit(p.offre)] || 'autre';
+const GEN = [['tous', 'Tout'], ['pro', 'Sama Kaye Pro'], ['doc', 'Documents'], ['cabinet', 'Fiches cabinets'], ['groupe', 'Groupements']];
+const VUES = [['accueil', 'À traiter'], ['registre', 'Registre'], ['cabinets', 'Cabinets'], ['outils', 'Outils']];
+const aujour = () => new Date().toISOString().slice(0, 10);
+const enLigne = p => p.statut === 'active' && p.publie && (!p.fin_le || p.fin_le >= aujour());
+const client = p => ({ nom: p.client_nom || p.carnet_comptes?.nom || p.donnees?.nom || p.donnees?.groupement || '', tel: p.client_tel || p.carnet_comptes?.tel || '' });
 function lignes() {
   const q = cherche.trim().toLowerCase(), qd = normTel(q);
-  return D.paiements.filter(p => (filtre === 'tout' || p.statut === filtre) && (!q || [p.numero, client(p).nom, p.reference, p.note].some(v => String(v || '').toLowerCase().includes(q)) || (qd.length >= 4 && [client(p).tel, p.tel_payeur].some(v => normTel(v).includes(qd)))));
+  return D.paiements.filter(p => (filtre === 'tout' || p.statut === filtre) && (genre === 'tous' || genreDe(p) === genre) && (!q || [p.numero, client(p).nom, p.reference, p.note].some(v => String(v || '').toLowerCase().includes(q)) || (qd.length >= 4 && [client(p).tel, p.tel_payeur].some(v => normTel(v).includes(qd)))));
 }
 async function codes(extra) {
   const z = document.getElementById('lcodes'); if (!z) return;
   try { const r = await appel(Object.assign({ a: 'admin_codes' }, extra || {}));
-    z.innerHTML = r.codes.length ? '<table><thead><tr><th>Code</th><th>Offre</th><th>Places utilisées</th><th>Note</th><th></th></tr></thead><tbody>' + r.codes.map(c => `<tr><td class="num">${esc(c.code)}</td><td>${c.mois} mois</td><td>${c.utilise} / ${c.places}</td><td>${esc(c.note || '')}</td><td><button class="${c.actif ? 'r' : 'v'}" data-code="${esc(c.code)}" data-actif="${c.actif ? '0' : '1'}">${c.actif ? 'Couper' : 'Réactiver'}</button></td></tr>`).join('') + '</tbody></table>' : 'Aucun code.';
+    z.innerHTML = r.codes.length ? '<div class="scroll"><table><thead><tr><th>Code</th><th>Offre</th><th>Places prises</th><th>État</th><th>Pour qui</th><th></th></tr></thead><tbody>' + r.codes.map(c => { const plein = c.utilise >= c.places; return `<tr><td class="num">${esc(c.code)}</td><td>${c.mois} mois offerts</td><td class="mono">${c.utilise} sur ${c.places}</td><td><span class="st ${!c.actif ? 'refuse' : plein ? 'demande' : 'active'}">${!c.actif ? 'Coupé' : plein ? 'Complet' : 'Actif'}</span></td><td>${esc(c.note || '')}</td><td><button class="${c.actif ? 'r' : 'v'}" data-code="${esc(c.code)}" data-actif="${c.actif ? '0' : '1'}">${c.actif ? 'Couper le code' : 'Réactiver'}</button></td></tr>`; }).join('') + '</tbody></table></div>' : '<div class="vide">Aucun code pour l’instant.</div>';
   } catch (x) { z.textContent = 'Échec : ' + x.message; }
 }
 async function charger() {
-  codes();
   try { D = await appel({ a: 'admin_liste' }); }
   catch (e) {
     if (!modeYoon && e.message === 'session') jetonCarnet.set('');
@@ -83,35 +96,66 @@ async function charger() {
   }
   peindre();
 }
+const aFaire = () => D.paiements.filter(p => p.statut === 'en_attente').length + (D.sms || []).filter(x => x.statut === 'a_verifier').length;
+function nav() { const a = aFaire(); return `<nav class="vues" aria-label="Rubriques">${VUES.map(([k, l]) => `<button data-vue="${k}" aria-pressed="${vue === k}">${l}${k === 'accueil' && a ? `<span class="pastille">${a}</span>` : ''}</button>`).join('')}<button class="c" id="actu" type="button">Actualiser</button></nav>`; }
 function peindre() {
-  const s = D.stats, P = D.paiements, now = new Date();
-  const act = P.filter(p => p.statut === 'active');
+  m.innerHTML = nav() + ({ accueil: vAccueil, registre: vRegistre, cabinets: vCabinets, outils: vOutils })[vue]() + '<p class="xs" style="text-align:center"><button class="c" id="deco">Se déconnecter</button></p>';
+  if (vue === 'cabinets') codes();
+}
+function vAccueil() {
+  const s = D.stats, P = D.paiements, now = new Date(), act = P.filter(p => p.statut === 'active');
   const mois = act.filter(p => { const d = new Date(p.traite_le); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }).reduce((t, p) => t + Number(p.montant), 0);
   const an = act.filter(p => new Date(p.traite_le).getFullYear() === now.getFullYear()).reduce((t, p) => t + Number(p.montant), 0);
-  const n = k => P.filter(p => p.statut === k).length;
-  const L = lignes();
-  m.innerHTML = `<div class="carte"><h2>En chiffres</h2><div class="stats"><div><b>${n('en_attente')}</b><span>paiements à vérifier</span></div><div><b class="mono">${fm(mois)} F</b><span>encaissé ce mois</span></div><div><b class="mono">${fm(an)} F</b><span>encaissé en ${now.getFullYear()}</span></div><div><b>${s.pro}</b><span>Pro actifs</span></div><div><b>${s.comptes}</b><span>comptes</span></div><div><b>${s.actifs_7j}</b><span>actifs sur 7 jours</span></div></div></div>
-  <div class="carte"><h2>Retrouver un paiement à partir du SMS</h2><p class="xs">Collez le SMS reçu sur votre Orange Money. La page lit le montant, le numéro et la référence, puis cherche la demande qui correspond.</p><textarea id="sms" placeholder="Collez ici le SMS d’Orange Money"></textarea><div style="margin-top:8px"><button id="lire">Chercher le paiement</button></div><div id="res"></div></div>
-  <div class="carte"><h2>Registre des paiements</h2>
-  <div class="onglets">${ONG.map(([k, l]) => `<button data-f="${k}" aria-pressed="${filtre === k}">${l} (${k === 'tout' ? P.length : n(k)})</button>`).join('')}</div>
+  const att = P.filter(p => p.statut === 'en_attente'), smsAv = (D.sms || []).filter(x => x.statut === 'a_verifier'), fiches = P.filter(enLigne).length;
+  const recents = P.filter(p => p.statut !== 'refuse').slice(0, 6);
+  return `<div class="carte"><h2>En chiffres</h2><div class="stats"><div class="${att.length ? 'kpi-alerte' : ''}"><b>${att.length}</b><span>paiements à vérifier</span></div><div><b class="mono">${fm(mois)} F</b><span>encaissé ce mois</span></div><div><b class="mono">${fm(an)} F</b><span>encaissé en ${now.getFullYear()}</span></div><div><b>${s.pro}</b><span>comptes Pro actifs</span></div><div><b>${s.comptes}</b><span>comptes Sama Kaye</span></div><div><b>${fiches}</b><span>fiches cabinets en ligne</span></div></div></div>
+  <div class="carte"><h2>Paiements à vérifier</h2>${att.length ? `<p class="xs intro">Le client dit avoir payé, mais aucun SMS n’a confirmé le paiement. Vérifiez sur votre Orange Money, recopiez la référence puis activez.</p>${tableau(att)}` : '<div class="vide"><b>Rien à vérifier.</b> Quand un client déclare un paiement que le téléphone n’a pas confirmé tout seul, il apparaît ici.</div>'}</div>
+  ${smsAv.length ? `<div class="carte"><h2>Messages de paiement sans demande</h2><p class="xs intro">Le téléphone a reçu ces paiements, sans trouver à quelle demande ils correspondent.</p>${tableSms(smsAv)}</div>` : ''}
+  <div class="carte"><h2>Retrouver un paiement à partir du SMS</h2><p class="xs intro">Collez le SMS reçu sur votre Orange Money. La page lit le montant, le numéro et la référence, puis cherche la demande qui correspond.</p><textarea id="sms" placeholder="Collez ici le SMS d’Orange Money"></textarea><div style="margin-top:8px"><button id="lire">Chercher le paiement</button></div><div id="res"></div></div>
+  <div class="carte"><h2>Dernières opérations</h2>${recents.length ? tableau(recents) + `<p class="xs" style="margin-top:10px"><button class="c" data-vue="registre">Voir tout le registre</button></p>` : '<div class="vide"><b>Le registre est vide.</b> La première commande portera le numéro SK-0001.</div>'}</div>`;
+}
+function vRegistre() {
+  const P = D.paiements, L = lignes(), n = k => P.filter(p => (genre === 'tous' || genreDe(p) === genre) && (k === 'tout' || p.statut === k)).length;
+  return `<div class="carte"><h2>Registre</h2>
+  <div class="chips" role="group" aria-label="Type">${GEN.map(([k, l]) => `<button data-g="${k}" aria-pressed="${genre === k}">${l}</button>`).join('')}</div>
+  <div class="onglets">${[['tout', 'Tout']].concat(ONG.filter(o => o[0] !== 'tout')).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filtre === k}">${l} (${n(k)})</button>`).join('')}</div>
   <div class="outils"><input id="q" type="search" placeholder="Chercher : SK-0042, nom, téléphone, référence" value="${esc(cherche)}"><button class="c" id="csv">Exporter (CSV)</button></div>
-  ${tableau(L)}</div>
-  ${messages()}
-  ${origines()}
-  <div class="carte" id="cartecodes"><h2>Codes d’invitation des cabinets</h2><p class="xs">Un cabinet qui saisit un code valable dans le formulaire de la page Cabinets est publié tout de suite, sans paiement ni relecture. Chaque code a un nombre de places ; coupez-le à tout moment. Une fiche publiée se retire depuis le registre (« Retirer du site »).</p><div id="lcodes" class="xs">Chargement…</div>
-  <form id="fc" style="margin-top:10px"><div class="ligne"><label style="max-width:170px">Code<input id="cc" placeholder="PIONNIER6" required maxlength="24"></label><label style="max-width:110px">Mois offerts<input id="cm" type="number" min="1" max="24" value="6" required></label><label style="max-width:110px">Places<input id="cp" type="number" min="1" max="500" value="3" required></label><label>Note<input id="cn" placeholder="Pour qui ?"></label><button type="submit">Créer</button></div></form></div>
-  <div class="carte" id="cartegroupe"><h2>Licence de groupe : activer Pro pour une liste de numéros</h2><p class="xs">Collez les numéros des membres, un par ligne ou séparés par des virgules (200 au plus). Un numéro qui n’a pas encore de compte recevra son Pro dès qu’il en créera un.</p><form id="fl"><textarea id="lt" placeholder="77 123 45 67&#10;78 234 56 78" required></textarea><div class="ligne" style="margin-top:8px"><label style="max-width:140px">Mois<input id="lm" type="number" min="1" max="36" value="12" required></label><label style="max-width:180px">Commande liée<input id="lp" placeholder="SK-0042 (facultatif)"></label><button type="submit">Activer</button></div></form><p class="xs" id="li"></p></div>
-  <div class="carte"><h2>Offrir des mois de Pro</h2><form id="fo" class="ligne"><label>Téléphone du compte<input id="ot" inputmode="tel" required></label><label style="max-width:140px">Mois<input id="om" type="number" min="1" max="36" value="12" required></label><button type="submit">Offrir</button></form><p class="xs" id="oi"></p></div>
-  <p class="xs" style="text-align:center"><button class="c" id="deco">Se déconnecter</button></p>`;
+  ${L.length ? tableau(L) : `<div class="vide">${P.length ? 'Aucune ligne pour ce filtre.' : '<b>Le registre est vide.</b> La première commande portera le numéro SK-0001.'}</div>`}</div>`;
+}
+function fiche(p) {
+  const d = p.donnees || {}, ok = enLigne(p);
+  const liens = [d.tel && tel(d.tel), d.whatsapp && 'WhatsApp ' + tel(d.whatsapp), d.email, d.site].filter(Boolean).map(esc).join('<br>');
+  return `<div class="fiche"><h3>${esc(d.nom || 'Sans nom')}</h3><span class="dim">${esc(d.ville || '')} · ${(d.specialites || []).map(x => esc(VLIB[x] || x)).join(', ')}</span>${d.description ? `<span>${esc(d.description)}</span>` : ''}<span class="dim">${liens}</span>
+  <span class="dim">${esc(p.numero)} · ${Number(p.montant) ? fm(p.montant) + ' F' : esc(p.note || 'offerte')}${p.fin_le ? ' · jusqu’au ' + jr(p.fin_le) : ''}</span>
+  <div class="pied"><span class="st ${ok ? 'active' : p.statut === 'active' ? 'demande' : p.statut}">${ok ? 'En ligne' : p.statut === 'active' ? (p.fin_le && p.fin_le < aujour() ? 'Expirée' : 'Hors ligne') : LIB[p.statut]}</span>${p.statut === 'active' ? `<button class="${p.publie ? 'r' : 'v'}" data-pub="${p.id}" data-etat="${p.publie ? '0' : '1'}">${p.publie ? 'Retirer du site' : 'Mettre en ligne'}</button>` : `<button class="c" data-voir="${p.id}">Voir le paiement</button>`}</div></div>`;
+}
+function vCabinets() {
+  const V = D.paiements.filter(p => typeProduit(p.offre) === 'vitrine' && p.statut !== 'refuse');
+  const ligne = V.filter(enLigne), attente = V.filter(p => p.statut === 'active' && !enLigne(p) && !(p.fin_le && p.fin_le < aujour())), paie = V.filter(p => p.statut === 'demande' || p.statut === 'en_attente');
+  const bloc = (t, L, vide) => `<h2 style="margin-top:4px">${t} (${L.length})</h2>${L.length ? `<div class="fiches">${L.map(fiche).join('')}</div>` : `<div class="vide">${vide}</div>`}`;
+  return `<div class="carte">${bloc('En ligne sur les trois sites', ligne, 'Aucune fiche en ligne. Une fiche publiée avec un code d’invitation apparaît ici tout de suite.')}
+  ${attente.length ? '<div style="height:16px"></div>' + bloc('Payées, à mettre en ligne', attente, '') : ''}
+  ${paie.length ? '<div style="height:16px"></div>' + bloc('En attente de paiement', paie, '') : ''}</div>
+  <div class="carte" id="cartecodes"><h2>Codes d’invitation</h2><p class="xs intro">Un cabinet qui saisit un code valable sur la page Cabinets est publié tout de suite, sans paiement et sans votre relecture. Chaque code a un nombre de places : une fois toutes prises, il ne marche plus. Une fiche indésirable se retire ci-dessus.</p><div id="lcodes" class="xs">Chargement…</div>
+  <h2 style="margin-top:18px;font-size:16px">Créer un code</h2><form id="fcode"><div class="ligne"><label style="max-width:180px">Code<input id="cc" placeholder="PIONNIER6" required maxlength="24" pattern="[A-Za-z0-9\-]{4,24}" title="4 à 24 lettres, chiffres ou tirets"></label><label style="max-width:120px">Mois offerts<input id="cm" type="number" min="1" max="24" value="6" required></label><label style="max-width:110px">Places<input id="cp" type="number" min="1" max="500" value="3" required></label><label>Pour qui<input id="cn" placeholder="Ex. : cabinets du groupe WhatsApp RH"></label><button type="submit">Créer le code</button></div></form><p class="xs" id="ci"></p></div>`;
+}
+function vOutils() {
+  return `${messages()}
+  <div class="carte" id="cartegroupe"><h2>Licence de groupe : activer Pro pour une liste de numéros</h2><p class="xs intro">Collez les numéros des membres, un par ligne ou séparés par des virgules (200 au plus). Un numéro qui n’a pas encore de compte recevra son Pro dès qu’il en créera un.</p><form id="fl"><textarea id="lt" placeholder="77 123 45 67&#10;78 234 56 78" required></textarea><div class="ligne" style="margin-top:8px"><label style="max-width:140px">Mois<input id="lm" type="number" min="1" max="36" value="12" required></label><label style="max-width:180px">Commande liée<input id="lp" placeholder="SK-0042 (facultatif)"></label><button type="submit">Activer</button></div></form><p class="xs" id="li"></p></div>
+  <div class="carte"><h2>Offrir des mois de Pro à un compte</h2><form id="fo" class="ligne"><label>Téléphone du compte<input id="ot" inputmode="tel" required></label><label style="max-width:140px">Mois<input id="om" type="number" min="1" max="36" value="12" required></label><button type="submit">Offrir</button></form><p class="xs" id="oi"></p></div>
+  ${origines()}`;
 }
 const LIBO = s => s === 'inconnue' || s === 'appli' ? 'Appli ouverte directement' : s === 'pied' ? 'Pied de page du site' : s === 'presentation' ? 'Page de présentation' : s === 'bilan' ? 'Bilan partagé sur WhatsApp' : s === 'affiche' ? 'Affiche sans relais' : /^relais-/.test(s) ? 'Affiche · ' + s.slice(7).replace(/-/g, ' ') : /^invitation-/.test(s) ? 'Popup · ' + s.slice(11) : /^bloc-/.test(s) ? 'Bloc · ' + s.slice(5) : /^cote-/.test(s) ? 'Colonne · ' + s.slice(5) : s;
 const LIBS = { active: 'Activé tout seul', a_verifier: 'À vérifier', ignore: 'Ignoré', doublon: 'Déjà utilisé' };
 function messages() {
   const S = D.sms || [];
   const adresse = D.sms_url ? `<details style="margin-top:10px"><summary class="xs" style="cursor:pointer">Adresse à mettre dans l’application du téléphone (secrète)</summary><p style="margin:8px 0"><code id="smsurl" style="word-break:break-all;font-size:13px">${esc(D.sms_url)}</code></p><button class="c" id="copieUrl" type="button">Copier l’adresse</button><p class="xs">Ne la partagez pas : quiconque la connaît peut envoyer des messages au registre. Pour la changer, demandez une nouvelle adresse à Claude.</p></details>` : '';
-  const lignes = S.length ? `<div class="scroll"><table><thead><tr><th>Reçu</th><th>Message</th><th>Lu</th><th>Résultat</th></tr></thead><tbody>${S.map(m => { const p = D.paiements.find(q => q.id === m.paiement_id); return `<tr><td class="mono">${dt(m.recu_le)}<br><span class="dim">${esc(m.source)}</span></td><td style="max-width:420px">${esc(m.texte)}</td><td class="mono">${m.montant ? fm(m.montant) + ' F' : '?'}<br><span class="dim">${m.tel ? tel(m.tel) : ''}${m.reference ? '<br>' + esc(m.reference) : ''}</span></td><td><span class="st ${m.statut === 'active' ? 'active' : m.statut === 'a_verifier' ? 'en_attente' : 'demande'}">${LIBS[m.statut]}</span><br><span class="dim">${esc(m.motif || '')}</span>${p ? `<br><button class="c" data-voir="${p.id}" style="min-height:34px;margin-top:4px">Voir ${esc(p.numero)}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="xs">Aucun message reçu pour l’instant. Dès que l’application du téléphone sera branchée, chaque SMS Orange Money et chaque notification Wave apparaîtra ici.</p>';
+  const lignes = S.length ? tableSms(S) : '<div class="vide">Aucun message reçu pour l’instant. Dès que l’application du téléphone sera branchée, chaque SMS Orange Money et chaque notification Wave apparaîtra ici.</div>';
   const a = S.filter(m => m.statut === 'a_verifier').length;
   return `<div class="carte"><h2>Messages reçus sur le 78 991 47 76${a ? ` · ${a} à vérifier` : ''}</h2><p class="xs">Le téléphone envoie ici chaque SMS Orange Money et chaque notification Wave. Quand le montant correspond à une demande et que le numéro qui a payé ou la référence correspondent aussi, le Pro s’active tout seul. Sinon, le message reste « à vérifier » et vous activez depuis le registre.${D.sms_auto === false ? ' <b>L’activation automatique est coupée.</b>' : ''}</p>${lignes}${adresse}</div>`;
+}
+function tableSms(S) {
+  return `<div class="scroll"><table><thead><tr><th>Reçu</th><th>Message</th><th>Lu</th><th>Résultat</th></tr></thead><tbody>${S.map(x => { const p = D.paiements.find(q => q.id === x.paiement_id); return `<tr><td class="mono">${dt(x.recu_le)}<br><span class="dim">${esc(x.source)}</span></td><td style="max-width:420px">${esc(x.texte)}</td><td class="mono">${x.montant ? fm(x.montant) + ' F' : '?'}<br><span class="dim">${x.tel ? tel(x.tel) : ''}${x.reference ? '<br>' + esc(x.reference) : ''}</span></td><td><span class="st ${x.statut === 'active' ? 'active' : x.statut === 'a_verifier' ? 'en_attente' : 'demande'}">${LIBS[x.statut]}</span><br><span class="dim">${esc(x.motif || '')}</span>${p ? `<br><button class="c" data-voir="${p.id}" style="min-height:34px;margin-top:4px">Voir ${esc(p.numero)}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function origines() {
   const O = Object.entries(D.origines || {}).sort((a, b) => b[1].total - a[1].total);
@@ -163,16 +207,19 @@ m.addEventListener('click', async e => {
   if (b.id === 'lire') { rapprocher(); return; }
   if (b.id === 'csv') { csv(); return; }
   if (b.id === 'copieUrl') { try { await navigator.clipboard.writeText(D.sms_url); b.textContent = 'Adresse copiée'; } catch (x) { b.textContent = 'Copie impossible : sélectionnez le texte'; } return; }
+  if (b.dataset.vue) { vue = b.dataset.vue; surligne = null; peindre(); window.scrollTo(0, 0); return; }
+  if (b.id === 'actu') { b.disabled = true; b.textContent = 'Actualisation…'; await charger(); return; }
+  if (b.dataset.g) { genre = b.dataset.g; peindre(); return; }
   if (b.dataset.f) { filtre = b.dataset.f; peindre(); return; }
-  if (b.dataset.voir) { const p = D.paiements.find(q => q.id == b.dataset.voir); filtre = p.statut; surligne = p.id; cherche = ''; peindre(); document.getElementById('p' + p.id)?.scrollIntoView({ block: 'center' }); return; }
+  if (b.dataset.voir) { const p = D.paiements.find(q => q.id == b.dataset.voir); vue = 'registre'; genre = 'tous'; filtre = 'tout'; surligne = p.id; cherche = ''; peindre(); document.getElementById('p' + p.id)?.scrollIntoView({ block: 'center' }); return; }
   if (b.dataset.code) { b.disabled = true; await codes({ basculer: b.dataset.code, actif: b.dataset.actif === '1' }); return; }
   if (b.dataset.pub) { b.disabled = true; try { await appel({ a: 'admin_publier', id: b.dataset.pub, publie: b.dataset.etat === '1' }); surligne = Number(b.dataset.pub); await charger(); } catch (x) { b.disabled = false; alert('Échec : ' + x.message); } return; }
-  if (b.dataset.groupe) { const p = D.paiements.find(q => q.id == b.dataset.groupe); const c = document.getElementById('cartegroupe'); document.getElementById('lp').value = p.numero; document.getElementById('lm').value = 12; if (p.donnees && p.donnees.membres) document.getElementById('lt').value = p.donnees.membres; c.scrollIntoView({ block: 'center' }); document.getElementById('lt').focus(); return; }
+  if (b.dataset.groupe) { const p = D.paiements.find(q => q.id == b.dataset.groupe); vue = 'outils'; peindre(); const c = document.getElementById('cartegroupe'); document.getElementById('lp').value = p.numero; document.getElementById('lm').value = 12; if (p.donnees && p.donnees.membres) document.getElementById('lt').value = p.donnees.membres; c.scrollIntoView({ block: 'center' }); document.getElementById('lt').focus(); return; }
   const id = b.dataset.ok || b.dataset.no; if (!id) return;
   const ref = b.dataset.refsms ?? m.querySelector(`[data-ref="${id}"]`)?.value ?? '';
   b.disabled = true;
   try { const r = await appel({ a: 'admin_traiter', id, statut: b.dataset.ok ? 'active' : 'refuse', ref }); if (r && r.ok === false) throw new Error(r.erreur); surligne = Number(id); await charger(); }
-  catch (x) { b.disabled = false; const res = document.getElementById('res'); res.innerHTML = `<div class="res ko"><b>Échec : ${esc(x.message === 'ref_deja' ? 'cette référence Orange Money est déjà enregistrée sur un autre paiement.' : x.message)}</b></div>`; res.scrollIntoView({ block: 'center' }); }
+  catch (x) { b.disabled = false; const res = document.getElementById('res'); if (!res) { alert('Échec : ' + (x.message === 'ref_deja' ? 'cette référence Orange Money est déjà enregistrée sur un autre paiement.' : x.message)); return; } res.innerHTML = `<div class="res ko"><b>Échec : ${esc(x.message === 'ref_deja' ? 'cette référence Orange Money est déjà enregistrée sur un autre paiement.' : x.message)}</b></div>`; res.scrollIntoView({ block: 'center' }); }
 });
 m.addEventListener('input', e => { if (e.target.id === 'q') { cherche = e.target.value; const pos = e.target.selectionStart; peindre(); const q = document.getElementById('q'); q.focus(); q.setSelectionRange(pos, pos); } });
 m.addEventListener('submit', async e => {
@@ -192,7 +239,7 @@ m.addEventListener('submit', async e => {
     if (error) { document.getElementById('er').textContent = 'Connexion refusée.'; return; }
     return charger();
   }
-  if (e.target.id === 'fc') { await codes({ creer: true, code: document.getElementById('cc').value, mois: document.getElementById('cm').value, places: document.getElementById('cp').value, note: document.getElementById('cn').value }); e.target.reset(); return; }
+  if (e.target.id === 'fcode') { const ci = document.getElementById('ci'); ci.textContent = ''; const code = document.getElementById('cc').value.trim().toUpperCase(); await codes({ creer: true, code, code: document.getElementById('cc').value, mois: document.getElementById('cm').value, places: document.getElementById('cp').value, note: document.getElementById('cn').value }); e.target.reset(); ci.textContent = 'Code ' + code + ' créé. Donnez-le aux cabinets choisis, avec le lien droitdutravailsenegal.com/cabinets/#referencer.'; return; }
   if (e.target.id === 'fl') {
     const i = document.getElementById('li'), num = document.getElementById('lp').value.trim().toUpperCase(), p = D.paiements.find(q => q.numero === num);
     try { const r = await appel({ a: 'admin_offrir_liste', tels: document.getElementById('lt').value, mois: document.getElementById('lm').value, paiement: p ? p.id : null }); i.textContent = `${r.actives} compte(s) passé(s) en Pro, ${r.en_attente} numéro(s) en attente de création de compte.` + (r.refuses && r.refuses.length ? ' Numéros illisibles : ' + r.refuses.join(', ') : ''); } catch (x) { i.textContent = 'Échec : ' + x.message; }
