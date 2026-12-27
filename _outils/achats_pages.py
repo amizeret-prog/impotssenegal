@@ -32,6 +32,7 @@ def champ(nom, label, type_='text', aide='', req=False, val='', large=False, opt
     return '<div class="%s"><label for="%s">%s%s%s</label>%s</div>' % (cls, nom, E(label), ' *' if req else '', a, w)
 
 def formulaire(produit, titre, prix, champs, bouton, verifier='', detail=''):
+    champs = [re.sub(r'\b(id|for)="([^"]+)"', lambda m: '%s="%s-%s"' % (m.group(1), produit, m.group(2)), c) for c in champs]
     return ('<form class="calc sk-form" data-achat="%s" data-titre="%s" data-prix="%d"%s%s><div class="calc-champs">%s</div>'
             '<p class="sk-form-err sk-err" role="alert"></p><p><button class="bouton bouton-soleil" type="submit">%s, %s</button></p>'
             '<p class="aide">* champs obligatoires. Paiement unique par Orange Money ; le PDF est prêt dès que le paiement est vérifié.</p></form>') % (
