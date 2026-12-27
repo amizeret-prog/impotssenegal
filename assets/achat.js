@@ -21,7 +21,7 @@
   var CHAMPS = {
     plancher: 'L\'indemnité prévue est inférieure à l\'indemnité de licenciement minimale calculée sur le salaire et l\'ancienneté indiqués (art. 128). Augmentez-la, ou vérifiez le salaire moyen.',
     effet: 'Vérifiez les dates : la date de fin doit être postérieure à la date d\'entrée.',
-    date_entretien: 'Indiquez la date de la demande d\'explication ou de l\'entretien préalable : le licenciement doit être précédé de l\'une ou de l\'autre (art. 150).',
+    date_entretien: 'Indiquez la date de la demande d\'explication ou de l\'entretien préalable : toute sanction doit être précédée de l\'une ou de l\'autre (art. 236).',
     lignes: 'Indiquez au moins une somme versée, avec son montant.',
     specialites: 'Cochez au moins une spécialité.',
     resultat: 'Faites d\'abord le calcul.',
