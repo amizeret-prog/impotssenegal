@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affiche Sama Kaye à imprimer</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Jakarta;font-weight:200 800;font-display:swap;src:url(/carnet/police/jakarta-latin.woff2?v=1) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:Jakarta;font-weight:200 800;font-display:swap;src:url(/carnet/police/jakarta-latin-ext.woff2?v=1) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
+:root{--b9:#4A1220;--b7:#8A2638;--or:#F5B800;--encre:#0F1724;--texte:#2A3646;--doux:#5E6B7A}
+*{box-sizing:border-box}html,body{margin:0;background:#E9E4E5;font-family:Jakarta,system-ui,sans-serif;color:var(--texte)}
+.outils{max-width:860px;margin:0 auto;padding:18px 16px;display:grid;gap:10px}
+.outils h1{margin:0;font-size:22px;color:var(--encre)}.outils p{margin:0;font-size:15px}
+.outils form{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.outils label{display:grid;gap:4px;font-weight:600;font-size:14px;color:var(--encre);flex:1;min-width:220px}
+.outils input{min-height:46px;border:1.5px solid #C9D3DD;border-radius:10px;padding:0 12px;font:inherit;background:#fff}
+.outils button{min-height:46px;border:0;border-radius:10px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--b9);color:#fff}
+.outils code{background:#fff;border-radius:6px;padding:2px 6px;font-size:13.5px}
+.feuille{width:210mm;height:296.5mm;margin:0 auto 30px;background:#fff;box-shadow:0 10px 40px #0002;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.haut{background:var(--b9);color:#fff;padding:12mm 16mm 10mm;display:grid;gap:6mm}
+.marque{display:flex;align-items:center;gap:4mm;font-weight:800;font-size:9mm;letter-spacing:-.02em}.marque i{width:13mm;height:13mm;border-radius:3.5mm;background:var(--or);display:grid;place-items:center}.marque i svg{width:8.5mm;height:8.5mm;color:var(--b9)}
+.marque small{display:block;font-size:4.4mm;font-weight:600;color:var(--or);letter-spacing:0;margin-top:1mm}
+h2{margin:0;font-size:13.5mm;line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.wo{font-size:6.4mm;color:#F4DCE1;font-weight:600;margin-top:-3mm}
+.corps{display:grid;grid-template-columns:1fr 72mm;gap:10mm;padding:11mm 16mm 0;align-items:start}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:6.5mm}
+.points li{display:grid;grid-template-columns:13mm 1fr;gap:5mm;align-items:start}
+.points i{width:13mm;height:13mm;border-radius:50%;background:#FBF1F3;color:var(--b7);display:grid;place-items:center}.points i svg{width:7mm;height:7mm}
+.points b{display:block;font-size:6.2mm;line-height:1.15;color:var(--encre);font-weight:750}
+.points span{display:block;font-size:4.6mm;line-height:1.35;color:var(--doux);margin-top:1.5mm}
+.points em{display:block;font-style:normal;font-size:4.2mm;color:var(--b7);margin-top:1mm;font-weight:600}
+.qr{border:1.2mm solid var(--b9);border-radius:6mm;padding:5mm;display:grid;gap:3mm;justify-items:center;text-align:center}
+.qr svg{width:58mm;height:58mm;display:block}
+.qr b{font-size:5mm;color:var(--encre);line-height:1.2}.qr span{font-size:3.8mm;color:var(--doux);line-height:1.3}
+.adresse{margin:7mm 16mm 0;padding:5mm 6mm;border-radius:4mm;background:#FFF7DC;display:flex;justify-content:space-between;gap:6mm;align-items:center}
+.adresse b{font-size:6.4mm;color:var(--encre);letter-spacing:-.01em}.adresse span{font-size:4mm;color:var(--texte);text-align:right}
+.bas{margin-top:auto;padding:5mm 16mm 11mm;display:flex;justify-content:space-between;gap:8mm;align-items:flex-end;border-top:.5mm solid #EAD7DB}
+.bas .badges{display:flex;gap:3mm;flex-wrap:wrap}.bas .badges span{border:.4mm solid #D9C2C7;border-radius:20mm;padding:1.6mm 4mm;font-size:4.2mm;font-weight:700;color:var(--b9)}
+.bas .relais{font-size:4mm;color:var(--doux);text-align:right;line-height:1.35}.bas .relais b{display:block;color:var(--encre);font-size:4.8mm}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff}.outils{display:none}.feuille{margin:0;box-shadow:none;page-break-after:always}}
+@media screen and (max-width:900px){.feuille{transform-origin:top center;transform:scale(calc((100vw - 24px) / 794px));margin-bottom:calc((100vw - 24px) / 794px * 1123px - 1123px + 30px)}}
+</style></head><body>
+<div class="outils">
+<h1>Affiche Sama Kaye à imprimer (A4)</h1>
+<p>Tapez le nom du lieu ou de l'association qui affiche le poster : le code QR porte son code de suivi, ce qui permet de voir combien d'inscriptions vient de chaque relais.</p>
+<form id="f"><label>Relais (marché, association, GIE, boutique)<input id="r" maxlength="60" placeholder="Ex. : Marché Sandaga, GIE des couturières de Thiès"></label><button type="submit">Mettre à jour</button><button type="button" id="imp">Imprimer</button></form>
+<p>Lien du code QR : <code id="lien"></code></p>
+</div>
+<div class="feuille">
+  <div class="haut">
+    <div class="marque"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg></i><div>Sama Kaye<small>le carnet de l'indépendant</small></div></div>
+    <h2>Votre caisse dans votre téléphone.</h2>
+    <p class="wo">Sa kees ci sa telefon.</p>
+  </div>
+  <div class="corps">
+    <ul class="points">
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></i><div><b>Sachez ce que vous gagnez</b><span>Notez chaque vente et chaque dépense en deux touches. Le carnet calcule ce qui reste en caisse.</span><em>Xam li ngay gañe.</em></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></svg></i><div><b>Gardez vos tickets</b><span>Prenez en photo le ticket ou la facture au moment de l'achat.</span><em>Denc say resi.</em></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" /></svg></i><div><b>Préparez votre CGU</b><span>Le montant à mettre de côté et les dates à respecter, chaque jour.</span><em>Xam sa impo balaa ngay fay.</em></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" /> <path d="M12 17.5v-11" /></svg></i><div><b>Faites vos factures</b><span>Avec votre NINEA, prêtes à envoyer sur WhatsApp.</span><em>Defal say fàktiir.</em></div></li>
+    </ul>
+    <div class="qr"><div id="qr"></div><b>Scannez avec l'appareil photo</b><span>Scannal ak kamera telefon bi</span></div>
+  </div>
+  <div class="adresse"><b>impotssenegal.com/carnet</b><span>Commerçants, artisans, prestataires du Sénégal</span></div>
+  <div class="bas"><div class="badges"><span>Gratuit</span><span>Français et wolof</span><span>Sans connexion</span></div><div class="relais" id="rel"></div></div>
+</div>
+<script src="/carnet/affiche/qr.js"></script>
+<script>
+(function () {
+  var r = document.getElementById('r'), q = new URLSearchParams(location.search).get('relais') || '';
+  r.value = q;
+  function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
+  function maj() {
+    var nom = r.value.trim(), s = slug(nom), url = 'https://impotssenegal.com/carnet/?src=' + (s ? 'relais-' + s : 'affiche');
+    var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+    var n = qr.getModuleCount(), m = 2, t = n + m * 2, p = '';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (qr.isDark(y, x)) p += 'M' + (x + m) + ' ' + (y + m) + 'h1v1h-1z';
+    document.getElementById('qr').innerHTML = '<svg viewBox="0 0 ' + t + ' ' + t + '" shape-rendering="crispEdges" role="img" aria-label="Code QR vers Sama Kaye"><rect width="' + t + '" height="' + t + '" fill="#fff"/><path d="' + p + '" fill="#0F1724"/></svg>';
+    document.getElementById('lien').textContent = url;
+    document.getElementById('rel').innerHTML = nom ? 'Affiché par<b>' + nom.replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }) + '</b>' : '';
+    var u = new URL(location.href); if (nom) u.searchParams.set('relais', nom); else u.searchParams.delete('relais'); history.replaceState(null, '', u);
+  }
+  document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); maj(); });
+  document.getElementById('imp').addEventListener('click', function () { maj(); window.print(); });
+  maj();
+})();
+</script></body></html>

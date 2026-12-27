@@ -12,7 +12,7 @@ const app = document.getElementById('app');
 /* ---------- textes ---------- */
 const T = {
 fr: {
-  nom: 'Sama Kaye', reste: 'En caisse', bIn: 'J’ai reçu de l’argent', bInS: 'Une vente, un travail payé', bOut: 'J’ai dépensé', bOutS: 'Un achat, un transport, un loyer', guideT: 'Comment ça marche', guide1: 'Chaque fois qu’un client vous paie, touchez « J’ai reçu de l’argent » et tapez le montant.', guide2: 'Chaque fois que vous payez quelque chose, touchez « J’ai dépensé ». Prenez le ticket en photo si vous en avez un.', guide3: 'Sama Kaye fait les comptes : l’argent en caisse, ce que vous gagnez chaque mois, et l’impôt (CGU) à mettre de côté.', pourQui: 'Pour qui ?', pourQuiS: 'Les commerçants, artisans, prestataires et petits patrons du Sénégal qui veulent savoir où va leur argent, sans cahier ni comptable. Gratuit.', essai: 'Commencez maintenant : notez votre dernière vente.', g1s: 'Combien vous gagnez', g2s: 'Les preuves pour les impôts', g3s: 'Combien payer, et quand', introQui: 'Pour les commerçants, artisans et prestataires du Sénégal.', admin: 'Administration et registre des paiements', adminS: 'Activer les paiements Pro, offrir Pro à un numéro.', entre: 'Entrée', sorti: 'Sortie', entreL: 'Argent entré', sortiL: 'Argent sorti', moisE: 'Entré ce mois', moisS: 'Sorti ce mois',
+  nom: 'Sama Kaye', reste: 'En caisse', exT: 'Ceci est un exemple', exS: 'Trois lignes fictives pour vous montrer le carnet. Elles s’effacent dès votre première vraie ligne.', exB: 'Effacer l’exemple', exFin: 'Exemple effacé. Votre carnet commence.', jourT: 'Aujourd’hui', jourIn: 'reçu', jourOut: 'dépensé', jourNet: 'gagné', jourWa: 'Envoyer le bilan sur WhatsApp', jourMsg: (d, a, b, c) => `Mon bilan du ${d} avec Sama Kaye : reçu ${a}, dépensé ${b}, gagné ${c}. Le carnet gratuit des indépendants : impotssenegal.com/carnet/?src=bilan`, rapT: y => `Déclaration de CGU avant le 1er\u00a0mars ${y}`, rapS: y => `Vos deux registres et le total de vos ventes ${y - 1} sont prêts à imprimer.`, rapTx: y => `Déclaration de revenus avant le 30 avril ${y}`, rapSx: y => `Le total de vos recettes et dépenses ${y - 1} est prêt.`, rapB: 'Voir mon dossier', bIn: 'J’ai reçu de l’argent', bInS: 'Une vente, un travail payé', bOut: 'J’ai dépensé', bOutS: 'Un achat, un transport, un loyer', guideT: 'Comment ça marche', guide1: 'Chaque fois qu’un client vous paie, touchez « J’ai reçu de l’argent » et tapez le montant.', guide2: 'Chaque fois que vous payez quelque chose, touchez « J’ai dépensé ». Prenez le ticket en photo si vous en avez un.', guide3: 'Sama Kaye fait les comptes : l’argent en caisse, ce que vous gagnez chaque mois, et l’impôt (CGU) à mettre de côté.', pourQui: 'Pour qui ?', pourQuiS: 'Les commerçants, artisans, prestataires et petits patrons du Sénégal qui veulent savoir où va leur argent, sans cahier ni comptable. Gratuit.', essai: 'Commencez maintenant : notez votre dernière vente.', g1s: 'Combien vous gagnez', g2s: 'Les preuves pour les impôts', g3s: 'Combien payer, et quand', introQui: 'Pour les commerçants, artisans et prestataires du Sénégal.', admin: 'Administration et registre des paiements', adminS: 'Activer les paiements Pro, offrir Pro à un numéro.', entre: 'Entrée', sorti: 'Sortie', entreL: 'Argent entré', sortiL: 'Argent sorti', moisE: 'Entré ce mois', moisS: 'Sorti ce mois',
   n1: 'Carnet', n2: 'Factures', n3: 'Impôts', n4: 'Compte', auj: 'Aujourd’hui', hier: 'Hier', quoi: 'Pour quoi ?', quand: 'Quel jour ?', note: 'Précision (facultatif)', noteP: 'Ex. : client Fatou, 3 boubous',
   ok: 'Enregistrer', eff: 'Effacer', efface: 'Ligne effacée', ann: 'Annuler', ferm: 'Fermer', rien: 'Touchez « Entrée » quand l’argent arrive, « Sortie » quand il part.', ph: 'Photo du ticket ou de la facture', phC: 'Changer la photo', phV: 'Voir la photo', phAuto: 'Gardée sur ce téléphone', phPro: 'Sauvegardée en ligne avec Pro',
   sauve: 'Carnet sauvegardé', nonSauve: 'Pas encore sauvegardé', horsLigne: 'Hors connexion, envoi plus tard', envoi: 'Sauvegarde…',
@@ -34,7 +34,7 @@ fr: {
   w: { v: 'Vente', t: 'Travail', f: 'Facture', a: 'Autre', m: 'Marchandise', tr: 'Transport', te: 'Téléphone', l: 'Loyer', o: 'Outils', s: 'Salaires', r: 'Repas' },
 },
 wo: {
-  nom: 'Sama Kaye', reste: 'Li ma dese', bIn: 'Jot naa xaalis', bInS: 'Njaay, liggéey bu ñu fay', bOut: 'Génne naa xaalis', bOutS: 'Jënd, transpoor, kër', guideT: 'Naka lay doxe', guide1: 'Saa yu kiliyaan fay la, bësal « Jot naa xaalis » te bind ñaata.', guide2: 'Saa yu nga fay dara, bësal « Génne naa xaalis ». Nataalal resi bi su am.', guide3: 'Sama Kaye dina waññi : xaalis bi ci kees bi, li ngay gañe weer wu nekk, ak impo bi (CGU) nga war a denc.', pourQui: 'Ñan la jagool ?', pourQuiS: 'Jaaykat yi, liggéeykat yi ak boroom liggéey yu ndaw ci Senegaal yu bëgg xam fu seen xaalis di dem, te soxlawuñu kayit walla kontaabal. Ñu ngi koy jox ci neen.', essai: 'Tàmbaleel leegi : bindal sa njaay mu mujj.', g1s: 'Ñaata ngay gañe', g2s: 'Firnde yi ngir impo', g3s: 'Ñaata ngay fay, ak kañ', introQui: 'Ngir jaaykat yi, liggéeykat yi ak ñiy jaay seen liggéey ci Senegaal.', admin: 'Administration et registre des paiements', adminS: 'Activer les paiements Pro, offrir Pro à un numéro.', entre: 'Dugg', sorti: 'Génn', entreL: 'Xaalis bi dugg', sortiL: 'Xaalis bi génn', moisE: 'Dugg ci weer wii', moisS: 'Génn ci weer wii',
+  nom: 'Sama Kaye', reste: 'Li ma dese', exT: 'Lii misaal la', exS: 'Ñetti rëdd yu dëggul ngir won la kaye bi. Dañuy far bu nga bindee sa rëdd bu njëkk.', exB: 'Far misaal bi', exFin: 'Far nañu misaal bi. Sa kaye tàmbali na.', jourT: 'Tey', jourIn: 'dugg', jourOut: 'génn', jourNet: 'gañe', jourWa: 'Yónnee li nga def tey ci WhatsApp', jourMsg: (d, a, b, c) => `Li ma def ci ${d} ak Sama Kaye : dugg ${a}, génn ${b}, gañe ${c}. Kaye bu ñuy jox ci neen : impotssenegal.com/carnet/?src=bilan`, rapT: y => `Waxal sa CGU balaa 1 mars ${y}`, rapS: y => `Sa ñaari regiistar ak li nga jaay ci ${y - 1} pare nañu.`, rapTx: y => `Waxal sa njariñ balaa 30 awril ${y}`, rapSx: y => `Li dugg ak li génn ci ${y - 1} pare na.`, rapB: 'Gis sama dossier', bIn: 'Jot naa xaalis', bInS: 'Njaay, liggéey bu ñu fay', bOut: 'Génne naa xaalis', bOutS: 'Jënd, transpoor, kër', guideT: 'Naka lay doxe', guide1: 'Saa yu kiliyaan fay la, bësal « Jot naa xaalis » te bind ñaata.', guide2: 'Saa yu nga fay dara, bësal « Génne naa xaalis ». Nataalal resi bi su am.', guide3: 'Sama Kaye dina waññi : xaalis bi ci kees bi, li ngay gañe weer wu nekk, ak impo bi (CGU) nga war a denc.', pourQui: 'Ñan la jagool ?', pourQuiS: 'Jaaykat yi, liggéeykat yi ak boroom liggéey yu ndaw ci Senegaal yu bëgg xam fu seen xaalis di dem, te soxlawuñu kayit walla kontaabal. Ñu ngi koy jox ci neen.', essai: 'Tàmbaleel leegi : bindal sa njaay mu mujj.', g1s: 'Ñaata ngay gañe', g2s: 'Firnde yi ngir impo', g3s: 'Ñaata ngay fay, ak kañ', introQui: 'Ngir jaaykat yi, liggéeykat yi ak ñiy jaay seen liggéey ci Senegaal.', admin: 'Administration et registre des paiements', adminS: 'Activer les paiements Pro, offrir Pro à un numéro.', entre: 'Dugg', sorti: 'Génn', entreL: 'Xaalis bi dugg', sortiL: 'Xaalis bi génn', moisE: 'Dugg ci weer wii', moisS: 'Génn ci weer wii',
   n1: 'Kaye', n2: 'Fàktiir', n3: 'Impo', n4: 'Kont', auj: 'Tey', hier: 'Démb', quoi: 'Ci lan ?', quand: 'Ban bés ?', note: 'Leeral (bu la neexee)', noteP: 'Misaal : Faatu, 3 mbubb',
   ok: 'Denc', eff: 'Far', efface: 'Far nañu ko', ann: 'Delloo ko', ferm: 'Tëj', rien: 'Bësal « Dugg » bu xaalis duggee, « Génn » bu génnee.', ph: 'Nataalal resi bi walla fàktiir bi', phC: 'Soppi nataal bi', phV: 'Xool nataal bi', phAuto: 'Dencu na ci telefon bii', phPro: 'Pro dafay denc ko ci internet',
   sauve: 'Kaye bi dencu na', nonSauve: 'Dencagul', horsLigne: 'Amul internet, dinañu ko yónnee ginaaw', envoi: 'Ñu ngi koy denc…',
@@ -204,6 +204,38 @@ const iosSansInstall = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !n
 const installe = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const blocInstall = () => installe() || S.sansInstall ? '' : installer ? `<div class="inst">${ic('download')}<p>${t('inst')}</p><button id="installer">${t('instB')}</button><button class="ico" style="background:none;color:var(--doux)" id="ninst" aria-label="${t('ferm')}">${ic('x')}</button></div>` : iosSansInstall() ? `<div class="inst">${ic('download')}<p>${t('instIos')}</p><button class="ico" style="background:none;color:var(--doux)" id="ninst" aria-label="${t('ferm')}">${ic('x')}</button></div>` : '';
 
+const EXEMPLES = {
+  v: [['in', 25000, 'v', 'Exemple : 5 pagnes vendus', 0], ['out', 12000, 'm', 'Exemple : achat de tissu', 0], ['out', 1500, 'tr', 'Exemple : taxi pour le marché', 1]],
+  s: [['in', 15000, 't', 'Exemple : 3 coiffures', 0], ['out', 4000, 'm', 'Exemple : mèches et produits', 0], ['out', 1000, 'tr', 'Exemple : transport', 1]],
+  x: [['in', 50000, 't', 'Exemple : une consultation', 0], ['out', 5000, 'te', 'Exemple : crédit internet', 0], ['out', 2500, 'r', 'Exemple : déjeuner client', 1]],
+};
+function mettreExemple() {
+  if (S.exVu || S.list.length) return;
+  S.exVu = true;
+  for (const [k, a, wc, n, j] of EXEMPLES[S.job] || EXEMPLES.s) S.list.push({ id: 'ex' + uid(), c: Date.now() - j * 864e5, d: ago(j), k, a, w: wc, n, r: 0, s: true, dm: true });
+}
+const aExemple = () => S.list.some(x => x.dm);
+function blocExemple() {
+  if (!aExemple()) return '';
+  return `<div class="exemple">${ic('info', 20)}<div><b>${t('exT')}</b><p>${t('exS')}</p><button class="btn lien" id="exFar">${t('exB')}</button></div></div>`;
+}
+function blocJour() {
+  const L = vivants().filter(x => x.d === ago(0) && !x.dm);
+  if (!L.length) return '';
+  const a = L.filter(x => x.k === 'in').reduce((q, x) => q + net(x), 0), b = L.filter(x => x.k === 'out').reduce((q, x) => q + net(x), 0);
+  const d = new Date(), jj = `${d.getDate()}/${d.getMonth() + 1}`;
+  const msg = t('jourMsg')(jj, F(a), F(b), F(a - b)).replace(/\u00a0/g, ' ');
+  return `<div class="jourb"><div class="l"><b>${t('jourT')}</b><span class="n"><i class="in">${a ? '+' + NB : ''}${F(a)}</i> ${t('jourIn')}</span><span class="n"><i class="out">${b ? '−' + NB : ''}${F(b)}</i> ${t('jourOut')}</span><span class="n"><i>${F(a - b)}</i> ${t('jourNet')}</span></div><a class="wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('message-circle', 20)}${t('jourWa')}</a></div>`;
+}
+function blocRappel() {
+  const d = new Date(), y = d.getFullYear(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  if (S.rappelVu === y || !S.job) return '';
+  const x = S.job === 'x';
+  if (x ? !(md >= 320 && md <= 430) : !(md >= 110 && md <= 229)) return '';
+  if (!vivants().some(q => q.d.startsWith((y - 1) + '-') && !q.dm)) return '';
+  return `<div class="rappel">${ic('calendar-clock', 24)}<div><b>${x ? t('rapTx')(y) : t('rapT')(y)}</b><p>${x ? t('rapSx')(y) : t('rapS')(y)}</p><div class="rb"><button class="btn or" id="dossierRappel">${t('rapB')}${estPro() ? '' : ' · Pro'}</button><button class="btn lien" id="rappelNon">${t('ferm')}</button></div></div></div>`;
+}
+
 const V = {
   intro() {
     const met = [['v', 'j1', 'j1s', 'store'], ['s', 'j2', 'j2s', 'scissors'], ['x', 'j3', 'j3s', 'stethoscope']];
@@ -220,7 +252,7 @@ const V = {
     const L = [...vivants()].sort((a, b) => b.d.localeCompare(a.d) || (b.c || 0) - (a.c || 0)).slice(0, S.tout ? 99999 : 40);
     return `<header>${barre()}<div class="solde"><p>${t('reste')}</p><p class="big n">${F(r)}</p>${dit(r)}</div><div class="mois"><div><span>${t('moisE')}</span><b class="n">${F(im)}</b></div><div><span>${t('moisS')}</span><b class="n">${F(om)}</b></div></div>${etatHtml()}</header>
     <div class="actions"><button class="act e" id="add-in"><i>${ic('plus', 28)}</i><span><b>${t('bIn')}</b><small>${t('bInS')}</small></span>${ic('chevron-right', 22)}</button><button class="act s" id="add-out"><i>${ic('minus', 28)}</i><span><b>${t('bOut')}</b><small>${t('bOutS')}</small></span>${ic('chevron-right', 22)}</button></div>
-    <div class="pad">${blocInstall()}${L.length ? `<div>${L.map(x => { const h = x.d !== last ? `<p class="jour">${jourLib(x.d)}</p>` : ''; last = x.d; return h + `<button class="lig" data-voir="${esc(x.id)}"><span class="pic">${ic(ICO[x.w] || 'coins', 22)}${x.ph || x.p ? `<em>${ic('camera')}</em>` : ''}</span><span><strong>${esc(w(x.w))}</strong>${x.n ? `<small>${esc(x.n)}</small>` : ''}</span><span class="m n ${x.k}">${x.k === 'in' ? '+' : '−'}${NB}${F(net(x))}</span></button>`; }).join('')}</div>${vivants().length > 40 && !S.tout ? `<button class="btn clair" id="tout">${ic('chevron-right')}…</button>` : ''}` : `<div class="guide"><p class="essai">${ic('arrow-up', 18)}${t('essai')}</p><h3>${t('guideT')}</h3><ol>${[['plus', 'guide1', 'e'], ['minus', 'guide2', 's'], ['calculator', 'guide3', '']].map(([i, k, c]) => `<li><i class="${c}">${ic(i, 20)}</i><span>${t(k)}</span></li>`).join('')}</ol><div class="qui"><b>${t('pourQui')}</b><p>${t('pourQuiS')}</p></div></div>`}</div>`;
+    <div class="pad">${blocRappel()}${blocExemple()}${blocJour()}${blocInstall()}${L.length ? `<div>${L.map(x => { const h = x.d !== last ? `<p class="jour">${jourLib(x.d)}</p>` : ''; last = x.d; return h + `<button class="lig" data-voir="${esc(x.id)}"><span class="pic">${ic(ICO[x.w] || 'coins', 22)}${x.ph || x.p ? `<em>${ic('camera')}</em>` : ''}</span><span><strong>${esc(w(x.w))}</strong>${x.n ? `<small>${esc(x.n)}</small>` : ''}</span><span class="m n ${x.k}">${x.k === 'in' ? '+' : '−'}${NB}${F(net(x))}</span></button>`; }).join('')}</div>${vivants().length > 40 && !S.tout ? `<button class="btn clair" id="tout">${ic('chevron-right')}…</button>` : ''}` : `<div class="guide"><p class="essai">${ic('arrow-up', 18)}${t('essai')}</p><h3>${t('guideT')}</h3><ol>${[['plus', 'guide1', 'e'], ['minus', 'guide2', 's'], ['calculator', 'guide3', '']].map(([i, k, c]) => `<li><i class="${c}">${ic(i, 20)}</i><span>${t(k)}</span></li>`).join('')}</ol><div class="qui"><b>${t('pourQui')}</b><p>${t('pourQuiS')}</p></div></div>`}</div>`;
   },
   i() {
     if (!S.job) return `<header>${barre()}</header><div class="pad">${choixMetier()}</div>`;
@@ -411,7 +443,7 @@ app.addEventListener('click', async e => {
   if (d.tab) { S.tab = d.tab; if (S.intro && d.tab === 'm') { S.intro = false; ouvrir('conn'); return; } sheet = null; toast = null; try { speechSynthesis.cancel(); } catch (x) {} draw(); scrollTo(0, 0); return; }
   if (d.lang) { S.lang = d.lang; S.cdirty = true; plusTard(); draw(); return; }
   if (id === 'parler') { try { parler(); } catch (x) {} return; }
-  if (d.job) { S.job = d.job; S.cdirty = true; if (S.intro) { S.intro = false; S.tab = 'c'; } else S.tab = 'i'; plusTard(); draw(); scrollTo(0, 0); return; }
+  if (d.job) { S.job = d.job; S.cdirty = true; if (S.intro) { S.intro = false; S.tab = 'c'; mettreExemple(); } else S.tab = 'i'; plusTard(); draw(); scrollTo(0, 0); return; }
   if (id === 'installer' && installer) { installer.prompt(); try { await installer.userChoice; } catch (x) {} installer = null; draw(); return; }
   if (id === 'ninst') { S.sansInstall = true; draw(); return; }
   if (id === 'add-in' || id === 'add-out') { const k = id.slice(4); ouvrir('saisie', { k, a: 0, w: k === 'in' ? (S.job === 'v' ? 'v' : 't') : 'm', d: null, n: '' }); setTimeout(() => app.querySelector('#amt')?.focus({ preventScroll: true }), 50); return; }
@@ -424,10 +456,11 @@ app.addEventListener('click', async e => {
     if (!sheet.a) return;
     const x = { id: uid(), c: Date.now(), d: sheet.d || ago(0), k: sheet.k, a: sheet.a, w: sheet.w, n: (app.querySelector('#nt')?.value || '').trim().slice(0, 120), r: 0, s: false };
     if (sheet.blob) { try { await idb.put(x.id, sheet.blob); x.ph = true; } catch (err) {} }
-    S.list.push(x); sheet = null; draw(); plusTard(); return;
+    const avaitEx = aExemple(); if (avaitEx) S.list = S.list.filter(q => !q.dm);
+    S.list.push(x); sheet = null; draw(); plusTard(); if (avaitEx) tell(t('exFin')); return;
   }
   if (d.voir) { ouvrir('voir', { id: d.voir }); const x = S.list.find(q => q.id === d.voir); if (x && (x.ph || x.p)) { const u = await urlPhoto(x); if (u && sheet && sheet.id === d.voir) { sheet.url = u; draw(); } } return; }
-  if (d.del) { const x = S.list.find(q => q.id === d.del); if (!x) return; x.x = true; x.s = false; sheet = null; plusTard(); tell(t('efface'), () => { x.x = false; x.s = false; plusTard(); }); return; }
+  if (d.del) { const x = S.list.find(q => q.id === d.del); if (!x) return; if (x.dm) { S.list = S.list.filter(q => q !== x); sheet = null; sauver(); draw(); return; } x.x = true; x.s = false; sheet = null; plusTard(); tell(t('efface'), () => { x.x = false; x.s = false; plusTard(); }); return; }
   if (id === 'undo') { toast.u(); toast = null; draw(); return; }
   if (id === 'tout') { S.tout = 1; draw(); return; }
   if (id === 'copy') { const s = [t('nom'), ...[...vivants()].sort((a, b) => a.d.localeCompare(b.d)).map(x => `${x.d.split('-').reverse().join('/')}  ${x.k === 'in' ? '+' : '-'}${fm(x.a)} F  ${w(x.w)}${x.n ? ' (' + x.n + ')' : ''}`)].join('\n'); try { await navigator.clipboard.writeText(s); tell(t('copie')); } catch (x) { tell(t('nocop')); } return; }
@@ -435,6 +468,9 @@ app.addEventListener('click', async e => {
   if (id === 'job') { S.job = null; draw(); scrollTo(0, 0); return; }
   if (d.year) { S.year = +d.year; draw(); return; }
   if (d.done) { S.done[d.done] = !S.done[d.done]; draw(); return; }
+  if (id === 'exFar') { S.list = S.list.filter(q => !q.dm); sauver(); draw(); return; }
+  if (id === 'rappelNon') { S.rappelVu = new Date().getFullYear(); sauver(); draw(); return; }
+  if (id === 'dossierRappel') { if (!estPro()) { ouvrir('pro'); return; } ouvrir('dossier', { y: new Date().getFullYear() - 1 }); return; }
   if (id === 'dossier') { if (!estPro()) { ouvrir('pro'); return; } ouvrir('dossier', { y: S.year || new Date().getFullYear() }); return; }
   if (d.dy) { sheet.y = +d.dy; draw(); return; }
   if (id === 'imprimer') { window.print(); return; }
