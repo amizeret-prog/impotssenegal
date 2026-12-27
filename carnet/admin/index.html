@@ -56,6 +56,12 @@ function connexion(msg) {
     ? `<div class="carte"><h2>Connexion avec le compte Yoon RH</h2><form id="fc"><label>E-mail<input id="em" type="email" autocomplete="username" required></label><label>Mot de passe<input id="mp" type="password" autocomplete="current-password" required></label><p class="err" id="er">${esc(msg || '')}</p><button type="submit">Se connecter</button></form><p class="xs"><button class="c" id="versTel" type="button">Revenir à la connexion par numéro</button></p></div>`
     : `<div class="carte"><h2>Connexion</h2><p class="xs">Avec le numéro et le code de votre compte Sama Kaye. Seuls les comptes administrateurs ouvrent cette page.</p><form id="ft"><label>Numéro de téléphone<input id="atel" inputmode="tel" autocomplete="tel" required placeholder="Votre numéro, avec l’indicatif hors du Sénégal"></label><label>Code à 4 chiffres<input id="acode" inputmode="numeric" maxlength="4" type="password" autocomplete="current-password" required></label><p class="err" id="er">${esc(msg || '')}</p><button type="submit">Ouvrir le registre</button></form><p class="xs"><button class="c" id="versYoon" type="button">Se connecter avec le compte Yoon RH</button></p></div>`;
 }
+const SITES = { dts: 'droitdutravailsenegal.com', sss: 'securitesocialesenegal.com', impots: 'impotssenegal.com' };
+const nomProduit = o => o === 'an' ? 'Sama Kaye Pro, 1 an' : ((D.produits || []).find(x => x.id === o) || {}).nom || o;
+const typeProduit = o => ((D.produits || []).find(x => x.id === o) || {}).type || '';
+const VLIB = { travail: 'Droit du travail, RH', secu: 'Sécurité sociale', fiscal: 'Fiscalité', compta: 'Comptabilité', paie: 'Paie', formation: 'Formation' };
+function detailVitrine(p) { const d = p.donnees || {}; return `<details><summary class="dim" style="cursor:pointer">Voir la fiche</summary><div class="xs" style="max-width:320px"><b>${esc(d.nom)}</b>, ${esc(d.ville)}<br>${(d.specialites || []).map(x => esc(VLIB[x] || x)).join(', ')}<br>${esc(d.description || '')}<br>${esc(d.tel || '')} ${esc(d.whatsapp || '')} ${esc(d.email || '')} ${esc(d.site || '')}</div></details>`; }
+function detailGroupe(p) { const d = p.donnees || {}; return `<details><summary class="dim" style="cursor:pointer">Voir le groupement</summary><div class="xs" style="max-width:320px"><b>${esc(d.groupement)}</b> (${esc(d.type || '')}), ${esc(d.ville)}<br>Responsable : ${esc(d.responsable)}<br>${d.membres ? 'Membres : ' + esc(d.membres) + '<br>' : ''}${esc(d.message || '')}</div></details>`; }
 const client = p => ({ nom: p.client_nom || p.carnet_comptes?.nom || '', tel: p.client_tel || p.carnet_comptes?.tel || '' });
 function lignes() {
   const q = cherche.trim().toLowerCase(), qd = normTel(q);
@@ -85,6 +91,7 @@ function peindre() {
   ${tableau(L)}</div>
   ${messages()}
   ${origines()}
+  <div class="carte" id="cartegroupe"><h2>Licence de groupe : activer Pro pour une liste de numéros</h2><p class="xs">Collez les numéros des membres, un par ligne ou séparés par des virgules (200 au plus). Un numéro qui n’a pas encore de compte recevra son Pro dès qu’il en créera un.</p><form id="fl"><textarea id="lt" placeholder="77 123 45 67&#10;78 234 56 78" required></textarea><div class="ligne" style="margin-top:8px"><label style="max-width:140px">Mois<input id="lm" type="number" min="1" max="36" value="12" required></label><label style="max-width:180px">Commande liée<input id="lp" placeholder="SK-0042 (facultatif)"></label><button type="submit">Activer</button></div></form><p class="xs" id="li"></p></div>
   <div class="carte"><h2>Offrir des mois de Pro</h2><form id="fo" class="ligne"><label>Téléphone du compte<input id="ot" inputmode="tel" required></label><label style="max-width:140px">Mois<input id="om" type="number" min="1" max="36" value="12" required></label><button type="submit">Offrir</button></form><p class="xs" id="oi"></p></div>
   <p class="xs" style="text-align:center"><button class="c" id="deco">Se déconnecter</button></p>`;
 }
@@ -105,10 +112,10 @@ function origines() {
 function tableau(L) {
   if (!L.length) return '<p class="xs">Aucune ligne.</p>';
   return `<div class="scroll"><table><thead><tr><th>N°</th><th>Demandé</th><th>Déclaré payé</th><th>Client</th><th>Payé depuis</th><th>Montant</th><th>Réf. Orange Money</th><th>État</th><th></th></tr></thead><tbody>${L.map(p => { const c = client(p), aTraiter = p.statut === 'en_attente' || p.statut === 'demande';
-    return `<tr id="p${p.id}" class="${surligne === p.id ? 'surligne' : ''}"><td class="num">${esc(p.numero)}</td><td class="mono">${dt(p.cree_le)}</td><td class="mono">${dt(p.declare_le)}</td><td>${esc(c.nom) || '<span class="dim">sans nom</span>'}<br><span class="dim mono">${tel(c.tel)}${p.carnet_comptes ? '' : ' · compte supprimé'}</span></td><td class="mono">${tel(p.tel_payeur)}${p.tel_payeur && normTel(p.tel_payeur) !== normTel(c.tel) ? '<br><span class="dim">autre numéro</span>' : ''}</td><td class="mono">${fm(p.montant)} F</td>
+    return `<tr id="p${p.id}" class="${surligne === p.id ? 'surligne' : ''}"><td class="num">${esc(p.numero)}<br><span class="dim" style="font-family:inherit">${esc(nomProduit(p.offre))}</span>${typeProduit(p.offre) === 'vitrine' ? detailVitrine(p) : typeProduit(p.offre) === 'groupe' ? detailGroupe(p) : ''}</td><td class="mono">${dt(p.cree_le)}</td><td class="mono">${dt(p.declare_le)}</td><td>${esc(c.nom) || '<span class="dim">sans nom</span>'}<br><span class="dim mono">${tel(c.tel)}${p.carnet_comptes ? '' : p.offre === 'an' ? ' · compte supprimé' : ' · ' + esc(SITES[p.site] || p.site || 'achat sans compte')}</span></td><td class="mono">${tel(p.tel_payeur)}${p.tel_payeur && normTel(p.tel_payeur) !== normTel(c.tel) ? '<br><span class="dim">autre numéro</span>' : ''}</td><td class="mono">${fm(p.montant)} F</td>
     <td>${aTraiter ? `<input data-ref="${p.id}" value="${esc(p.reference || '')}" placeholder="à recopier" aria-label="Référence ${esc(p.numero)}">` : `<span class="mono">${esc(p.reference) || '<span class="dim">aucune</span>'}</span>`}${p.note ? `<br><span class="dim">${esc(p.note)}</span>` : ''}</td>
     <td><span class="st ${p.statut}">${LIB[p.statut]}</span>${p.traite_le ? `<br><span class="dim">${jr(p.traite_le)}</span>` : ''}${p.statut === 'active' && p.carnet_comptes?.pro_jusqu_au ? `<br><span class="dim">Pro → ${jr(p.carnet_comptes.pro_jusqu_au)}</span>` : ''}</td>
-    <td style="white-space:nowrap">${aTraiter ? `<button class="v" data-ok="${p.id}">Activer</button> <button class="r" data-no="${p.id}">Refuser</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+    <td style="white-space:nowrap">${aTraiter ? `<button class="v" data-ok="${p.id}">Activer</button> <button class="r" data-no="${p.id}">Refuser</button>` : ''}${p.statut === 'active' && typeProduit(p.offre) === 'vitrine' ? `<button class="${p.publie ? 'r' : 'v'}" data-pub="${p.id}" data-etat="${p.publie ? '0' : '1'}">${p.publie ? 'Retirer du site' : 'Mettre en ligne'}</button>${p.fin_le ? `<br><span class="dim">jusqu’au ${jr(p.fin_le)}</span>` : ''}` : ''}${p.statut === 'active' && typeProduit(p.offre) === 'groupe' ? `<button class="v" data-groupe="${p.id}">Activer les membres</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function lireSms(txt) {
   const t = String(txt || '').replace(/\u00a0/g, ' ');
@@ -149,6 +156,8 @@ m.addEventListener('click', async e => {
   if (b.id === 'copieUrl') { try { await navigator.clipboard.writeText(D.sms_url); b.textContent = 'Adresse copiée'; } catch (x) { b.textContent = 'Copie impossible : sélectionnez le texte'; } return; }
   if (b.dataset.f) { filtre = b.dataset.f; peindre(); return; }
   if (b.dataset.voir) { const p = D.paiements.find(q => q.id == b.dataset.voir); filtre = p.statut; surligne = p.id; cherche = ''; peindre(); document.getElementById('p' + p.id)?.scrollIntoView({ block: 'center' }); return; }
+  if (b.dataset.pub) { b.disabled = true; try { await appel({ a: 'admin_publier', id: b.dataset.pub, publie: b.dataset.etat === '1' }); surligne = Number(b.dataset.pub); await charger(); } catch (x) { b.disabled = false; alert('Échec : ' + x.message); } return; }
+  if (b.dataset.groupe) { const p = D.paiements.find(q => q.id == b.dataset.groupe); const c = document.getElementById('cartegroupe'); document.getElementById('lp').value = p.numero; document.getElementById('lm').value = 12; if (p.donnees && p.donnees.membres) document.getElementById('lt').value = p.donnees.membres; c.scrollIntoView({ block: 'center' }); document.getElementById('lt').focus(); return; }
   const id = b.dataset.ok || b.dataset.no; if (!id) return;
   const ref = b.dataset.refsms ?? m.querySelector(`[data-ref="${id}"]`)?.value ?? '';
   b.disabled = true;
@@ -172,6 +181,11 @@ m.addEventListener('submit', async e => {
     const { error } = await sb.auth.signInWithPassword({ email: document.getElementById('em').value.trim(), password: document.getElementById('mp').value });
     if (error) { document.getElementById('er').textContent = 'Connexion refusée.'; return; }
     return charger();
+  }
+  if (e.target.id === 'fl') {
+    const i = document.getElementById('li'), num = document.getElementById('lp').value.trim().toUpperCase(), p = D.paiements.find(q => q.numero === num);
+    try { const r = await appel({ a: 'admin_offrir_liste', tels: document.getElementById('lt').value, mois: document.getElementById('lm').value, paiement: p ? p.id : null }); i.textContent = `${r.actives} compte(s) passé(s) en Pro, ${r.en_attente} numéro(s) en attente de création de compte.` + (r.refuses && r.refuses.length ? ' Numéros illisibles : ' + r.refuses.join(', ') : ''); } catch (x) { i.textContent = 'Échec : ' + x.message; }
+    return;
   }
   if (e.target.id !== 'fo') return;
   const i = document.getElementById('oi');
