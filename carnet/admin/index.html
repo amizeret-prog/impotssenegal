@@ -83,11 +83,20 @@ function peindre() {
   <div class="onglets">${ONG.map(([k, l]) => `<button data-f="${k}" aria-pressed="${filtre === k}">${l} (${k === 'tout' ? P.length : n(k)})</button>`).join('')}</div>
   <div class="outils"><input id="q" type="search" placeholder="Chercher : SK-0042, nom, téléphone, référence" value="${esc(cherche)}"><button class="c" id="csv">Exporter (CSV)</button></div>
   ${tableau(L)}</div>
+  ${messages()}
   ${origines()}
   <div class="carte"><h2>Offrir des mois de Pro</h2><form id="fo" class="ligne"><label>Téléphone du compte<input id="ot" inputmode="tel" required></label><label style="max-width:140px">Mois<input id="om" type="number" min="1" max="36" value="12" required></label><button type="submit">Offrir</button></form><p class="xs" id="oi"></p></div>
   <p class="xs" style="text-align:center"><button class="c" id="deco">Se déconnecter</button></p>`;
 }
 const LIBO = s => s === 'inconnue' || s === 'appli' ? 'Appli ouverte directement' : s === 'pied' ? 'Pied de page du site' : s === 'presentation' ? 'Page de présentation' : s === 'bilan' ? 'Bilan partagé sur WhatsApp' : s === 'affiche' ? 'Affiche sans relais' : /^relais-/.test(s) ? 'Affiche · ' + s.slice(7).replace(/-/g, ' ') : /^invitation-/.test(s) ? 'Popup · ' + s.slice(11) : /^bloc-/.test(s) ? 'Bloc · ' + s.slice(5) : /^cote-/.test(s) ? 'Colonne · ' + s.slice(5) : s;
+const LIBS = { active: 'Activé tout seul', a_verifier: 'À vérifier', ignore: 'Ignoré', doublon: 'Déjà utilisé' };
+function messages() {
+  const S = D.sms || [];
+  const adresse = D.sms_url ? `<details style="margin-top:10px"><summary class="xs" style="cursor:pointer">Adresse à mettre dans l’application du téléphone (secrète)</summary><p style="margin:8px 0"><code id="smsurl" style="word-break:break-all;font-size:13px">${esc(D.sms_url)}</code></p><button class="c" id="copieUrl" type="button">Copier l’adresse</button><p class="xs">Ne la partagez pas : quiconque la connaît peut envoyer des messages au registre. Pour la changer, demandez une nouvelle adresse à Claude.</p></details>` : '';
+  const lignes = S.length ? `<div class="scroll"><table><thead><tr><th>Reçu</th><th>Message</th><th>Lu</th><th>Résultat</th></tr></thead><tbody>${S.map(m => { const p = D.paiements.find(q => q.id === m.paiement_id); return `<tr><td class="mono">${dt(m.recu_le)}<br><span class="dim">${esc(m.source)}</span></td><td style="max-width:420px">${esc(m.texte)}</td><td class="mono">${m.montant ? fm(m.montant) + ' F' : '?'}<br><span class="dim">${m.tel ? tel(m.tel) : ''}${m.reference ? '<br>' + esc(m.reference) : ''}</span></td><td><span class="st ${m.statut === 'active' ? 'active' : m.statut === 'a_verifier' ? 'en_attente' : 'demande'}">${LIBS[m.statut]}</span><br><span class="dim">${esc(m.motif || '')}</span>${p ? `<br><button class="c" data-voir="${p.id}" style="min-height:34px;margin-top:4px">Voir ${esc(p.numero)}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="xs">Aucun message reçu pour l’instant. Dès que l’application du téléphone sera branchée, chaque SMS Orange Money et chaque notification Wave apparaîtra ici.</p>';
+  const a = S.filter(m => m.statut === 'a_verifier').length;
+  return `<div class="carte"><h2>Messages reçus sur le 78 991 47 76${a ? ` · ${a} à vérifier` : ''}</h2><p class="xs">Le téléphone envoie ici chaque SMS Orange Money et chaque notification Wave. Quand le montant correspond à une demande et que le numéro qui a payé ou la référence correspondent aussi, le Pro s’active tout seul. Sinon, le message reste « à vérifier » et vous activez depuis le registre.${D.sms_auto === false ? ' <b>L’activation automatique est coupée.</b>' : ''}</p>${lignes}${adresse}</div>`;
+}
 function origines() {
   const O = Object.entries(D.origines || {}).sort((a, b) => b[1].total - a[1].total);
   if (!O.length) return '';
@@ -137,6 +146,7 @@ m.addEventListener('click', async e => {
   if (b.id === 'versTel') { modeYoon = false; connexion(); return; }
   if (b.id === 'lire') { rapprocher(); return; }
   if (b.id === 'csv') { csv(); return; }
+  if (b.id === 'copieUrl') { try { await navigator.clipboard.writeText(D.sms_url); b.textContent = 'Adresse copiée'; } catch (x) { b.textContent = 'Copie impossible : sélectionnez le texte'; } return; }
   if (b.dataset.f) { filtre = b.dataset.f; peindre(); return; }
   if (b.dataset.voir) { const p = D.paiements.find(q => q.id == b.dataset.voir); filtre = p.statut; surligne = p.id; cherche = ''; peindre(); document.getElementById('p' + p.id)?.scrollIntoView({ block: 'center' }); return; }
   const id = b.dataset.ok || b.dataset.no; if (!id) return;
