@@ -54,7 +54,7 @@ async function appel(corps) {
 function connexion(msg) {
   m.innerHTML = modeYoon
     ? `<div class="carte"><h2>Connexion avec le compte Yoon RH</h2><form id="fc"><label>E-mail<input id="em" type="email" autocomplete="username" required></label><label>Mot de passe<input id="mp" type="password" autocomplete="current-password" required></label><p class="err" id="er">${esc(msg || '')}</p><button type="submit">Se connecter</button></form><p class="xs"><button class="c" id="versTel" type="button">Revenir à la connexion par numéro</button></p></div>`
-    : `<div class="carte"><h2>Connexion</h2><p class="xs">Avec le numéro et le code de votre compte Sama Kaye. Seuls les comptes administrateurs ouvrent cette page.</p><form id="ft"><label>Numéro de téléphone<input id="atel" inputmode="tel" autocomplete="tel" required placeholder="+33 6 19 95 89 71"></label><label>Code à 4 chiffres<input id="acode" inputmode="numeric" maxlength="4" type="password" autocomplete="current-password" required></label><p class="err" id="er">${esc(msg || '')}</p><button type="submit">Ouvrir le registre</button></form><p class="xs"><button class="c" id="versYoon" type="button">Se connecter avec le compte Yoon RH</button></p></div>`;
+    : `<div class="carte"><h2>Connexion</h2><p class="xs">Avec le numéro et le code de votre compte Sama Kaye. Seuls les comptes administrateurs ouvrent cette page.</p><form id="ft"><label>Numéro de téléphone<input id="atel" inputmode="tel" autocomplete="tel" required placeholder="Votre numéro, avec l’indicatif hors du Sénégal"></label><label>Code à 4 chiffres<input id="acode" inputmode="numeric" maxlength="4" type="password" autocomplete="current-password" required></label><p class="err" id="er">${esc(msg || '')}</p><button type="submit">Ouvrir le registre</button></form><p class="xs"><button class="c" id="versYoon" type="button">Se connecter avec le compte Yoon RH</button></p></div>`;
 }
 const client = p => ({ nom: p.client_nom || p.carnet_comptes?.nom || '', tel: p.client_tel || p.carnet_comptes?.tel || '' });
 function lignes() {
@@ -62,7 +62,12 @@ function lignes() {
   return D.paiements.filter(p => (filtre === 'tout' || p.statut === filtre) && (!q || [p.numero, client(p).nom, p.reference, p.note].some(v => String(v || '').toLowerCase().includes(q)) || (qd.length >= 4 && [client(p).tel, p.tel_payeur].some(v => normTel(v).includes(qd)))));
 }
 async function charger() {
-  try { D = await appel({ a: 'admin_liste' }); } catch (e) { if (!modeYoon && e.message === 'session') jetonCarnet.set(''); return connexion(e.message === 'admin' ? 'Ce compte n’est pas administrateur.' : ''); }
+  try { D = await appel({ a: 'admin_liste' }); }
+  catch (e) {
+    if (!modeYoon && e.message === 'session') jetonCarnet.set('');
+    const msg = { admin: 'Ce compte n’est pas administrateur.', session: '', serveur: 'Le serveur a renvoyé une erreur. Réessayez dans un instant.', 'Failed to fetch': 'Pas de connexion.' }[e.message];
+    return connexion(msg ?? ('Erreur : ' + e.message));
+  }
   peindre();
 }
 function peindre() {
