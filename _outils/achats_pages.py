@@ -252,6 +252,67 @@ def plan(k, chemins):
             s = s.replace('</urlset>', '<url><loc>%s</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>\n</urlset>' % u, 1)
     open(p, 'w', encoding='utf-8').write(s)
 
+IC_DOC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>'
+IC_PRO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>'
+def carte(url, titre, texte, prix, ic=IC_DOC):
+    return '<a class="carte carte-outil" href="%s"><span class="rond">%s</span><strong>%s</strong><span>%s</span><span class="plus">%s</span></a>' % (url, ic, E(titre), E(texte), E(prix))
+ACCUEIL = {
+    'dts': ('Documents prêts à signer', 'Remplis avec vos informations, vérifiés selon le Code du travail 2026, en PDF après paiement par Orange Money.', '/documents/', 'Tous les documents', [
+        carte('/documents/#demission', 'Lettre de démission', 'Préavis selon votre catégorie, ou départ sans préavis quand la loi le permet.', '500 F · Commander'),
+        carte('/documents/#rupture-amiable', 'Convention de rupture amiable', 'Mentions de l\'article 127 et contrôle du minimum légal de l\'article 128.', '2 000 F · Commander'),
+        carte('/documents/#licenciement', 'Lettre de licenciement', 'Motif, préavis, procédure et délai de deux mois vérifiés avant l\'envoi.', '2 000 F · Commander'),
+        carte('/documents/#recu', 'Reçu de fin de contrat', 'La preuve de paiement de l\'article 205, sans « solde de tout compte ».', '1 000 F · Commander'),
+        carte('/outils/calcul-indemnite-licenciement/', 'Rapport d\'indemnité en PDF', 'Le calcul gratuit, puis le rapport détaillé avec les articles cités.', '1 500 F · Calculer'),
+        carte('/cabinets/', 'Trouver un cabinet', 'Cabinets RH, juristes et gestionnaires de paie à contacter directement.', 'Voir les cabinets', IC_PRO)]),
+    'sss': ('Prêt à l\'emploi, pour pas cher', 'Remplis avec vos informations, vérifiés selon le Code de la sécurité sociale 2026, payés par Orange Money.', '/employe-de-maison/', 'Employé de maison', [
+        carte('/employe-de-maison/', 'Dossier employé de maison', 'Contrat, cotisations IPRES et CSS, calendrier des démarches et bulletin de paie.', '2 500 F · Commander'),
+        carte('/outils/droit-pension-retraite/', 'Rapport retraite IPRES', 'Vos dates, votre délai de stage et vos démarches, en PDF.', '2 000 F · Simuler'),
+        carte('/cabinets/', 'Trouver un cabinet', 'Experts en sécurité sociale, paie et RH à contacter directement.', 'Voir les cabinets', IC_PRO)]),
+    'impots': ('Pour aller plus loin', 'Des outils payants à petit prix, réglés par Orange Money.', '/sama-kaye/#groupements', 'Licence de groupe', [
+        carte('/sama-kaye/#groupements', 'Sama Kaye pour un groupement', 'GIE, associations, coopératives : Sama Kaye Pro pour tous vos membres pendant un an.', 'Dès 150 000 F pour 25 membres'),
+        carte('/cabinets/', 'Trouver un cabinet', 'Experts-comptables et conseils fiscaux à contacter directement.', 'Voir les cabinets', IC_PRO),
+        carte('https://securitesocialesenegal.com/employe-de-maison/?utm_source=impotssenegal&amp;utm_medium=site&amp;utm_campaign=accueil', 'Employé de maison', 'Contrat, cotisations et démarches en un dossier prêt à signer.', '2 500 F · Voir')]),
+}
+NAV = {}  # les menus des en-têtes sont déjà pleins sur ordinateur : pas de lien ajouté
+def accueil(k):
+    p = os.path.join(RACINE, SITES[k]['dir'], 'index.html')
+    s = open(p, encoding='utf-8').read()
+    s = re.sub(r'<!--sk:accueil-->.*?<!--/sk:accueil-->', '', s, flags=re.S)
+    titre, texte, url, lien, cartes = ACCUEIL[k]
+    bloc = ('<section class="section"><div class="conteneur"><div class="section-tete"><div><h2>%s</h2><p>%s</p></div><a class="lien-fleche" href="%s">%s <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="cartes cartes-3">%s</div></div></section>') % (E(titre), E(texte), url, E(lien), ''.join(cartes))
+    i = s.find('Calculer en deux minutes')
+    a = s.rfind('<section', 0, i)
+    if i < 0 or a < 0: raise SystemExit('ancre accueil introuvable : ' + k)
+    s = s[:a] + '<!--sk:accueil-->' + bloc + '<!--/sk:accueil-->' + s[a:]
+    open(p, 'w', encoding='utf-8').write(s)
+
+def menu(k):
+    base = os.path.join(RACINE, SITES[k]['dir'])
+    if k not in NAV:
+        n = 0
+        for d, _, fs in os.walk(base):
+            if '/.git' in d or '/_' in d: continue
+            for fn in fs:
+                if fn.endswith('.html'):
+                    p = os.path.join(d, fn); x = open(p, encoding='utf-8').read(); y = re.sub(r'<!--sk:nav-->.*?<!--/sk:nav-->', '', x, flags=re.S)
+                    if y != x: open(p, 'w', encoding='utf-8').write(y); n += 1
+        return -n
+    u, t = NAV[k]; base = os.path.join(RACINE, SITES[k]['dir']); n = 0
+    cible = '<a href="/outils/">Calculateurs</a>'
+    for d, _, fs in os.walk(base):
+        if '/.git' in d or '/_' in d: continue
+        for fn in fs:
+            if not fn.endswith('.html'): continue
+            p = os.path.join(d, fn); s = open(p, encoding='utf-8').read()
+            s2 = re.sub(r'<!--sk:nav-->.*?<!--/sk:nav-->', '', s, flags=re.S)
+            j = s2.find('<nav id="nav"')
+            if j >= 0:
+                k2 = s2.find(cible, j)
+                if 0 <= k2 < s2.find('</nav>', j):
+                    k2 += len(cible); s2 = s2[:k2] + '<!--sk:nav--><a href="%s">%s</a><!--/sk:nav-->' % (u, E(t)) + s2[k2:]
+            if s2 != s: open(p, 'w', encoding='utf-8').write(s2); n += 1
+    return n
+
 def tout():
     src = os.path.join(RACINE, 'achat', 'achat.js')
     if os.path.exists(src):
@@ -293,6 +354,7 @@ def tout():
     # impôts : la page Sama Kaye et les mentions sont produites par _outils/build.py ; ici, la page Cabinets et le pied
     cabinets('impots', 'fiscal', 'Cabinets')
     plan('dts', ['/documents/', '/cabinets/']); plan('sss', ['/employe-de-maison/', '/cabinets/']); plan('impots', ['/cabinets/'])
+    for k in SITES: accueil(k); print('menu', k, menu(k))
     print('pied impots', pied_liens('impots', [('/cabinets/', 'Trouver un cabinet')]))
 
 if __name__ == '__main__':
