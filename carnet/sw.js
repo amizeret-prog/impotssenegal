@@ -1,7 +1,7 @@
 /* Sama Kaye : fonctionne sans connexion. L'appli (page, script, police) est gardée sur le téléphone ;
  * la page est redemandée au réseau d'abord, pour recevoir les mises à jour dès qu'il y a de la connexion. */
-const CACHE = 'sama-kaye-c0b0110d';
-const BASE = ['/carnet/', '/carnet/app.js?v=c0b0110d', '/carnet/police/jakarta-latin.woff2?v=1', '/carnet/police/jakarta-latin-ext.woff2?v=1', '/carnet/manifest.webmanifest', '/carnet/icones/icone-192.png'];
+const CACHE = 'sama-kaye-6ad06e70';
+const BASE = ['/carnet/', '/carnet/app.js?v=6ad06e70', '/carnet/police/jakarta-latin.woff2?v=1', '/carnet/police/jakarta-latin-ext.woff2?v=1', '/carnet/manifest.webmanifest', '/carnet/icones/icone-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('sama-kaye-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
