@@ -105,6 +105,8 @@ try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
 if (!S || !Array.isArray(S.list)) { S = neuf(); if (/^wo/i.test(navigator.language || '')) S.lang = 'wo'; }
 S = Object.assign(neuf(), S);
 const src = new URLSearchParams(location.search).get('src');
+// première origine connue (affiche, fiche, popup…), gardée jusqu'à la création du compte
+if (src && !S.src0 && !/^(icone|appli)$/.test(src)) { S.src0 = src.slice(0, 40); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const t = k => T[S.lang][k], w = k => T[S.lang].w[k] || T.fr.w[k] || '', er = k => T[S.lang].err[k] || T[S.lang].err.serveur;
 const dit = n => S.lang === 'wo' && n > 0 ? `<span class="wo">${wolof(n)}</span>` : '';
 const sauver = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -505,7 +507,7 @@ const formes = {
     if (c1 !== c2) return erreurDans('cerr', 'diff');
     const nom = app.querySelector('#cnom').value.trim();
     if (nom) S.prof.n = nom;
-    const r = await api({ a: 'inscrire', tel, code: c1, nom, langue: S.lang, metier: S.job, profil: S.prof, facture_no: S.no, source: src || 'appli' });
+    const r = await api({ a: 'inscrire', tel, code: c1, nom, langue: S.lang, metier: S.job, profil: S.prof, facture_no: S.no, source: S.src0 || src || 'appli' });
     S.jeton = r.jeton; S.depuis = null; prendreCompte(r.compte); for (const x of S.list) x.s = false;
     sheet = null; S.tab = 'm'; draw(); await sync(); tell(t('bienv'));
   },

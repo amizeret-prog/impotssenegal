@@ -78,8 +78,15 @@ function peindre() {
   <div class="onglets">${ONG.map(([k, l]) => `<button data-f="${k}" aria-pressed="${filtre === k}">${l} (${k === 'tout' ? P.length : n(k)})</button>`).join('')}</div>
   <div class="outils"><input id="q" type="search" placeholder="Chercher : SK-0042, nom, téléphone, référence" value="${esc(cherche)}"><button class="c" id="csv">Exporter (CSV)</button></div>
   ${tableau(L)}</div>
+  ${origines()}
   <div class="carte"><h2>Offrir des mois de Pro</h2><form id="fo" class="ligne"><label>Téléphone du compte<input id="ot" inputmode="tel" required></label><label style="max-width:140px">Mois<input id="om" type="number" min="1" max="36" value="12" required></label><button type="submit">Offrir</button></form><p class="xs" id="oi"></p></div>
   <p class="xs" style="text-align:center"><button class="c" id="deco">Se déconnecter</button></p>`;
+}
+const LIBO = s => s === 'inconnue' || s === 'appli' ? 'Appli ouverte directement' : s === 'pied' ? 'Pied de page du site' : s === 'presentation' ? 'Page de présentation' : s === 'bilan' ? 'Bilan partagé sur WhatsApp' : s === 'affiche' ? 'Affiche sans relais' : /^relais-/.test(s) ? 'Affiche · ' + s.slice(7).replace(/-/g, ' ') : /^invitation-/.test(s) ? 'Popup · ' + s.slice(11) : /^bloc-/.test(s) ? 'Bloc · ' + s.slice(5) : /^cote-/.test(s) ? 'Colonne · ' + s.slice(5) : s;
+function origines() {
+  const O = Object.entries(D.origines || {}).sort((a, b) => b[1].total - a[1].total);
+  if (!O.length) return '';
+  return `<div class="carte"><h2>D'où viennent les comptes</h2><p class="xs">Chaque affiche, bloc ou popup porte son propre code : voici combien de comptes chacun a apportés.</p><div class="scroll"><table><thead><tr><th>Origine</th><th>Ce mois</th><th>Total</th></tr></thead><tbody>${O.map(([s, v]) => `<tr><td>${esc(LIBO(s))}</td><td class="mono">${v.mois}</td><td class="mono">${v.total}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function tableau(L) {
   if (!L.length) return '<p class="xs">Aucune ligne.</p>';
