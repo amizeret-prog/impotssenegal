@@ -703,3 +703,6 @@ details.annot p{margin:.5rem 0}
 .kaye-pop-x{position:absolute;top:.55rem;right:.55rem;width:2.6rem;height:2.6rem;border:0;border-radius:12px;background:var(--surface);color:var(--doux);font-size:1.3rem;cursor:pointer;line-height:1}
 .kaye-pop-plus{border:0;background:none;color:var(--doux);font:inherit;font-size:.9rem;cursor:pointer;padding:.3rem;justify-self:center;text-decoration:underline;text-underline-offset:.2em}
 @media (prefers-reduced-motion:reduce){.kaye-pop{animation:none}}
+
+/* En-tête entre 981 et 1199 px : le bouton Formations ne tient pas à côté du menu */
+@media (min-width:981px) and (max-width:1199px){.entete .conteneur>.btn-kj{display:none}}

@@ -29,7 +29,7 @@
   function message(e) {
     var c = (e && e.code) || ''
     if (c.indexOf('champ:') === 0) { var k = c.slice(6); return CHAMPS[k] || 'Un champ obligatoire manque ou n\'est pas valable (' + k + ').' }
-    return ({ tel: 'Numéro de téléphone non valable. Au Sénégal : 9 chiffres, par exemple 77 123 45 67.', tel_payeur: 'Numéro qui a payé non valable.', ref: 'Référence non valable : recopiez-la depuis le SMS, sans espace.', ref_deja: 'Cette référence de paiement a déjà été utilisée pour une autre commande.', commande: 'Commande introuvable sur ce téléphone.', trop_long: 'Texte trop long : raccourcissez les champs.', produit: 'Ce produit n\'est plus proposé.' })[c] || 'La connexion a échoué. Vérifiez votre réseau et réessayez.'
+    return ({ code: 'Ce code d\'invitation n\'est pas valable, ou toutes ses places ont déjà été prises.', tel: 'Numéro de téléphone non valable. Au Sénégal : 9 chiffres, par exemple 77 123 45 67.', tel_payeur: 'Numéro qui a payé non valable.', ref: 'Référence non valable : recopiez-la depuis le SMS, sans espace.', ref_deja: 'Cette référence de paiement a déjà été utilisée pour une autre commande.', commande: 'Commande introuvable sur ce téléphone.', trop_long: 'Texte trop long : raccourcissez les champs.', produit: 'Ce produit n\'est plus proposé.' })[c] || 'La connexion a échoué. Vérifiez votre réseau et réessayez.'
   }
 
   /* ---------------- styles ---------------- */
@@ -76,19 +76,21 @@
 
   /* Étape 1 : confirmer et obtenir le numéro de commande */
   function acheter(o) {
-    var p = fenetre('<h3>' + esc(o.titre) + '</h3><div class="skprix">' + F(o.prix) + '</div><p class="skm">' + esc(o.detail || 'Paiement unique par Orange Money. Votre document est prêt dès que le paiement est vérifié.') + '</p>' +
+    var p = fenetre('<h3>' + esc(o.code ? 'Publier ma fiche' : o.titre) + '</h3><div class="skprix">' + (o.code ? 'Offert' : F(o.prix)) + '</div><p class="skm">' + esc(o.code ? 'Avec votre code d\'invitation ' + o.code + ', votre fiche est publiée tout de suite, sans paiement.' : (o.detail || 'Paiement unique par Orange Money. Votre document est prêt dès que le paiement est vérifié.')) + '</p>' +
       '<label for="sktel">Votre numéro de téléphone</label><input id="sktel" type="tel" inputmode="tel" autocomplete="tel" placeholder="77 123 45 67" value="' + esc(lire(TEL_LS, '')) + '">' +
-      '<p class="skm">Il sert à retrouver votre paiement. Hors du Sénégal, mettez l\'indicatif (+33..., +32...).</p>' +
-      '<button class="skb" type="button">Obtenir mon numéro de commande</button><div class="skerr" role="alert"></div>')
+      '<p class="skm">' + (o.code ? 'Il sert à retrouver votre fiche.' : 'Il sert à retrouver votre paiement.') + ' Hors du Sénégal, mettez l\'indicatif (+33..., +32...).</p>' +
+      '<button class="skb" type="button">' + (o.code ? 'Publier ma fiche' : 'Obtenir mon numéro de commande') + '</button><div class="skerr" role="alert"></div>')
     var b = p.querySelector('.skb'), err = p.querySelector('.skerr')
     b.onclick = function () {
       var t = p.querySelector('#sktel').value.trim()
       if (!t) { err.textContent = 'Indiquez votre numéro.'; return }
       b.disabled = true; err.textContent = ''
-      appel('cmd_creer', { produit: o.produit, d: o.donnees || {}, tel: t, nom: o.nom || '', site: SITE }).then(function (r) {
+      appel('cmd_creer', { produit: o.produit, code: o.code || '', d: o.donnees || {}, tel: t, nom: o.nom || '', site: SITE }).then(function (r) {
         ecrire(TEL_LS, t)
-        var c = { numero: r.numero, cle: r.cle, nom: r.nom, montant: r.montant, type: r.type, statut: 'demande' }
-        memoriser(c); payer(c, r.paiement)
+        var c = { numero: r.numero, cle: r.cle, nom: r.nom, montant: r.montant, type: r.type, statut: r.statut || 'demande' }
+        memoriser(c)
+        if (r.statut === 'active') return fenetre('<h3>Votre fiche est en ligne</h3><p class="skok">Elle apparaît sur les trois sites jusqu\'au ' + esc(new Date(r.fin_le + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })) + '.</p><p class="skm">Pour la modifier ou la retirer, écrivez-nous depuis la page Poser une question avec le numéro ' + esc(r.numero) + '.</p><a class="skb" href="/cabinets/">Voir ma fiche</a>')
+        payer(c, r.paiement)
       }).catch(function (e) { b.disabled = false; err.textContent = message(e) })
     }
   }
@@ -236,7 +238,9 @@
     if (msg) { if (zone) { zone.textContent = msg; zone.scrollIntoView({ block: 'center' }) } return }
     if (zone) zone.textContent = ''
     var sel = f.querySelector('[name="produit_choix"]:checked')
-    acheter({ produit: sel ? sel.value : f.getAttribute('data-achat'), titre: sel ? sel.getAttribute('data-titre') : f.getAttribute('data-titre'), prix: +(sel ? sel.getAttribute('data-prix') : f.getAttribute('data-prix')), detail: f.getAttribute('data-detail'), donnees: valeurs(f), nom: (f.elements.employeur || f.elements.nom || f.elements.responsable || {}).value || '' })
+    var cd = f.elements.code_invitation ? f.elements.code_invitation.value.trim().toUpperCase().replace(/\s+/g, '') : ''
+    var dv = valeurs(f); delete dv.code_invitation; delete dv.produit_choix
+    acheter({ code: cd, produit: sel ? sel.value : f.getAttribute('data-achat'), titre: sel ? sel.getAttribute('data-titre') : f.getAttribute('data-titre'), prix: +(sel ? sel.getAttribute('data-prix') : f.getAttribute('data-prix')), detail: f.getAttribute('data-detail'), donnees: dv, nom: (f.elements.employeur || f.elements.nom || f.elements.responsable || {}).value || '' })
   })
   /* Rapport payant à côté d'un calculateur gratuit */
   document.querySelectorAll('[data-rapport]').forEach(function (bloc) {

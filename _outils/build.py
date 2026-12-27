@@ -936,7 +936,7 @@ GROUPE_HTML = ('<h2 id="groupements">Pour les groupements : GIE, associations, c
     '</div><p class="sk-form-err sk-err" role="alert"></p><p><button class="kaye-btn" type="submit">Commander la licence</button></p></form>'
     '<p><button class="kaye-btn" type="button" data-mes-achats style="background:#fff;color:inherit;border:1.5px solid currentColor">Mes achats sur ce téléphone</button></p>'
     '<style>.sk-form .champ{margin:10px 0}.sk-form label{display:block;font-weight:600}.sk-form input,.sk-form select,.sk-form textarea{width:100%;box-sizing:border-box;padding:10px;border:1.5px solid var(--trait);border-radius:10px;font:inherit}.sk-choix{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.sk-choix label{border:1.5px solid var(--trait);border-radius:12px;padding:12px;display:flex;gap:10px;cursor:pointer}.sk-choix input{width:auto}.aide{display:block;font-weight:400;color:var(--doux);font-size:.9em}</style>'
-    '<script src="/assets/achat.js?v=2026-12-27c" data-site="impots" data-couleur="#7A1F33" defer></script>')
+    '<script src="/assets/achat.js?v=2026-12-27d" data-site="impots" data-couleur="#7A1F33" defer></script>')
 
 def sama_kaye_page():
     import json as _j

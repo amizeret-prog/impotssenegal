@@ -67,7 +67,14 @@ function lignes() {
   const q = cherche.trim().toLowerCase(), qd = normTel(q);
   return D.paiements.filter(p => (filtre === 'tout' || p.statut === filtre) && (!q || [p.numero, client(p).nom, p.reference, p.note].some(v => String(v || '').toLowerCase().includes(q)) || (qd.length >= 4 && [client(p).tel, p.tel_payeur].some(v => normTel(v).includes(qd)))));
 }
+async function codes(extra) {
+  const z = document.getElementById('lcodes'); if (!z) return;
+  try { const r = await appel(Object.assign({ a: 'admin_codes' }, extra || {}));
+    z.innerHTML = r.codes.length ? '<table><thead><tr><th>Code</th><th>Offre</th><th>Places utilisées</th><th>Note</th><th></th></tr></thead><tbody>' + r.codes.map(c => `<tr><td class="num">${esc(c.code)}</td><td>${c.mois} mois</td><td>${c.utilise} / ${c.places}</td><td>${esc(c.note || '')}</td><td><button class="${c.actif ? 'r' : 'v'}" data-code="${esc(c.code)}" data-actif="${c.actif ? '0' : '1'}">${c.actif ? 'Couper' : 'Réactiver'}</button></td></tr>`).join('') + '</tbody></table>' : 'Aucun code.';
+  } catch (x) { z.textContent = 'Échec : ' + x.message; }
+}
 async function charger() {
+  codes();
   try { D = await appel({ a: 'admin_liste' }); }
   catch (e) {
     if (!modeYoon && e.message === 'session') jetonCarnet.set('');
@@ -91,6 +98,8 @@ function peindre() {
   ${tableau(L)}</div>
   ${messages()}
   ${origines()}
+  <div class="carte" id="cartecodes"><h2>Codes d’invitation des cabinets</h2><p class="xs">Un cabinet qui saisit un code valable dans le formulaire de la page Cabinets est publié tout de suite, sans paiement ni relecture. Chaque code a un nombre de places ; coupez-le à tout moment. Une fiche publiée se retire depuis le registre (« Retirer du site »).</p><div id="lcodes" class="xs">Chargement…</div>
+  <form id="fc" style="margin-top:10px"><div class="ligne"><label style="max-width:170px">Code<input id="cc" placeholder="PIONNIER6" required maxlength="24"></label><label style="max-width:110px">Mois offerts<input id="cm" type="number" min="1" max="24" value="6" required></label><label style="max-width:110px">Places<input id="cp" type="number" min="1" max="500" value="3" required></label><label>Note<input id="cn" placeholder="Pour qui ?"></label><button type="submit">Créer</button></div></form></div>
   <div class="carte" id="cartegroupe"><h2>Licence de groupe : activer Pro pour une liste de numéros</h2><p class="xs">Collez les numéros des membres, un par ligne ou séparés par des virgules (200 au plus). Un numéro qui n’a pas encore de compte recevra son Pro dès qu’il en créera un.</p><form id="fl"><textarea id="lt" placeholder="77 123 45 67&#10;78 234 56 78" required></textarea><div class="ligne" style="margin-top:8px"><label style="max-width:140px">Mois<input id="lm" type="number" min="1" max="36" value="12" required></label><label style="max-width:180px">Commande liée<input id="lp" placeholder="SK-0042 (facultatif)"></label><button type="submit">Activer</button></div></form><p class="xs" id="li"></p></div>
   <div class="carte"><h2>Offrir des mois de Pro</h2><form id="fo" class="ligne"><label>Téléphone du compte<input id="ot" inputmode="tel" required></label><label style="max-width:140px">Mois<input id="om" type="number" min="1" max="36" value="12" required></label><button type="submit">Offrir</button></form><p class="xs" id="oi"></p></div>
   <p class="xs" style="text-align:center"><button class="c" id="deco">Se déconnecter</button></p>`;
@@ -156,6 +165,7 @@ m.addEventListener('click', async e => {
   if (b.id === 'copieUrl') { try { await navigator.clipboard.writeText(D.sms_url); b.textContent = 'Adresse copiée'; } catch (x) { b.textContent = 'Copie impossible : sélectionnez le texte'; } return; }
   if (b.dataset.f) { filtre = b.dataset.f; peindre(); return; }
   if (b.dataset.voir) { const p = D.paiements.find(q => q.id == b.dataset.voir); filtre = p.statut; surligne = p.id; cherche = ''; peindre(); document.getElementById('p' + p.id)?.scrollIntoView({ block: 'center' }); return; }
+  if (b.dataset.code) { b.disabled = true; await codes({ basculer: b.dataset.code, actif: b.dataset.actif === '1' }); return; }
   if (b.dataset.pub) { b.disabled = true; try { await appel({ a: 'admin_publier', id: b.dataset.pub, publie: b.dataset.etat === '1' }); surligne = Number(b.dataset.pub); await charger(); } catch (x) { b.disabled = false; alert('Échec : ' + x.message); } return; }
   if (b.dataset.groupe) { const p = D.paiements.find(q => q.id == b.dataset.groupe); const c = document.getElementById('cartegroupe'); document.getElementById('lp').value = p.numero; document.getElementById('lm').value = 12; if (p.donnees && p.donnees.membres) document.getElementById('lt').value = p.donnees.membres; c.scrollIntoView({ block: 'center' }); document.getElementById('lt').focus(); return; }
   const id = b.dataset.ok || b.dataset.no; if (!id) return;
@@ -182,6 +192,7 @@ m.addEventListener('submit', async e => {
     if (error) { document.getElementById('er').textContent = 'Connexion refusée.'; return; }
     return charger();
   }
+  if (e.target.id === 'fc') { await codes({ creer: true, code: document.getElementById('cc').value, mois: document.getElementById('cm').value, places: document.getElementById('cp').value, note: document.getElementById('cn').value }); e.target.reset(); return; }
   if (e.target.id === 'fl') {
     const i = document.getElementById('li'), num = document.getElementById('lp').value.trim().toUpperCase(), p = D.paiements.find(q => q.numero === num);
     try { const r = await appel({ a: 'admin_offrir_liste', tels: document.getElementById('lt').value, mois: document.getElementById('lm').value, paiement: p ? p.id : null }); i.textContent = `${r.actives} compte(s) passé(s) en Pro, ${r.en_attente} numéro(s) en attente de création de compte.` + (r.refuses && r.refuses.length ? ' Numéros illisibles : ' + r.refuses.join(', ') : ''); } catch (x) { i.textContent = 'Échec : ' + x.message; }

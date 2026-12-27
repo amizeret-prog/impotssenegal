@@ -9,7 +9,7 @@ SOUS = "Le nouveau CGI expliqué"
 MAJ = "26 décembre 2026"
 MAJ_ISO = "2026-12-26"
 SORTIE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "2026-12-27a"
+V = "2026-12-27b"
 SRC = "impotssenegal"
 
 def e(s):

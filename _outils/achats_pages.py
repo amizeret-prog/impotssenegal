@@ -5,7 +5,7 @@ Usage : python3 pages.py /home/claude"""
 import re, sys, html, json, shutil, os
 
 RACINE = sys.argv[1] if len(sys.argv) > 1 else '/home/claude'
-V = '2026-12-27c'
+V = '2026-12-27d'
 E = lambda s: html.escape(str(s), quote=True)
 SITES = {
     'dts': dict(dir='droitdutravailsenegal', dom='droitdutravailsenegal.com', coul='#0B6B3A', modele='outils/lettres-disciplinaires/index.html', nom='Droit du travail Sénégal'),
@@ -125,7 +125,8 @@ def dts_documents():
                for x in (champ('lignes.%d.libelle' % i, 'Somme %d : nature' % (i + 1), val=l), champ('lignes.%d.montant' % i, 'Somme %d : montant (FCFA)' % (i + 1), 'number'))] + LIEU, ''),
     ]
     somm = '<div class="sk-sommaire">' + ''.join('<a href="#%s"><strong>%s</strong><span>%s</span><b class="sk-prix">%s</b></a>' % (a, E(t), E(d.split(' : ')[0]), f(p)) for a, _, t, p, d, _, _ in docs) + '</div>'
-    corps = ''.join('<section class="sk-doc" id="%s"><h2>%s <span class="sk-prix">· %s</span></h2><p>%s</p>%s</section>' % (a, E(t), f(p), E(d), formulaire(pid, t, p, ch, 'Obtenir ma ' + t.split(' ')[0].lower() if t.startswith(('Lettre', 'Convention')) else 'Obtenir mon reçu', v)) for a, pid, t, p, d, ch, v in docs)
+    corps0 = ''.join('<section class="sk-doc" id="%s"><h2>%s <span class="sk-prix">· %s</span></h2><p>%s</p>%s</section>' % (a, E(t), f(p), E(d), formulaire(pid, t, p, ch, 'Obtenir ma ' + t.split(' ')[0].lower() if t.startswith(('Lettre', 'Convention')) else 'Obtenir mon reçu', v)) for a, pid, t, p, d, ch, v in docs)
+    corps = corps0 + encart('/cabinets/', 'Votre situation est plus complexe ?', 'Trouvez un consultant RH ou un juriste en droit du travail et contactez-le directement.')
     gratuit = ('<section class="sk-doc"><h2>Gratuit sur ce site et sur Yoon RH</h2><ul><li><a href="/outils/lettres-disciplinaires/">Lettres disciplinaires</a> : demande d\'explication, convocation, procès-verbal, mise en demeure, notification de sanction.</li>'
                '<li><a href="https://yoonrh.com/documents/contrat-travail/?src=ddts&amp;utm_source=droitdutravailsenegal&amp;utm_medium=site&amp;utm_campaign=yoon-modele&amp;utm_content=documents" rel="noopener">Contrat de travail</a> et <a href="https://yoonrh.com/documents/certificat-travail/?src=ddts&amp;utm_source=droitdutravailsenegal&amp;utm_medium=site&amp;utm_campaign=yoon-modele&amp;utm_content=documents" rel="noopener">certificat de travail</a> : modèles gratuits avec un compte Yoon RH.</li>'
                '<li><a href="/outils/calcul-indemnite-licenciement/">Calcul de l\'indemnité de licenciement</a>, avec un rapport PDF détaillé en option (1 500 F).</li></ul></section>')
@@ -151,17 +152,18 @@ def cabinets(k, pref, fil_txt):
              '<label><input type="radio" name="produit_choix" value="vitrine-3" data-titre="Vitrine cabinet, 3 mois" data-prix="25000" checked><span>3 mois · 25 000 F<small>Pour essayer</small></span></label>'
              '<label><input type="radio" name="produit_choix" value="vitrine-12" data-titre="Vitrine cabinet, 12 mois" data-prix="75000"><span>12 mois · 75 000 F<small>Trois mois offerts</small></span></label></div></div>')
     form = ('<form class="calc sk-form" data-achat="vitrine-3" data-titre="Vitrine cabinet" data-prix="25000" data-detail="Paiement unique par Orange Money. Votre fiche est relue puis mise en ligne sur les trois sites, en général sous 24 heures."><div class="calc-champs">'
+            + champ('code_invitation', 'Code d\'invitation', aide='Facultatif. Avec un code, votre fiche est publiée tout de suite, sans paiement.', maxl=24, ph='PIONNIER6')
             + choix + champ('nom', 'Nom du cabinet', req=True, maxl=100) + champ('ville', 'Ville', req=True, maxl=60) + coches
             + champ('description', 'Présentation', 'textarea', '400 caractères au plus : ce que vous faites, pour qui', maxl=400)
             + champ('tel', 'Téléphone affiché', 'tel', req=True) + champ('whatsapp', 'Numéro WhatsApp', 'tel') + champ('email', 'E-mail', 'email') + champ('site', 'Site internet', 'url', ph='https://')
             + '</div><p class="sk-form-err sk-err" role="alert"></p><p><button class="bouton bouton-soleil" type="submit">Référencer mon cabinet</button></p></form>')
-    main = (bandeau(fil_txt, 'Trouver un cabinet au Sénégal : droit du travail, sécurité sociale, fiscalité',
-                    'Cabinets RH, juristes, experts-comptables, gestionnaires de paie et formateurs référencés sur droitdutravailsenegal.com, securitesocialesenegal.com et impotssenegal.com. Contactez-les directement, sans intermédiaire.')
+    main = (bandeau(fil_txt, 'Trouver un cabinet ou un consultant au Sénégal : droit du travail, sécurité sociale, fiscalité',
+                    'Consultants RH, juristes, experts-comptables, gestionnaires de paie et formateurs référencés sur droitdutravailsenegal.com, securitesocialesenegal.com et impotssenegal.com. Contactez-les directement, sans intermédiaire.')
             + '<div class="conteneur page-simple">' + CSS_LOCAL + '<div class="sk-cabs" data-vitrines="%s"><p class="sk-vide">Chargement des cabinets…</p></div>' % pref
             + '<div class="prose"><p class="sk-note">Les cabinets présentés ont payé leur vitrine. Ce site ne les recommande pas et ne vérifie pas leurs compétences : renseignez-vous avant de vous engager. Le site ne perçoit aucune commission sur vos échanges avec eux.</p></div>'
             + '<section class="sk-doc" id="referencer"><h2>Référencer votre cabinet</h2><p>Votre fiche apparaît sur les trois sites, consultés chaque mois par des milliers de RH, de dirigeants et de salariés qui cherchent une réponse au nouveau Code du travail, au Code de la sécurité sociale ou au Code des impôts. Les visiteurs vous contactent directement, par téléphone ou par WhatsApp.</p>'
             + form + MES_ACHATS + '</section></div>')
-    gabarit(k, '/cabinets/', 'Trouver un cabinet au Sénégal : RH, droit du travail, sécurité sociale, fiscalité',
+    gabarit(k, '/cabinets/', 'Trouver un consultant ou un cabinet au Sénégal : RH, droit du travail, fiscalité',
             'Cabinets RH, juristes, experts-comptables et gestionnaires de paie au Sénégal : contactez-les directement. Référencez votre cabinet sur les trois sites.', main)
 
 # ------------------------------------------------------------------ securitesocialesenegal.com/employe-de-maison/
@@ -274,6 +276,9 @@ ACCUEIL = {
         carte('https://securitesocialesenegal.com/employe-de-maison/?utm_source=impotssenegal&amp;utm_medium=site&amp;utm_campaign=accueil', 'Employé de maison', 'Contrat, cotisations et démarches en un dossier prêt à signer.', '2 500 F · Voir')]),
 }
 NAV = {}  # les menus des en-têtes sont déjà pleins sur ordinateur : pas de lien ajouté
+CONSULTANTS = ('<section class="section section-teinte"><div class="conteneur"><div class="section-tete"><div><h2>Besoin d\'un consultant en droit du travail ?</h2>'
+    '<p>Licenciement, rupture amiable, contrôle de l\'inspection, mise en conformité avec le Code 2026 : contactez directement un consultant RH, un juriste ou un cabinet référencé, sans intermédiaire.</p></div></div>'
+    '<p><a class="bouton bouton-soleil" href="/cabinets/">Trouver un consultant</a> <a class="lien-fleche" href="/cabinets/#referencer">Vous êtes consultant ? Référencez votre cabinet <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></section>')
 def accueil(k):
     p = os.path.join(RACINE, SITES[k]['dir'], 'index.html')
     s = open(p, encoding='utf-8').read()
@@ -283,6 +288,7 @@ def accueil(k):
     i = s.find('Calculer en deux minutes')
     a = s.rfind('<section', 0, i)
     if i < 0 or a < 0: raise SystemExit('ancre accueil introuvable : ' + k)
+    if k == 'dts': bloc = CONSULTANTS + bloc
     s = s[:a] + '<!--sk:accueil-->' + bloc + '<!--/sk:accueil-->' + s[a:]
     open(p, 'w', encoding='utf-8').write(s)
 
