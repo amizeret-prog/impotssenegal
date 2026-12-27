@@ -27,7 +27,7 @@ const m = document.getElementById('m');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const fm = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
 const date = s => s ? new Date(s).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-const tel = t => String(t || '').replace(/(\d{2})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+const tel = t => /^\+/.test(t || '') ? t : String(t || '').replace(/(\d{2})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4');
 const LIB = { en_attente: 'À vérifier', active: 'Activé', refuse: 'Refusé' };
 async function appel(corps) {
   const { data } = await sb.auth.getSession();
