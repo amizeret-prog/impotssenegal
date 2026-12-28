@@ -5,7 +5,7 @@ Usage : python3 pages.py /home/claude"""
 import re, sys, html, json, shutil, os
 
 RACINE = sys.argv[1] if len(sys.argv) > 1 else '/home/claude'
-V = '2026-12-27d'
+V = '2026-12-28a'
 E = lambda s: html.escape(str(s), quote=True)
 SITES = {
     'dts': dict(dir='droitdutravailsenegal', dom='droitdutravailsenegal.com', coul='#0B6B3A', modele='outils/lettres-disciplinaires/index.html', nom='Droit du travail Sénégal'),
@@ -35,7 +35,8 @@ def formulaire(produit, titre, prix, champs, bouton, verifier='', detail=''):
     champs = [re.sub(r'\b(id|for)="([^"]+)"', lambda m: '%s="%s-%s"' % (m.group(1), produit, m.group(2)), c) for c in champs]
     return ('<form class="calc sk-form" data-achat="%s" data-titre="%s" data-prix="%d"%s%s><div class="calc-champs">%s</div>'
             '<p class="sk-form-err sk-err" role="alert"></p><p><button class="bouton bouton-soleil" type="submit">%s, %s</button></p>'
-            '<p class="aide">* champs obligatoires. Paiement unique par Orange Money ; le PDF est prêt dès que le paiement est vérifié.</p></form>') % (
+            '<p class="aide">* champs obligatoires. Paiement unique par Orange Money ; le PDF est prêt dès que le paiement est vérifié.</p>'
+            '<p class="aide">Vos informations servent uniquement à établir ce document. Elles sont effacées six mois après la commande ; le PDF ne peut plus être retéléchargé ensuite. <a href="/mentions-legales/#achats">Données personnelles</a></p></form>') % (
         produit, E(titre), prix, ' data-verifier="%s"' % verifier if verifier else '', ' data-detail="%s"' % E(detail) if detail else '', ''.join(champs), E(bouton), f(prix))
 
 def f(n): return '{:,}'.format(n).replace(',', ' ') + ' F'
@@ -59,6 +60,7 @@ def gabarit(k, chemin, titre, desc, main, ld=None, retirer=('lettres.js',)):
     tete = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', tete, flags=re.S)
     if ld: tete = tete.replace('</head>', '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'))
     for r in retirer: pied = re.sub(r'<script src="/assets/%s[^"]*" defer></script>\n?' % re.escape(r), '', pied)
+    pied = re.sub(r'<script src="/assets/achat\.js[^"]*"[^>]*></script>\n?', '', pied)
     pied = pied.replace('</body>', SCRIPT(k) + '\n</body>', 1)
     dest = os.path.join(RACINE, S['dir'], chemin.strip('/'), 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -95,7 +97,7 @@ def dts_documents():
             champ('depart', 'Date de fin prévue', 'date'), champ('dispense', 'Je souhaite pouvoir convenir d\'un départ anticipé', 'checkbox')] + LIEU, ''),
         ('rupture-amiable', 'doc-rupture-amiable', 'Convention de rupture amiable', 2000, 'Pour l\'employeur et le salarié en CDI : mentions de l\'article 127, contrôle automatique du plancher de l\'article 128, dépôt en quatre exemplaires (art. 129).', [
             champ('employeur', 'Employeur (raison sociale)', req=True), champ('employeur_adresse', 'Adresse de l\'employeur'), champ('employeur_rep', 'Représenté par (nom et fonction)'),
-            champ('salarie', 'Salarié : prénom et nom', req=True), champ('salarie_adresse', 'Adresse du salarié'), champ('salarie_piece', 'N° de pièce d\'identité du salarié'),
+            champ('salarie', 'Salarié : prénom et nom', req=True), champ('salarie_adresse', 'Adresse du salarié'),
             champ('emploi', 'Emploi occupé', req=True), champ('categorie', 'Catégorie professionnelle', ph='Employé, 5e catégorie'),
             champ('embauche', 'Date d\'entrée', 'date', req=True), champ('effet', 'Date de fin du contrat', 'date', req=True),
             champ('salaire', 'Salaire mensuel moyen (FCFA)', 'number', 'Moyenne des 12 derniers mois : sert à vérifier le minimum légal', req=True),
@@ -117,7 +119,7 @@ def dts_documents():
             champ('effet', 'Date de fin du contrat', 'date', 'Fin du préavis, ou date de la notification en cas de faute lourde', req=True),
             champ('signataire', 'Signataire : nom et fonction', req=True)] + LIEU, ''),
         ('recu', 'doc-recu-fin-contrat', 'Reçu des sommes versées à la fin du contrat', 1000, 'Pour l\'employeur : le reçu signé par le salarié, preuve d\'un paiement en espèces (art. 205), sans mention « pour solde de tout compte », qui ne serait pas opposable au salarié (art. 204). Pour un paiement par Orange Money, Wave, virement ou chèque, gardez aussi l\'attestation de l\'opérateur ou de la banque, ou le chèque encaissé avec l\'avis de débit.', [
-            champ('employeur', 'Employeur', req=True), champ('salarie', 'Salarié : prénom et nom', req=True), champ('salarie_piece', 'N° de pièce d\'identité du salarié'),
+            champ('employeur', 'Employeur', req=True), champ('salarie', 'Salarié : prénom et nom', req=True),
             champ('fin', 'Date de fin du contrat', 'date'), champ('paiement', 'Date du paiement', 'date', req=True),
             champ('mode', 'Mode de paiement', opts=[('especes', 'Espèces'), ('om', 'Orange Money'), ('wave', 'Wave'), ('virement', 'Virement bancaire'), ('cheque', 'Chèque')]),
             champ('reference', 'Référence du paiement', aide='Pour un paiement électronique ou un chèque')]
@@ -169,7 +171,7 @@ def cabinets(k, pref, fil_txt):
 # ------------------------------------------------------------------ securitesocialesenegal.com/employe-de-maison/
 def sss_maison():
     ch = [champ('employeur', 'Employeur : vos prénom et nom', req=True), champ('employeur_adresse', 'Votre adresse'), champ('employeur_tel', 'Votre téléphone', 'tel'),
-          champ('salarie', 'Employé : prénom et nom', req=True), champ('salarie_naissance', 'Date de naissance de l\'employé', 'date'), champ('salarie_adresse', 'Adresse de l\'employé'), champ('salarie_piece', 'N° de pièce d\'identité de l\'employé'),
+          champ('salarie', 'Employé : prénom et nom', req=True), champ('salarie_naissance', 'Date de naissance de l\'employé', 'date'), champ('salarie_adresse', 'Adresse de l\'employé'),
           champ('emploi', 'Emploi', req=True, opts=[('Employé(e) de maison', 'Employé(e) de maison'), ('Cuisinier(ère)', 'Cuisinier(ère)'), ('Nourrice', 'Nourrice'), ('Gardien', 'Gardien'), ('Chauffeur', 'Chauffeur'), ('Jardinier', 'Jardinier')]),
           champ('embauche', 'Date d\'embauche', 'date', req=True), champ('salaire', 'Salaire mensuel brut (FCFA)', 'number', 'Au moins le salaire minimum en vigueur', req=True),
           champ('loge', 'L\'employé est logé', 'checkbox'), champ('nourri', 'L\'employé est nourri', 'checkbox'),
@@ -235,7 +237,7 @@ def encart(url, titre, texte):
     return '<aside class="sk-offre"><p><strong>%s</strong> %s</p><a class="bouton bouton-soleil" href="%s">Voir</a></aside>' % (E(titre), texte, url)
 
 MENTION = ('<h2 id="achats">Achats sans compte</h2><p>Sur droitdutravailsenegal.com, securitesocialesenegal.com et impotssenegal.com, un achat (document, rapport, vitrine de cabinet, licence de groupe) enregistre votre numéro de téléphone, les informations saisies dans le formulaire, le numéro de commande, le montant, le numéro Orange Money qui a payé et la référence de la transaction. '
-           'Les informations du formulaire servent uniquement à établir le document acheté et à vous permettre de le retélécharger ; celles d\'une vitrine de cabinet sont publiées sur les trois sites après relecture. Ces données sont hébergées par Supabase dans l\'Union européenne (Paris) et ne sont ni vendues ni partagées. '
+           'Les informations du formulaire servent uniquement à établir le document acheté et à vous permettre de le retélécharger. Pour un document ou un rapport, elles sont effacées six mois après la commande : le PDF ne peut plus être retéléchargé ensuite, la ligne de paiement restant au registre. Aucun numéro de pièce d\'identité n\'est demandé. Celles d\'une vitrine de cabinet sont publiées sur les trois sites après relecture. Ces données sont hébergées par Supabase dans l\'Union européenne (Paris) et ne sont ni vendues ni partagées. '
            'Pour en demander la suppression, écrivez-nous en indiquant votre numéro de commande ; la ligne de paiement reste au registre pour la comptabilité de l\'éditeur.</p>')
 def mentions(k):
     p = os.path.join(RACINE, SITES[k]['dir'], 'mentions-legales', 'index.html')

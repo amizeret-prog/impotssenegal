@@ -137,6 +137,10 @@
     }).catch(function (e) { fenetre('<h3>Commande ' + esc(c.numero) + '</h3><p class="skerr">' + esc(message(e)) + '</p>') })
   }
   function livrer(c, r) {
+    if (r.type === 'pdf' && r.expire) {
+      fenetre('<h3>' + esc(r.nom) + '</h3><p class="skm">Commande ' + esc(c.numero) + '. Les informations de ce document ont été effacées six mois après la commande, comme l\'annoncent nos mentions légales : il ne peut plus être retéléchargé.</p>')
+      return
+    }
     if (r.type === 'pdf' && r.doc) {
       var p = fenetre('<h3>' + esc(r.nom) + '</h3><p class="skok">Paiement vérifié. Merci.</p><p class="skm">Commande ' + esc(c.numero) + '. Vous pouvez retélécharger ce document depuis « Mes achats » sur ce téléphone.</p><button class="skb" type="button">Télécharger le PDF</button><div class="skerr"></div>')
       p.querySelector('.skb').onclick = function () { pdf(r.doc, c.numero).catch(function () { p.querySelector('.skerr').textContent = 'Le PDF n\'a pas pu être créé. Vérifiez votre connexion et réessayez.' }) }
