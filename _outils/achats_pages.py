@@ -103,11 +103,11 @@ def dts_documents():
             champ('indemnite_lettres', 'Montant en lettres', ph='un million deux cent mille francs CFA'),
             champ('assistant', 'Le salarié était assisté de', aide='Laissez vide s\'il n\'était pas assisté'),
             champ('autres', 'Autres points convenus (facultatif)', 'textarea', maxl=800)] + LIEU, 'skVerifRupture'),
-        ('licenciement', 'doc-licenciement', 'Lettre de licenciement pour motif personnel', 2000, 'Pour l\'employeur : motif, date d\'effet et préavis (art. 149) et, en cas de faute, rappel de la procédure préalable (art. 236) et contrôle du délai de deux mois (art. 235), avec une page de vérification avant envoi.', [
+        ('licenciement', 'doc-licenciement', 'Lettre de licenciement pour motif personnel', 2000, 'Pour l\'employeur : motif, date d\'effet et préavis (art. 149), rappel de la procédure préalable (art. 150 et 236) et, en cas de faute, contrôle du délai de deux mois (art. 235), avec une page de vérification avant envoi.', [
             champ('employeur', 'Employeur', req=True), champ('employeur_adresse', 'Adresse de l\'employeur'),
             champ('salarie', 'Salarié : prénom et nom', req=True), champ('salarie_adresse', 'Adresse du salarié'),
             champ('civilite', 'Formule d\'appel', opts=[('Madame, Monsieur,', 'Madame, Monsieur,'), ('Madame,', 'Madame,'), ('Monsieur,', 'Monsieur,')]),
-            champ('date_explication', 'Date de la demande d\'explication écrite', 'date', 'Au moins l\'une des deux dates est obligatoire (art. 236)'),
+            champ('date_explication', 'Date de la demande d\'explication écrite', 'date', 'Au moins l\'une des deux dates est obligatoire (art. 150 et 236)'),
             champ('date_entretien', 'Date de l\'entretien préalable', 'date'),
             champ('connaissance', 'Date à laquelle vous avez connu les faits', 'date', 'En cas de faute, pour vérifier le délai de deux mois (art. 235)'),
             champ('motifs', 'Motif du licenciement', 'textarea', 'Faits précis et datés : c\'est à vous de prouver la cause réelle et sérieuse (art. 137 et 148)', req=True, maxl=2500),
@@ -262,7 +262,7 @@ ACCUEIL = {
     'dts': ('Documents prêts à signer', 'Remplis avec vos informations, vérifiés selon le Code du travail 2026, en PDF après paiement par Orange Money.', '/documents/', 'Tous les documents', [
         carte('/documents/#demission', 'Lettre de démission', 'Préavis selon votre catégorie, ou départ sans préavis quand la loi le permet.', '500 F · Commander'),
         carte('/documents/#rupture-amiable', 'Convention de rupture amiable', 'Mentions de l\'article 127 et contrôle du minimum légal de l\'article 128.', '2 000 F · Commander'),
-        carte('/documents/#licenciement', 'Lettre de licenciement', 'Motif et préavis vérifiés avant l\'envoi ; en cas de faute, procédure et délai de deux mois.', '2 000 F · Commander'),
+        carte('/documents/#licenciement', 'Lettre de licenciement', 'Motif, préavis et procédure préalable vérifiés avant l\'envoi ; en cas de faute, délai de deux mois.', '2 000 F · Commander'),
         carte('/documents/#recu', 'Reçu de fin de contrat', 'Le reçu signé du paiement en espèces (art. 205), sans « solde de tout compte ».', '1 000 F · Commander'),
         carte('/outils/calcul-indemnite-licenciement/', 'Rapport d\'indemnité en PDF', 'Le calcul gratuit, puis le rapport détaillé avec les articles cités.', '1 500 F · Calculer'),
         carte('/cabinets/', 'Trouver un cabinet', 'Cabinets RH, juristes et gestionnaires de paie à contacter directement.', 'Voir les cabinets', IC_PRO)]),
