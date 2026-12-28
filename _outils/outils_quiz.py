@@ -184,10 +184,10 @@ dict(slug="calcul-avantages-en-nature", court="Avantages en nature", h1="Calcule
 
 QUIZ = [
 dict(slug="nouveau-cgi-vrai-ou-faux", court="Nouveau CGI : vrai ou faux", h1="Nouveau Code général des impôts : vrai ou faux ?",
- desc="Dix affirmations sur le projet de nouveau CGI n° 45/2026, examiné à l'Assemblée nationale le 28 décembre 2026 : démêlez le vrai du faux.",
- chapo="Dix affirmations qui circulent sur le nouveau CGI. Les réponses viennent du texte du projet de loi n° 45/2026, tel que transmis à l'Assemblée nationale (état au 26 décembre 2026). Chaque réponse cite l'article du projet et renvoie à la fiche.",
+ desc="Dix affirmations sur le projet de nouveau CGI n° 45/2026, renvoyé en commission le 28 décembre 2026 : démêlez le vrai du faux.",
+ chapo="Dix affirmations qui circulent sur le nouveau CGI. Les réponses viennent du texte du projet de loi n° 45/2026, tel que transmis à l'Assemblée nationale (état au 28 décembre 2026 : texte renvoyé en commission, des amendements sont possibles). Chaque réponse cite l'article du projet et renvoie à la fiche.",
  q=[
- ("Le nouveau CGI est en vigueur depuis le 10 décembre 2026.", ["Vrai", "Faux"], 1, "Le 10 décembre 2026, le Conseil des ministres a adopté le projet de loi. Il doit encore être voté, promulgué et publié au Journal officiel. La séance plénière est prévue le 28 décembre 2026.", "nouveau-cgi-quand-entre-en-vigueur"),
+ ("Le nouveau CGI est en vigueur depuis le 10 décembre 2026.", ["Vrai", "Faux"], 1, "Le 10 décembre 2026, le Conseil des ministres a adopté le projet de loi. Il doit encore être voté, promulgué et publié au Journal officiel. Rejeté en commission, il y a été renvoyé le 28 décembre 2026 pour un nouvel examen.", "nouveau-cgi-quand-entre-en-vigueur"),
  ("Le projet augmente le taux maximal de l'impôt sur le revenu.", ["Vrai", "Faux"], 1, "Le barème est repris à l'identique, de 0 % à 43 % (projet, article 177).", "impot-sur-le-revenu-bareme-parts"),
  ("Selon le projet, un marchand ambulant paierait 10 000 FCFA par an.", ["Vrai", "Faux"], 0, "C'est le montant fixe prévu pour les marchands ambulants à la contribution globale unique (projet, article 141). Aujourd'hui, le minimum est de 25 000 FCFA pour un commerçant.", "secteur-informel-nouveau-cgi"),
  ("Les salaires d'un travailleur de 28 ans sortiraient de l'assiette de la contribution forfaitaire à la charge des employeurs.", ["Vrai", "Faux"], 0, "Le projet exclut les salaires et avantages des travailleurs âgés de trente ans au plus (projet, article 294). La mesure n'est pas encore en vigueur.", "salaires-moins-de-30-ans-contribution-forfaitaire"),

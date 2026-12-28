@@ -126,7 +126,7 @@ REMPLACE = [
 ("impot-sur-le-revenu-bareme-parts", "essentiel", "La note du ministère des Finances sur le projet de nouveau CGI, connue par la presse, ne mentionne pas de changement de ce barème ; le texte du projet n'est pas public.",
  "Le projet de nouveau CGI, lu dans le texte transmis à l'Assemblée nationale, reprend ce barème et cette réduction sans changement."),
 ("salaires-moins-de-30-ans-contribution-forfaitaire", "essentiel", "Le nouveau CGI exclurait de son assiette les salaires des travailleurs de moins de 30 ans, ce qui baisserait le coût de leur embauche.",
- "Le projet de nouveau CGI, examiné à l'Assemblée nationale à partir du 28 décembre 2026, exclurait de son assiette les salaires des travailleurs de 30 ans au plus {294}, ce qui baisserait le coût de leur embauche."),
+ "Le projet de nouveau CGI, en cours d'examen à l'Assemblée nationale, exclurait de son assiette les salaires des travailleurs de 30 ans au plus {294}, ce qui baisserait le coût de leur embauche."),
 ("salaires-moins-de-30-ans-contribution-forfaitaire", "corps", "Ce que le projet annonce</h2>", "Ce que prévoit le projet de loi</h2>"),
 ("salaires-moins-de-30-ans-contribution-forfaitaire", "corps", "dont 1 500 000 FCFA à des salariés de moins de 30 ans.", "dont 1 500 000 FCFA à des salariés de 30 ans au plus, sans avantage en nature."),
 ("salaires-moins-de-30-ans-contribution-forfaitaire", "corps", "Si la mesure annoncée était adoptée telle quelle", "Si le projet était adopté tel quel"),
@@ -150,12 +150,12 @@ FAQ_REMPLACE = {
 COMPLET = {}
 
 COMPLET["nouveau-cgi-quand-entre-en-vigueur"] = dict(
-desc="Le projet de loi n° 45/2026 portant nouveau Code général des impôts est inscrit à l'Assemblée nationale le 28 décembre 2026. Il n'est pas en vigueur : les étapes qui restent, la date du 1er janvier 2027 et ce qui s'applique en attendant.",
+desc="Le projet de loi n° 45/2026 portant nouveau Code général des impôts a été rejeté en commission puis renvoyé en commission le 28 décembre 2026. Il n'est pas en vigueur : les étapes qui restent, la date du 1er janvier 2027 et ce qui s'applique en attendant.",
 arts="Projet de loi n° 45/2026 portant Code général des impôts",
-essentiel="Le projet de loi n° 45/2026 portant Code général des impôts a été adopté en Conseil des ministres le 10 décembre 2026 et transmis à l'Assemblée nationale. Son examen est prévu en commission le 26 décembre et en séance plénière le 28 décembre 2026. Il devra ensuite être promulgué et publié au Journal officiel. Selon son article 850, les impôts sur le revenu et sur les sociétés, la CGU et les retenues à la source suivraient les nouvelles règles pour les revenus réalisés à compter du 1er janvier 2027. Tant que la loi n'est pas publiée, le Code de 2012 modifié s'applique.".replace("article 850", "article" + NB + "850"),
+essentiel="Le projet de loi n° 45/2026 portant Code général des impôts a été adopté en Conseil des ministres le 10 décembre 2026 et transmis à l'Assemblée nationale. La commission des finances l'a rejeté le 26 décembre 2026. En séance plénière le 28 décembre, le ministre des Finances a obtenu son renvoi en commission pour un nouvel examen, sans vote. Le texte peut être amendé. Il devra ensuite être voté, promulgué et publié au Journal officiel. Selon son article 850, les impôts sur le revenu et sur les sociétés, la CGU et les retenues à la source suivraient les nouvelles règles pour les revenus réalisés à compter du 1er janvier 2027. Tant que la loi n'est pas publiée, le Code de 2012 modifié s'applique.".replace("article 850", "article" + NB + "850"),
 corps="""
 <h2 id="ou-en-est-le-texte">Où en est le texte</h2>
-<p>Le texte complet est public depuis le 21 décembre 2026 : 338 pages, 850 articles, cinq livres. Il porte le numéro 45/2026 et remplacerait la loi n° 2012-31 du 31 décembre 2012 {846}. Le président de la République a demandé son examen en priorité. Le calendrier de l'Assemblée nationale prévoit la commission le samedi 26 décembre et la séance plénière le lundi 28 décembre 2026.</p>
+<p>Le texte complet est public depuis le 21 décembre 2026 : 338 pages, 850 articles, cinq livres. Il porte le numéro 45/2026 et remplacerait la loi n° 2012-31 du 31 décembre 2012 {846}. Le président de la République a demandé son examen en priorité. La commission des finances l'a rejeté le samedi 26 décembre 2026. En séance plénière le lundi 28 décembre, le ministre des Finances a demandé son renvoi devant la même commission, sur le fondement de l'article 84 du règlement intérieur de l'Assemblée nationale, et la séance a été levée sans vote. D'après la presse, les discussions portent sur le pouvoir d'achat, la fiscalité des petites activités, l'impôt minimum foncier garanti et les avantages fiscaux accordés par décret.</p>
 <p>Nous avons lu les articles du projet qui correspondent aux règles présentées sur ce site. Vous pouvez aussi <a href="https://www.vie-publique.sn/documents/14621/projet-loi-45-2026-code-general-impots-senegal" rel="noopener">consulter le projet sur vie-publique.sn</a>.</p>
 
 <h2 id="les-etapes">Les étapes qui restent</h2>
@@ -164,12 +164,12 @@ corps="""
 <tbody>
 <tr><td>1. Conseil des ministres</td><td>Le gouvernement adopte le projet de loi</td><td><span class="etiquette etiquette-ok">Fait le 10 décembre 2026</span></td></tr>
 <tr><td>2. Transmission à l'Assemblée nationale</td><td>Le projet n° 45/2026 est inscrit à l'ordre du jour et son texte est public</td><td><span class="etiquette etiquette-ok">Fait</span></td></tr>
-<tr><td>3. Examen en commission</td><td>Les députés étudient le texte et peuvent proposer des amendements</td><td><span class="etiquette etiquette-attente">Prévu le 26 décembre 2026</span></td></tr>
-<tr><td>4. Vote en séance plénière</td><td>Les députés adoptent, amendent ou rejettent le texte</td><td><span class="etiquette etiquette-attente">Prévu le 28 décembre 2026</span></td></tr>
+<tr><td>3. Examen en commission</td><td>Les députés étudient le texte et peuvent proposer des amendements</td><td><span class="etiquette etiquette-attente">Rejeté le 26 décembre 2026, renvoyé en commission le 28 décembre ; nouvel examen à une date non annoncée</span></td></tr>
+<tr><td>4. Vote en séance plénière</td><td>Les députés adoptent, amendent ou rejettent le texte</td><td><span class="etiquette etiquette-attente">Date non annoncée</span></td></tr>
 <tr><td>5. Promulgation</td><td>Le président de la République signe la loi, qui reçoit son numéro</td><td><span class="etiquette etiquette-attente">Attendu</span></td></tr>
 <tr><td>6. Journal officiel</td><td>La publication fixe le texte qui fait foi</td><td><span class="etiquette etiquette-attente">Attendu</span></td></tr>
 </tbody></table></div>
-<p>Le vote n'est pas acquis d'avance : l'Assemblée nationale a rejeté la loi de finances rectificative pour 2026 le 3 novembre, puis le projet de loi de finances pour 2027 le 18 novembre 2026.</p>
+<p>Le vote n'est pas acquis d'avance : la commission des finances a déjà rejeté ce projet une première fois, et l'Assemblée nationale a rejeté la loi de finances rectificative pour 2026 le 3 novembre, puis le projet de loi de finances pour 2027 le 18 novembre 2026.</p>
 
 <h2 id="date">Que dit le projet sur sa date d'application</h2>
 <p>Le dernier article tient en une phrase : les dispositions du Titre premier du Livre I s'appliquent aux revenus « acquis perçus ou réalisés à compter du 1er janvier 2027 » {850}. Ce titre couvre l'impôt sur les sociétés, l'impôt sur le revenu, la contribution globale unique, les retenues à la source, les avantages à l'investissement et la contribution forfaitaire des employeurs.</p>
@@ -186,7 +186,7 @@ corps="""
 <p>Suivez l'avancement sur la page <a href="/suivi-du-projet-de-loi/">suivi du projet de loi</a>.</p>
 """,
 faq=[
-("Le nouveau Code général des impôts est-il déjà en vigueur ?", "Non. Le projet de loi n° 45/2026 est à l'Assemblée nationale, avec une séance plénière prévue le 28 décembre 2026. Il doit être voté, promulgué et publié au Journal officiel."),
+("Le nouveau Code général des impôts est-il déjà en vigueur ?", "Non. Le projet de loi n° 45/2026 a été rejeté en commission, puis renvoyé en commission le 28 décembre 2026 pour un nouvel examen. Il doit encore être voté, promulgué et publié au Journal officiel."),
 ("Le nouveau Code s'appliquera-t-il au 1er janvier 2027 ?", "C'est ce que prévoit le projet pour les impôts sur les revenus : son dernier article vise les revenus acquis, perçus ou réalisés à compter du 1er janvier 2027 {850}. Il faut pour cela que la loi soit votée, promulguée et publiée."),
 ("Dois-je continuer à appliquer les règles actuelles ?", "Oui. Jusqu'à l'entrée en vigueur de la nouvelle loi, le Code général des impôts de 2012 modifié reste applicable, y compris les mesures de la loi n° 2025-17 et de la loi de finances rectificative pour 2026."),
 ("Où lire le texte du projet ?", "Sur vie-publique.sn, qui a mis en ligne le projet complet de 850 articles le 21 décembre 2026. Seul le texte publié au Journal officiel fera foi."),

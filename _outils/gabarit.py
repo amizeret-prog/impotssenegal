@@ -6,8 +6,8 @@ DOMAINE = "https://impotssenegal.com"
 WA_GROUPE = "https://chat.whatsapp.com/ELXidrSUxG1DkA7SbmtqsB"
 NOM = "Impôts Sénégal"
 SOUS = "Le nouveau CGI expliqué"
-MAJ = "26 décembre 2026"
-MAJ_ISO = "2026-12-26"
+MAJ = "28 décembre 2026"
+MAJ_ISO = "2026-12-28"
 SORTIE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = "2026-12-27b"
 SRC = "impotssenegal"
@@ -111,7 +111,7 @@ def entete(chemin):
     nav += '<a class="btn-kj" href="%s" rel="noopener">%s Formations Keur Jàng</a>' % (e(utm("https://keur-jang.com/", "menu", chemin)), ICONES["chapeau"])
     return (
         '<a class="saut" href="#contenu">Aller au contenu</a>\n'
-        '<div class="annonce"><div class="conteneur"><span>Nouveau Code général des impôts : examen prévu à l\'Assemblée nationale le 28 décembre 2026. Il n\'est pas encore en vigueur.</span>'
+        '<div class="annonce"><div class="conteneur"><span>Nouveau Code général des impôts : rejeté en commission, le projet a été renvoyé en commission le 28 décembre 2026 pour un nouvel examen. Il n\'est pas en vigueur.</span>'
         '<a class="annonce-yoon" href="/nouveau-code-general-des-impots-2026/">Ce que prévoit le texte, mesure par mesure</a></div></div>\n'
         '<header class="entete"><div class="conteneur">\n'
         '<a class="marque" href="/"><span class="marque-signe" aria-hidden="true">F</span><span>%s<small>%s</small></span></a>\n'
@@ -151,7 +151,7 @@ def pied(chemin):
         '<script src="/assets/affiliation.js?v=%s" defer></script>\n'
         '<script src="/assets/galaxie.js?v=2026-12-23b" data-site="impots" defer></script>\n'
         '<script src="/assets/mesure.js?v=2026-12-24b" defer></script>\n'
-        '<script src="/assets/carnet.js?v=2026-12-27a" defer></script>\n'
+        '<script src="/assets/carnet.js?v=2026-12-27b" defer></script>\n'
         "</body>\n</html>\n"
     ) % (
         NOM, SOUS, ICONES["cloche"], ICONES["question"], themes,
